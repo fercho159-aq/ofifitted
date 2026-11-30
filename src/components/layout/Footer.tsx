@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { PhoneLink } from "@/components/ui/PhoneLink";
 import { getRootCategories } from "@/lib/catalog";
 import { contact, site } from "@/lib/site";
 import { navLinks, primaryLinks } from "@/lib/taxonomy";
@@ -121,12 +122,12 @@ export function Footer() {
           <ul className="space-y-2 text-sm text-ink-700">
             {[...contact.phones, ...contact.office].map((phone) => (
               <li key={phone.tel}>
-                <a
-                  href={`tel:${phone.tel}`}
+                <PhoneLink
+                  tel={phone.tel}
                   className="tabular-nums transition-colors hover:text-brand-600"
                 >
                   {phone.label} · {phone.value}
-                </a>
+                </PhoneLink>
               </li>
             ))}
           </ul>

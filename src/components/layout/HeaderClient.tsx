@@ -9,8 +9,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { SearchBar } from "@/components/layout/SearchBar";
 import { searchProducts, type SearchResult } from "@/lib/search-action";
+import { trackConversion } from "@/lib/gtag";
 import { drawer, megaPanel, overlay } from "@/lib/motion";
-import { contact, waMessages, whatsappUrl } from "@/lib/site";
+import { contact, waMessages, whatsappUrl, WHATSAPP_NUMBER } from "@/lib/site";
 import { PRODUCTS_MENU_LABEL } from "@/lib/taxonomy";
 import { cn } from "@/lib/utils";
 
@@ -87,23 +88,40 @@ export function HeaderClient({ groups, primary, links }: Props) {
   return (
     <>
       {/* ── Barra de confianza ─────────────────────────────────────── */}
-      <div className="hidden bg-brand-600 text-white lg:block">
-        <div className="container-page flex h-9 items-center justify-between text-xs">
-          <p className="tracking-wide">
-            Proyectos corporativos llave en mano · Fabricantes directos · Cobertura nacional
+      <div className="bg-brand-600 text-white">
+        <div className="container-page flex h-10 items-center justify-between text-xs sm:text-sm">
+          <p className="hidden tracking-wide lg:block">
+            Fabricantes directos · Envíos a toda la República Mexicana
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex w-full items-center justify-center gap-4 sm:gap-6 lg:w-auto lg:justify-end">
             {contact.phones.map((phone) => (
               <a
                 key={phone.tel}
                 href={`tel:${phone.tel}`}
-                className="tabular-nums transition-opacity hover:opacity-80"
+                onClick={() => trackConversion()}
+                className="flex items-center gap-1.5 font-medium tabular-nums transition-opacity hover:opacity-80"
               >
-                {phone.label} {phone.value}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                <span>{phone.label} <strong>{phone.value}</strong></span>
               </a>
             ))}
             <span className="h-4 w-px bg-white/25" aria-hidden />
-            <SocialLinks tone="light" size="sm" className="-mr-1.5" />
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackConversion()}
+              className="flex items-center gap-1.5 font-medium transition-opacity hover:opacity-80"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden className="shrink-0">
+                <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89a9.82 9.82 0 016.99 2.9 9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.69 1.45c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 00-3.48-8.4"/>
+              </svg>
+              <span className="hidden sm:inline">WhatsApp</span>
+            </a>
+            <span className="hidden h-4 w-px bg-white/25 lg:block" aria-hidden />
+            <SocialLinks tone="light" size="sm" className="-mr-1.5 hidden lg:flex" />
           </div>
         </div>
       </div>

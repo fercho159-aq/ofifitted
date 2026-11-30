@@ -3,6 +3,7 @@ import { Oswald, Poppins } from "next/font/google";
 
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { GoogleAds } from "@/components/providers/GoogleAds";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { ScrollProgressBar } from "@/components/ui/ScrollFx";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
@@ -67,6 +68,7 @@ export default function RootLayout({
       className={`${display.variable} ${body.variable}`}
     >
       <body className="antialiased">
+        <GoogleAds />
         <MotionProvider>
           <a
             href="#contenido"

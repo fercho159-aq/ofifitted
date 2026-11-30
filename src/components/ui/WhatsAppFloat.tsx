@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
+import { trackConversion } from "@/lib/gtag";
 import { pop } from "@/lib/motion";
 import { waMessages, whatsappUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -185,7 +186,7 @@ export function WhatsAppFloat() {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={dismiss}
+              onClick={() => { dismiss(); trackConversion(); }}
               className="mt-3 inline-flex w-full items-center justify-center bg-accent-600 py-2.5 text-xs font-medium text-white transition-colors hover:bg-accent-700"
             >
               Hablar con un especialista
@@ -199,6 +200,7 @@ export function WhatsAppFloat() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Escríbenos por WhatsApp"
+        onClick={() => trackConversion()}
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
         className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[var(--shadow-float)] transition-transform duration-300 hover:scale-105"
