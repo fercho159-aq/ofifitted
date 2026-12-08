@@ -4,6 +4,7 @@ import { Oswald, Poppins } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { GoogleAds } from "@/components/providers/GoogleAds";
+import { LenisProvider } from "@/components/providers/LenisProvider";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { ScrollProgressBar } from "@/components/ui/ScrollFx";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
@@ -69,20 +70,22 @@ export default function RootLayout({
     >
       <body className="antialiased">
         <GoogleAds />
-        <MotionProvider>
-          <a
-            href="#contenido"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[100] focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:text-white"
-          >
-            Saltar al contenido
-          </a>
+        <LenisProvider>
+          <MotionProvider>
+            <a
+              href="#contenido"
+              className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[100] focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+            >
+              Saltar al contenido
+            </a>
 
-          <ScrollProgressBar />
-          <Header />
-          <main id="contenido">{children}</main>
-          <Footer />
-          <WhatsAppFloat />
-        </MotionProvider>
+            <ScrollProgressBar />
+            <Header />
+            <main id="contenido">{children}</main>
+            <Footer />
+            <WhatsAppFloat />
+          </MotionProvider>
+        </LenisProvider>
       </body>
     </html>
   );

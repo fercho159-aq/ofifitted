@@ -45,6 +45,17 @@
   --color-ink-900: #1a1917;
   --color-paper: #faf9f7;
 
+  /* ── Paleta rediseño (ref. editorial/arquitectónica) ───
+     Cinco tonos adicionales que amplían el sistema: burgundy profundo,
+     arena cálida, pizarra y un navy más oscuro. El rojo Ofifitted
+     (--color-accent-600) se mantiene como acento. Ver REDESIGN_PLAN.md.
+     ───────────────────────────────────────────────────── */
+  --color-plum-900: #3a0e13;   /* burgundy premium, fondos oscuros cálidos */
+  --color-sand-100: #e9e4d8;   /* arena cálida clara */
+  --color-sand-300: #c9c3b5;   /* arena base, fondos de respiración */
+  --color-slate-600: #54525d;  /* gris acero, textos y dividers premium */
+  --color-navy-800: #1f3250;   /* navy profundo, headers oscuros alternos */
+
   /* ── Tipografía ────────────────────────────────────────── */
   --font-display: var(--font-display-src), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-body-src), ui-sans-serif, system-ui, sans-serif;
@@ -70,6 +81,17 @@
   scroll-behavior: smooth;
   /* Que los anclajes no queden debajo del header fijo. */
   scroll-padding-top: calc(var(--header-h) + 16px);
+
+  /* Paleta rediseño: duplicamos aquí los tokens que todavía no tienen
+     clases de Tailwind usándolos. Tailwind v4 hace tree-shaking de
+     `@theme`, así que sin este bloque las vars no se emiten hasta que
+     aparezca el primer `bg-plum-900` o similar. Estar en `:root` las
+     deja disponibles como `var(--color-plum-900)` desde el día uno. */
+  --color-plum-900: #3a0e13;
+  --color-sand-100: #e9e4d8;
+  --color-sand-300: #c9c3b5;
+  --color-slate-600: #54525d;
+  --color-navy-800: #1f3250;
 }
 
 body {
