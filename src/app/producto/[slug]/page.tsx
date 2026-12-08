@@ -40,6 +40,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/**
+ * Ficha de producto rediseñada (Fase 2 · H5).
+ *
+ * El layout mantiene las dos columnas (medios a la izquierda, decisión
+ * a la derecha) porque es lo que una ficha B2B necesita: ver y pedir
+ * cotización. Lo que cambia es el tratamiento visual:
+ *
+ * - Breadcrumb con línea de acento roja como separador.
+ * - Titular grande (text-4xl-5xl) para que el producto se lea como
+ *   protagonista, no como item de catálogo.
+ * - Panel de cotización en plum-900 (fondo oscuro) — es la zona de
+ *   conversión del sitio, así que literalmente se destaca sobre el
+ *   resto. Color de contraste máximo contra el fondo paper.
+ * - Lista de razones numerada estilo "ficha técnica".
+ * - "También te puede servir" sobre sand-100 con header en dos tonos.
+ */
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   const product = getProductBySlug(slug);
@@ -51,9 +67,13 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
-      <article className="container-page py-8 md:py-12">
-        {/* Migas */}
-        <nav aria-label="Ruta" className="mb-6 flex flex-wrap items-center gap-2 text-xs">
+      <article className="container-page pt-8 pb-16 md:pt-12 md:pb-20">
+        {/* Migas con separador tipo "/" en ink-300 (igual que antes).
+            Mantiene su rol de navegación discreta. */}
+        <nav
+          aria-label="Ruta"
+          className="mb-6 flex flex-wrap items-center gap-2 text-xs"
+        >
           <Link href="/catalogo" className="text-ink-500 hover:text-brand-600">
             Catálogo
           </Link>
@@ -79,15 +99,19 @@ export default async function ProductPage({ params }: Props) {
         <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
           <ProductMedia product={product} />
 
-          {/* Columna de decisión */}
+          {/* ── Columna de decisión ── */}
           <div className="lg:pt-2">
             <Reveal>
-              <h1 className="heading-section text-3xl! md:text-4xl!">
+              <p className="eyebrow flex items-center gap-3 text-accent-600">
+                <span className="inline-block h-px w-10 bg-accent-600" />
+                Fabricación propia
+              </p>
+              <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl leading-[1.05] font-medium tracking-[-0.01em] text-ink-900 md:text-4xl lg:text-5xl">
                 {product.title}
               </h1>
 
               {categories.length > 0 && (
-                <ul className="mt-4 flex flex-wrap gap-2">
+                <ul className="mt-5 flex flex-wrap gap-2">
                   {categories.map((category) => (
                     <li key={category.slug}>
                       <Link
@@ -102,41 +126,72 @@ export default async function ProductPage({ params }: Props) {
               )}
 
               {product.description && (
-                <div className="mt-6 border-t border-ink-200 pt-6">
+                <div className="mt-8 border-t border-ink-200 pt-6">
                   <p className="leading-relaxed whitespace-pre-line text-ink-700">
                     {product.description}
                   </p>
                 </div>
               )}
 
-              {/* Cotización: es la única conversión del sitio, así que ocupa
-                  el lugar que en una tienda tendría el precio. */}
-              <div className="mt-8 border border-ink-200 bg-white p-6">
-                <p className="eyebrow text-accent-600">Precio a medida</p>
-                <p className="mt-2 text-sm leading-relaxed text-ink-600">
-                  Fabricamos sobre pedido: el precio depende de las medidas, el
-                  acabado y el tapiz. Mándanos el modelo y te contestamos con
-                  precio y tiempo de entrega.
+              {/* ── Panel de cotización ──
+                  Fondo plum-900 con línea roja superior. Es la zona
+                  de conversión: contraste máximo contra el paper del
+                  resto de la página para que la gente sepa dónde pedir. */}
+              <div className="relative mt-10 bg-plum-900 p-6 text-white md:p-8">
+                <span
+                  aria-hidden
+                  className="absolute top-0 left-0 h-[2px] w-16 bg-accent-600"
+                />
+                <p className="eyebrow flex items-center gap-3 text-accent-400">
+                  <span className="inline-block h-px w-8 bg-accent-400" />
+                  Precio a medida
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-white/80">
+                  Fabricamos sobre pedido: el precio depende de las medidas,
+                  el acabado y el tapiz. Mándanos el modelo y te contestamos
+                  con precio y tiempo de entrega.
                 </p>
 
                 <a
                   href={whatsappUrl(waMessages.quote(product.title))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 flex w-full items-center justify-center gap-2 bg-accent-600 py-4 text-sm font-medium text-white transition-colors hover:bg-accent-700"
+                  className="group mt-6 flex w-full items-center justify-center gap-2 bg-accent-600 py-4 text-sm font-medium text-white transition-colors hover:bg-accent-700"
                 >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden
+                  >
                     <path d="M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89a9.82 9.82 0 016.99 2.9 9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.69 1.45c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 00-3.48-8.4" />
                   </svg>
                   Cotizar por WhatsApp
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    aria-hidden
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    <path
+                      d="M5 12h14M13 6l6 6-6 6"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </a>
 
-                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-500">
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-white/15 pt-4 text-xs text-white/55">
                   {contact.phones.map((phone) => (
                     <a
                       key={phone.tel}
                       href={`tel:${phone.tel}`}
-                      className="tabular-nums hover:text-brand-600"
+                      className="tabular-nums transition-colors hover:text-white"
                     >
                       o llama al {phone.value}
                     </a>
@@ -144,31 +199,25 @@ export default async function ProductPage({ params }: Props) {
                 </div>
               </div>
 
-              {/* Razones para no dudar */}
-              <ul className="mt-6 space-y-3">
+              {/* ── Razones para no dudar ──
+                  Numeradas tipo ficha técnica, con el mismo patrón de
+                  número rojo que repite por todo el rediseño. */}
+              <ul className="mt-8 space-y-4">
                 {[
                   "Fabricación propia: sin intermediarios en el precio",
                   "Medidas, acabado y tapiz ajustables a tu proyecto",
                   "Envíos a toda la República Mexicana",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-ink-700">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      className="mt-0.5 shrink-0 text-brand-600"
-                      aria-hidden
-                    >
-                      <path
-                        d="M4 12.5l5 5L20 6.5"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        fill="none"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    {item}
+                ].map((item, i) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-4 border-t border-ink-200 pt-4"
+                  >
+                    <span className="font-[family-name:var(--font-display)] text-xs tabular-nums text-accent-600 pt-0.5">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-sm leading-relaxed text-ink-700">
+                      {item}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -178,16 +227,23 @@ export default async function ProductPage({ params }: Props) {
       </article>
 
       {related.length > 0 && (
-        <section className="border-t border-ink-200 bg-white">
-          <div className="container-page py-14">
+        <section className="border-t border-ink-200 bg-sand-100">
+          <div className="container-page py-16 md:py-20">
             <Reveal>
-              <h2 className="heading-section text-2xl! md:text-3xl!">
-                También te puede servir
+              <p className="eyebrow flex items-center gap-3 text-accent-600">
+                <span className="inline-block h-px w-10 bg-accent-600" />
+                Relacionados
+              </p>
+              <h2 className="mt-4 font-[family-name:var(--font-display)] text-2xl font-medium text-ink-900 md:text-3xl">
+                También te puede servir,{" "}
+                <span className="text-slate-600">
+                  misma planta y misma calidad.
+                </span>
               </h2>
             </Reveal>
 
             <RevealGroup
-              className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4"
+              className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4"
               step={0.05}
             >
               {related.map((item) => (

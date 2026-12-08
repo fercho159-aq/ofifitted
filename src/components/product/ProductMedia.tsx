@@ -76,7 +76,15 @@ export function ProductMedia({ product }: { product: Product }) {
           </div>
         ) : (
           <div key="fotos">
-            <div className="relative aspect-square w-full overflow-hidden bg-white sm:aspect-4/3">
+            {/* Fondo sand-100 en vez de white: el producto (object-contain)
+                se destaca mejor sobre el neutral cálido, y conecta con la
+                paleta del rediseño. Un filamento rojo arriba a la izquierda
+                marca el panel como "visor de producto". */}
+            <div className="relative aspect-square w-full overflow-hidden bg-sand-100 sm:aspect-4/3">
+              <span
+                aria-hidden
+                className="absolute top-0 left-0 z-10 h-[2px] w-12 bg-accent-600"
+              />
               <AnimatePresence initial={false}>
                 <motion.div
                   key={cover.src}
@@ -110,9 +118,9 @@ export function ProductMedia({ product }: { product: Product }) {
                     aria-label={`Ver imagen ${i + 1} de ${product.images.length}`}
                     aria-current={i === active}
                     className={cn(
-                      "relative aspect-square w-16 shrink-0 overflow-hidden bg-white transition-all sm:w-20",
+                      "relative aspect-square w-16 shrink-0 overflow-hidden bg-sand-100 transition-all sm:w-20",
                       i === active
-                        ? "ring-2 ring-brand-600"
+                        ? "ring-2 ring-accent-600"
                         : "opacity-60 ring-1 ring-ink-200 hover:opacity-100"
                     )}
                   >
@@ -194,7 +202,7 @@ function Tab({
       onClick={onClick}
       className={cn(
         "relative flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium transition-colors",
-        active ? "text-brand-600" : "text-ink-500 hover:text-ink-800"
+        active ? "text-ink-900" : "text-ink-500 hover:text-ink-800"
       )}
     >
       {highlight && (
@@ -212,7 +220,7 @@ function Tab({
       {active && (
         <motion.span
           layoutId="product-tab"
-          className="absolute inset-x-0 -bottom-px h-0.5 bg-brand-600"
+          className="absolute inset-x-0 -bottom-px h-0.5 bg-accent-600"
         />
       )}
     </button>
