@@ -203,11 +203,13 @@ export const megaMenu: MegaGroup[] = [
  * Navegación principal: el servicio de proyectos B2B va primero.
  * El catálogo de piezas sueltas vive en un solo desplegable, "Productos",
  * que agrupa todo el mega menú de arriba.
+ *
+ * "Espacios" y "Arquitectos y constructoras" se ocultaron del header: eran
+ * anclas internas de /proyectos y saturaban la barra. La página sigue
+ * teniendo esas secciones, pero el header no las anuncia dos veces.
  */
 export const primaryLinks = [
   { label: "Proyectos", href: "/proyectos" },
-  { label: "Espacios", href: "/proyectos#espacios" },
-  { label: "Arquitectos y constructoras", href: "/proyectos#socios" },
 ] as const;
 
 /** Etiqueta del desplegable que agrupa el catálogo. */
