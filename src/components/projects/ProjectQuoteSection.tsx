@@ -10,15 +10,32 @@ const DELIVERABLES = [
   "Calendario de fabricación y entrega",
 ];
 
-/** Cierre de la página: brief de proyecto. Ancla `#cotizar`. */
+/**
+ * Cierre de la página — brief de proyecto (Fase 2 · H3 · parte 5c).
+ *
+ * Mantiene el `bg-ink-900` como fondo oscuro y la columna izquierda
+ * tipo "qué recibes", pero actualiza al lenguaje del rediseño: eyebrow
+ * con línea roja, titular en dos tonos, panel del formulario con línea
+ * de acento superior. El panel del form se mantiene en paper para que
+ * la gente perciba que entra en un "espacio claro de trabajo",
+ * diferente del resto de la sección.
+ *
+ * Ancla: `#cotizar`.
+ */
 export function ProjectQuoteSection({ id = "cotizar" }: { id?: string }) {
   return (
     <section id={id} className="scroll-mt-24 bg-ink-900 text-white">
       <div className="container-page grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
         <Reveal>
-          <p className="eyebrow text-accent-400">Cotiza tu proyecto</p>
-          <h2 className="heading-section mt-3 text-white">
-            Cuéntanos del espacio. Te devolvemos el proyecto resuelto.
+          <p className="eyebrow flex items-center gap-3 text-accent-400">
+            <span className="inline-block h-px w-10 bg-accent-400" />
+            Cotiza tu proyecto
+          </p>
+          <h2 className="heading-section mt-4 text-white">
+            Cuéntanos del espacio.{" "}
+            <span className="text-sand-100/55">
+              Te devolvemos el proyecto resuelto.
+            </span>
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-white/70">
             Un especialista revisa tu brief y te contacta para afinar
@@ -28,8 +45,14 @@ export function ProjectQuoteSection({ id = "cotizar" }: { id?: string }) {
           <p className="eyebrow mt-10 mb-4 text-white/50">Qué recibes</p>
           <ul className="space-y-3">
             {DELIVERABLES.map((item) => (
-              <li key={item} className="flex gap-3 text-sm text-white/85">
-                <span aria-hidden className="mt-2 h-px w-5 shrink-0 bg-accent-400" />
+              <li
+                key={item}
+                className="flex gap-3 text-sm text-white/85"
+              >
+                <span
+                  aria-hidden
+                  className="mt-2 h-px w-5 shrink-0 bg-accent-400"
+                />
                 {item}
               </li>
             ))}
@@ -60,7 +83,14 @@ export function ProjectQuoteSection({ id = "cotizar" }: { id?: string }) {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="bg-paper p-6 text-ink-900 md:p-10">
+          {/* Línea de acento roja arriba del panel: micro-detalle que
+              alinea este cierre con el hero y el video reel (todos
+              marcados por un filamento del rojo de marca). */}
+          <div className="relative bg-paper p-6 text-ink-900 md:p-10">
+            <span
+              aria-hidden
+              className="absolute top-0 left-0 h-[2px] w-16 bg-accent-600"
+            />
             <ProjectBriefForm />
           </div>
         </Reveal>
