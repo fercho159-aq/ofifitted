@@ -160,75 +160,121 @@ export function HeaderClient({ groups, primary, links }: Props) {
             </span>
           </Link>
 
-          {/* Navegación de escritorio */}
+          {/* Navegación de escritorio.
+              Cada link lleva un filamento rojo en el borde inferior: full
+              (scale-x-100) cuando la ruta coincide, y un stub (scale-x-50
+              al hover) como insinuación de la misma línea. El patrón es el
+              mismo que ya traía "Productos" cuando se abre el mega menú y
+              el mismo que se repite en bento, VideoReel, ProductCard y
+              demás — se queda como firma del rediseño. */}
           <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
-            {primary.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onMouseEnter={closeSoon}
-                className={cn(
-                  "flex h-[var(--header-h)] items-center px-2.5 text-sm font-medium whitespace-nowrap transition-colors xl:px-3",
-                  pathname === link.href
-                    ? "text-brand-600"
-                    : "text-ink-800 hover:text-brand-600"
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {primary.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onMouseEnter={closeSoon}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn(
+                    "group relative flex h-[var(--header-h)] items-center px-2.5 text-sm font-medium whitespace-nowrap transition-colors xl:px-3",
+                    isActive
+                      ? "text-brand-600"
+                      : "text-ink-800 hover:text-brand-600"
+                  )}
+                >
+                  {link.label}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "pointer-events-none absolute inset-x-3 bottom-0 h-[2px] origin-left bg-accent-600 transition-all duration-300 ease-[var(--ease-brand)]",
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-50"
+                    )}
+                  />
+                </Link>
+              );
+            })}
 
             {/* Catálogo de piezas sueltas: un solo desplegable que agrupa
                 todas las líneas, para que no compita con el servicio de
-                proyectos en la barra. */}
-            <div onMouseEnter={() => openNow(PRODUCTS_MENU_LABEL)}>
-              <Link
-                href="/catalogo"
-                aria-expanded={openGroup === PRODUCTS_MENU_LABEL}
-                aria-haspopup="true"
-                onFocus={() => openNow(PRODUCTS_MENU_LABEL)}
-                className={cn(
-                  "relative flex h-[var(--header-h)] items-center gap-1 px-2.5 text-sm font-medium whitespace-nowrap transition-colors xl:px-3",
-                  openGroup === PRODUCTS_MENU_LABEL
-                    ? "text-brand-600"
-                    : "text-ink-600 hover:text-brand-600"
-                )}
-              >
-                {PRODUCTS_MENU_LABEL}
-                <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden>
-                  <path
-                    d="M6 9l6 6 6-6"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span
-                  className={cn(
-                    "absolute inset-x-3 bottom-0 h-[2px] origin-left bg-accent-600 transition-transform duration-300",
-                    openGroup === PRODUCTS_MENU_LABEL ? "scale-x-100" : "scale-x-0"
-                  )}
-                />
-              </Link>
-            </div>
+                proyectos en la barra. La línea roja aparece también cuando
+                la ruta actual vive dentro del catálogo (listado, categoría
+                o ficha de producto), no sólo cuando el panel está abierto. */}
+            {(() => {
+              const inCatalog =
+                pathname === "/catalogo" ||
+                pathname.startsWith("/catalogo/") ||
+                pathname.startsWith("/producto/");
+              const showLine = openGroup === PRODUCTS_MENU_LABEL || inCatalog;
+              return (
+                <div onMouseEnter={() => openNow(PRODUCTS_MENU_LABEL)}>
+                  <Link
+                    href="/catalogo"
+                    aria-expanded={openGroup === PRODUCTS_MENU_LABEL}
+                    aria-haspopup="true"
+                    aria-current={inCatalog ? "page" : undefined}
+                    onFocus={() => openNow(PRODUCTS_MENU_LABEL)}
+                    className={cn(
+                      "group relative flex h-[var(--header-h)] items-center gap-1 px-2.5 text-sm font-medium whitespace-nowrap transition-colors xl:px-3",
+                      showLine
+                        ? "text-brand-600"
+                        : "text-ink-600 hover:text-brand-600"
+                    )}
+                  >
+                    {PRODUCTS_MENU_LABEL}
+                    <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden>
+                      <path
+                        d="M6 9l6 6 6-6"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        fill="none"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "pointer-events-none absolute inset-x-3 bottom-0 h-[2px] origin-left bg-accent-600 transition-all duration-300 ease-[var(--ease-brand)]",
+                        showLine ? "scale-x-100" : "scale-x-0 group-hover:scale-x-50"
+                      )}
+                    />
+                  </Link>
+                </div>
+              );
+            })()}
 
             {/* Los enlaces secundarios aparecen hasta xl: entre 1024 y 1280
                 no caben sin partir etiquetas. Siguen accesibles desde el pie
                 y desde el menú móvil. */}
             <span className="mx-2 hidden h-4 w-px bg-ink-200 xl:block" aria-hidden />
 
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onMouseEnter={closeSoon}
-                className="hidden px-2.5 text-sm whitespace-nowrap text-ink-600 transition-colors hover:text-brand-600 xl:block"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {links.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onMouseEnter={closeSoon}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn(
+                    "group relative hidden h-[var(--header-h)] items-center px-2.5 text-sm whitespace-nowrap transition-colors xl:flex",
+                    isActive
+                      ? "text-brand-600"
+                      : "text-ink-600 hover:text-brand-600"
+                  )}
+                >
+                  {link.label}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "pointer-events-none absolute inset-x-3 bottom-0 h-[2px] origin-left bg-accent-600 transition-all duration-300 ease-[var(--ease-brand)]",
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-50"
+                    )}
+                  />
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2">
