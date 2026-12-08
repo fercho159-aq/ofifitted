@@ -101,7 +101,7 @@ export function Hero({ image }: Props) {
     },
     {
       id: "llave-en-mano",
-      media: { kind: "image", src: "/videos/lockers-color.webp" },
+      media: { kind: "image", src: "/videos/gabinetes.webp" },
       eyebrow: "Para tu proyecto",
       headline: {
         top: "Un solo responsable,",
