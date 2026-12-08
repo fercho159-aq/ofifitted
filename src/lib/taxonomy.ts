@@ -75,7 +75,33 @@ export type MegaGroup = {
   featuredCategorySlug: string;
 };
 
+/**
+ * Mega menú reorganizado a 10 grupos siguiendo el mockup del cliente.
+ * El panel los acomoda en dos filas de cinco. Subcategorías del mockup
+ * que no existen en el dump (operativos escritorios, secretariales,
+ * capacitación, bancos, metálicas/modulares bench, gabinetes metálicos,
+ * salas por plazas, ofertas, línea terraza partida) se omiten en vez de
+ * apuntar a 404s — el builder de Header.tsx filtra slugs inexistentes.
+ */
 export const megaMenu: MegaGroup[] = [
+  /* ── Fila 1 ────────────────────────────────────────────────────── */
+  {
+    label: "Escritorios",
+    href: "/catalogo/escritorios",
+    blurb:
+      "Escritorios fabricados a la medida de tu planta. Directivos, ejecutivos y operativos para equipos chicos y grandes.",
+    featuredCategorySlug: "directivo-escritorios",
+    columns: [
+      {
+        title: "Por puesto",
+        items: [
+          { label: "Directivos", slug: "directivo-escritorios" },
+          { label: "Ejecutivos", slug: "ejecutivo" },
+          { label: "Mesas de trabajo", slug: "mesas-de-trabajo" },
+        ],
+      },
+    ],
+  },
   {
     label: "Sillas",
     href: "/catalogo/sillas",
@@ -90,106 +116,137 @@ export const megaMenu: MegaGroup[] = [
           { label: "Ejecutivas", slug: "ejecutivo-sillas" },
           { label: "Operativas", slug: "operativas" },
           { label: "De visita", slug: "de-visita" },
-        ],
-      },
-      {
-        title: "Por espacio",
-        items: [
-          { label: "Línea Restaurante", slug: "linea-de-restaruante" },
-          { label: "Línea Escolar", slug: "linea-escolar" },
           { label: "Industriales", slug: "industriales" },
-          { label: "Interiorismo", slug: "interiorismo" },
-        ],
-      },
-    ],
-  },
-  {
-    label: "Escritorios",
-    href: "/catalogo/escritorios",
-    blurb:
-      "Escritorios y estaciones fabricados a la medida de tu planta. Mándanos el plano y te devolvemos la distribución.",
-    featuredCategorySlug: "directivo-escritorios",
-    columns: [
-      {
-        title: "Escritorios",
-        href: "escritorios",
-        items: [
-          { label: "Directivos", slug: "directivo-escritorios" },
-          { label: "Ejecutivos", slug: "ejecutivo" },
-          { label: "Mesas de trabajo", slug: "mesas-de-trabajo" },
-        ],
-      },
-      {
-        title: "Espacio de trabajo",
-        items: [
-          { label: "Centros de trabajo", slug: "centros-de-trabajo" },
-          { label: "Línea Prestige", slug: "linea-prestige-2" },
-        ],
-      },
-    ],
-  },
-  {
-    // Etiqueta corta a propósito: en la barra compite por ancho con otras
-    // cuatro. El panel ya explica que incluye sillones y sala de espera.
-    label: "Recepción",
-    href: "/catalogo/recepciones",
-    blurb:
-      "Lo primero que ve tu cliente. Recepciones a medida y salas de espera que aguantan uso rudo.",
-    featuredCategorySlug: "recepciones",
-    columns: [
-      {
-        title: "Recepción",
-        items: [{ label: "Recepciones", slug: "recepciones" }],
-      },
-      {
-        title: "Sillones",
-        href: "sillones",
-        items: [
-          { label: "Sala de espera", slug: "sala-de-espera" },
-          { label: "Directivos", slug: "directivos" },
-          { label: "Ejecutivos", slug: "ejecutivos" },
         ],
       },
     ],
   },
   {
     label: "Almacenamiento",
-    href: "/catalogo/muebles-metalicos",
+    href: "/catalogo/otros-muebles",
     blurb:
-      "Archivo, resguardo y guardado. Lámina calibre comercial con acabado electrostático.",
-    featuredCategorySlug: "lockers",
+      "Archivo y guardado para equipo de trabajo. Lámina calibre comercial o madera laminada con herrajes de calidad.",
+    featuredCategorySlug: "libreros",
     columns: [
       {
-        title: "Metálicos",
-        href: "muebles-metalicos",
-        items: [
-          { label: "Lockers", slug: "lockers" },
-          { label: "Archiveros", slug: "archiveros" },
-          { label: "Cajas fuertes", slug: "caja-fuerte" },
-        ],
-      },
-      {
-        title: "Complementos",
-        href: "otros-muebles",
+        title: "Mobiliario",
         items: [
           { label: "Libreros", slug: "libreros" },
-          { label: "Credenzas", slug: "credenza" },
+          { label: "Archiveros", slug: "archiveros" },
           { label: "Cajoneras", slug: "cajoneras" },
-          { label: "Muebles en general", slug: "muebles-en-general" },
+          { label: "Credenzas", slug: "credenza" },
         ],
       },
     ],
   },
   {
-    label: "Líneas especiales",
-    href: "/catalogo",
+    label: "Recepciones",
+    href: "/catalogo/recepciones",
     blurb:
-      "Proyectos que salen del mobiliario de oficina: gimnasios corporativos, punto de venta e interiorismo completo.",
-    featuredCategorySlug: "interiorismo-otros-muebles",
+      "Lo primero que ve tu cliente. Recepciones a medida con el logo y los colores de tu marca.",
+    featuredCategorySlug: "recepciones",
     columns: [
       {
-        title: "Líneas",
+        title: "Modelos",
+        items: [{ label: "Recepciones", slug: "recepciones" }],
+      },
+    ],
+  },
+  {
+    // Nomenclatura comercial actual para los centros de trabajo lineales
+    // que el dump sigue llamando "centros-de-trabajo".
+    label: "Estaciones bench",
+    href: "/catalogo/centros-de-trabajo",
+    blurb:
+      "Mesas lineales para equipos que comparten espacio. Estructura metálica con cubiertas en melamina o madera.",
+    featuredCategorySlug: "centros-de-trabajo",
+    columns: [
+      {
+        title: "Modelos",
         items: [
+          { label: "Centros de trabajo", slug: "centros-de-trabajo" },
+        ],
+      },
+    ],
+  },
+
+  /* ── Fila 2 ────────────────────────────────────────────────────── */
+  {
+    label: "Mesas de juntas",
+    href: "/catalogo/mesas-de-trabajo",
+    blurb:
+      "Mesas para sala de juntas, capacitación y consejo. Formas rectangular, racetrack y modular.",
+    featuredCategorySlug: "mesas-de-trabajo",
+    columns: [
+      {
+        title: "Modelos",
+        items: [{ label: "Mesas de trabajo", slug: "mesas-de-trabajo" }],
+      },
+    ],
+  },
+  {
+    label: "Muebles metálicos",
+    href: "/catalogo/muebles-metalicos",
+    blurb:
+      "Resguardo con lámina calibre comercial y acabado electrostático horneado.",
+    featuredCategorySlug: "lockers",
+    columns: [
+      {
+        title: "Modelos",
+        items: [
+          { label: "Lockers", slug: "lockers" },
+          { label: "Archiveros", slug: "archiveros" },
+          { label: "Cajas fuertes", slug: "caja-fuerte" },
+          { label: "Muebles metálicos", slug: "muebles-metalicos" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Salas de espera",
+    href: "/catalogo/sala-de-espera",
+    blurb:
+      "Sillones y bancas para lobbies, consultorios y áreas de atención a cliente.",
+    featuredCategorySlug: "sala-de-espera",
+    columns: [
+      {
+        title: "Mobiliario",
+        items: [
+          { label: "Sala de espera", slug: "sala-de-espera" },
+          { label: "Sillones directivos", slug: "directivos" },
+          { label: "Sillones ejecutivos", slug: "ejecutivos" },
+        ],
+      },
+    ],
+  },
+  {
+    // El cliente lo quiere en el menú aunque aún no haya página activa:
+    // el valor comercial es que aquí sí se publican precios. Link al
+    // catálogo general mientras no haya sección propia.
+    label: "Ofertas",
+    href: "/catalogo",
+    blurb:
+      "Piezas con precio público listo para comprar. Sección en construcción.",
+    featuredCategorySlug: "muebles-en-general",
+    columns: [
+      {
+        title: "Próximamente",
+        items: [],
+      },
+    ],
+  },
+  {
+    label: "Línea Terraza / Restaurante",
+    href: "/catalogo/linea-de-restaruante",
+    blurb:
+      "Mobiliario para hostelería y espacios al aire libre. Materiales con resistencia a la intemperie.",
+    featuredCategorySlug: "linea-de-restaruante",
+    columns: [
+      {
+        title: "Línea",
+        items: [
+          { label: "Línea Restaurante", slug: "linea-de-restaruante" },
+          { label: "Línea Escolar", slug: "linea-escolar" },
           { label: "Interiorismo", slug: "interiorismo-otros-muebles" },
           { label: "Fitness", slug: "fitness" },
           { label: "Góndola", slug: "gondola" },

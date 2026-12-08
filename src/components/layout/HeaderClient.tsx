@@ -352,19 +352,23 @@ function ProductsPanel({
       onMouseLeave={onLeave}
       className="absolute inset-x-0 top-full hidden border-b border-ink-200 bg-paper shadow-[0_24px_48px_-24px_rgb(26_25_23/0.25)] lg:block"
     >
-      <div className="container-page grid grid-cols-12 gap-8 py-10">
+      {/* El panel ahora lleva diez grupos en dos filas de cinco — el mockup
+          del cliente los organiza así. La columna izquierda se encoge para
+          que cada grupo tenga aire real; en pantallas <1280px la columna
+          de texto baja arriba para no partir el grid. */}
+      <div className="container-page grid grid-cols-12 gap-x-8 gap-y-6 py-10">
         {/* Encabezado del catálogo */}
-        <div className="col-span-3 border-r border-ink-200 pr-8">
+        <div className="col-span-12 border-ink-200 pb-6 xl:col-span-2 xl:border-r xl:border-b-0 xl:pr-6 xl:pb-0">
           <p className="eyebrow text-ink-400">Catálogo general</p>
           <p className="mt-3 text-sm leading-relaxed text-ink-600">
-            Piezas individuales de fabricación propia para reposición o
-            compras puntuales. ¿Equipas un espacio completo?{" "}
+            Piezas de fabricación propia para reposición o compras puntuales.
+            ¿Equipas un espacio completo?{" "}
             <Link href="/proyectos" className="font-medium text-brand-600 hover:text-brand-700">
               Conoce Proyectos
             </Link>
             .
           </p>
-          <div className="mt-5 flex flex-col gap-2 text-sm font-medium">
+          <div className="mt-4 flex flex-col gap-2 text-sm font-medium">
             <Link href="/catalogo" className="text-ink-900 hover:text-brand-600">
               Ver todos los productos →
             </Link>
@@ -374,35 +378,44 @@ function ProductsPanel({
           </div>
         </div>
 
-        {/* Una columna por línea de producto */}
-        <div className="col-span-9 grid grid-cols-5 gap-x-6">
-          {groups.map((group) => (
-            <div key={group.label}>
-              <Link
-                href={group.href}
-                className="eyebrow mb-3 block text-ink-900 hover:text-brand-600"
-              >
-                {group.label}
-              </Link>
-              <ul className="space-y-0.5">
-                {group.columns
-                  .flatMap((column) => column.items)
-                  .map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        className="flex items-baseline justify-between gap-2 py-1 text-sm text-ink-700 transition-colors hover:text-brand-600"
-                      >
-                        <span>{item.label}</span>
-                        <span className="text-[11px] tabular-nums text-ink-300">
-                          {item.count}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          ))}
+        {/* Dos filas de cinco grupos */}
+        <div className="col-span-12 grid grid-cols-5 gap-x-6 gap-y-7 xl:col-span-10">
+          {groups.map((group) => {
+            const items = group.columns.flatMap((column) => column.items);
+            return (
+              <div key={group.label}>
+                <Link
+                  href={group.href}
+                  className="eyebrow mb-3 block text-ink-900 hover:text-brand-600"
+                >
+                  {group.label}
+                </Link>
+                {items.length > 0 ? (
+                  <ul className="space-y-0.5">
+                    {items.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="flex items-baseline justify-between gap-2 py-1 text-sm text-ink-700 transition-colors hover:text-brand-600"
+                        >
+                          <span>{item.label}</span>
+                          <span className="text-[11px] tabular-nums text-ink-300">
+                            {item.count}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  // Columna sin hijos (p.ej. "Ofertas", que el cliente quiere
+                  // en el menú aunque la sección aún no esté publicada).
+                  <p className="pt-0.5 text-xs leading-relaxed text-ink-400">
+                    Sección en construcción.
+                  </p>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </motion.div>
