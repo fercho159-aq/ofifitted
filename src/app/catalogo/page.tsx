@@ -20,6 +20,14 @@ export const metadata: Metadata = {
     "Todo el mobiliario de oficina que fabricamos: sillas, escritorios, recepciones, almacenamiento y líneas especiales.",
 };
 
+/**
+ * Listado raíz del catálogo (Fase 2 · H5 · parte 2).
+ *
+ * Mantiene la lógica (categorías root + sublíneas visibles) pero cambia
+ * el tratamiento visual: hero con línea roja y titular en dos tonos,
+ * grid de categorías con fondo sand-100 en los visores y micro-detalle
+ * de hover alineado al resto del rediseño.
+ */
 export default function CatalogPage() {
   const roots = getRootCategories();
   const visualizable = getVisualizableProducts();
@@ -28,14 +36,18 @@ export default function CatalogPage() {
 
   return (
     <>
-      <section className="border-b border-ink-200 bg-white">
-        <div className="container-page py-14 md:py-20">
+      <section className="border-b border-ink-200 bg-paper">
+        <div className="container-page py-16 md:py-24">
           <Reveal>
-            <p className="eyebrow text-accent-600">Catálogo general</p>
-            <h1 className="heading-section mt-3 max-w-3xl">
-              {catalogStats.products} modelos, todos fabricados por nosotros.
+            <p className="eyebrow flex items-center gap-3 text-accent-600">
+              <span className="inline-block h-px w-10 bg-accent-600" />
+              Catálogo general
+            </p>
+            <h1 className="heading-section mt-4 max-w-3xl">
+              {catalogStats.products} modelos,{" "}
+              <span className="text-ink-500">todos fabricados por nosotros.</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-600">
               Lo que ves aquí es lo que sale de nuestra planta. Cualquier
               modelo se puede ajustar en medida, acabado y tapiz: mándanos tu
               requerimiento y lo fabricamos.
@@ -44,12 +56,12 @@ export default function CatalogPage() {
         </div>
       </section>
 
-      <section className="container-page py-14 md:py-20">
+      <section className="container-page py-16 md:py-20">
         <RevealGroup
-          className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
           step={0.06}
         >
-          {roots.map((category) => {
+          {roots.map((category, i) => {
             const cover = getCategoryCover(category);
             const children = getChildren(category).slice(0, 5);
 
@@ -57,7 +69,17 @@ export default function CatalogPage() {
               <RevealItem key={category.slug}>
                 <article>
                   <Link href={`/catalogo/${category.slug}`} className="group block">
-                    <div className="relative aspect-4/3 overflow-hidden bg-white">
+                    <div className="relative aspect-4/3 overflow-hidden bg-sand-100">
+                      {/* Línea roja superior que crece al hover. */}
+                      <span
+                        aria-hidden
+                        className="absolute top-0 left-0 z-10 h-[2px] w-0 bg-accent-600 transition-all duration-500 ease-[var(--ease-brand)] group-hover:w-full"
+                      />
+                      {/* Número tabular arriba a la derecha — mismo gesto
+                          que las cards del bento y del VideoReel. */}
+                      <span className="absolute top-3 right-3 z-10 font-[family-name:var(--font-display)] text-xs tabular-nums text-ink-400">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                       {cover ? (
                         <Image
                           src={cover.src}
@@ -73,23 +95,23 @@ export default function CatalogPage() {
                       )}
                     </div>
 
-                    <div className="mt-4 flex items-baseline justify-between gap-3">
-                      <h2 className="text-lg font-medium text-ink-900 transition-colors group-hover:text-brand-600">
+                    <div className="mt-5 flex items-baseline justify-between gap-3">
+                      <h2 className="font-[family-name:var(--font-display)] text-xl font-medium text-ink-900 transition-colors group-hover:text-accent-600">
                         {category.name}
                       </h2>
                       <span className="text-xs tabular-nums text-ink-400">
-                        {category.productCount}
+                        {category.productCount} modelos
                       </span>
                     </div>
                   </Link>
 
                   {children.length > 0 && (
-                    <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                    <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
                       {children.map((child) => (
                         <li key={child.slug}>
                           <Link
                             href={`/catalogo/${child.slug}`}
-                            className="text-sm text-ink-500 transition-colors hover:text-brand-600"
+                            className="text-sm text-ink-500 transition-colors hover:text-accent-600"
                           >
                             {child.name}
                           </Link>

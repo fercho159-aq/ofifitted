@@ -34,6 +34,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/**
+ * Listado por categoría (Fase 2 · H5 · parte 3).
+ *
+ * Mismo esqueleto: migas + hero + sublíneas + grid de productos + CTA
+ * de cierre. Cambia el lenguaje visual para alinear con el resto:
+ *
+ * - Hero sobre sand-100 (neutral cálido) con línea roja en el eyebrow
+ *   y titular grande con tracking negativo — el nombre de la categoría
+ *   se lee como titular editorial, no como h1 de listado.
+ * - Sublíneas como pills con el mismo estilo que los tags de la ficha.
+ * - CTA de cierre pasa a panel plum-900 (mismo tratamiento que el
+ *   panel de cotización de la ficha): es una zona de conversión y
+ *   debe destacar contra el paper del listado.
+ */
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
   const category = getCategoryBySlug(slug);
@@ -44,12 +58,18 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      {/* Encabezado */}
-      <section className="border-b border-ink-200 bg-white">
-        <div className="container-page py-12 md:py-16">
+      {/* ── Hero / encabezado ── */}
+      <section className="border-b border-ink-200 bg-sand-100">
+        <div className="container-page py-14 md:py-20">
           <Reveal preset="up">
-            <nav aria-label="Ruta" className="mb-5 flex items-center gap-2 text-xs">
-              <Link href="/catalogo" className="text-ink-500 hover:text-brand-600">
+            <nav
+              aria-label="Ruta"
+              className="mb-6 flex items-center gap-2 text-xs"
+            >
+              <Link
+                href="/catalogo"
+                className="text-ink-500 hover:text-accent-600"
+              >
                 Catálogo
               </Link>
               <span className="text-ink-300" aria-hidden>
@@ -58,24 +78,31 @@ export default async function CategoryPage({ params }: Props) {
               <span className="text-ink-900">{category.name}</span>
             </nav>
 
-            <h1 className="heading-section max-w-3xl">{category.name}</h1>
+            <p className="eyebrow flex items-center gap-3 text-accent-600">
+              <span className="inline-block h-px w-10 bg-accent-600" />
+              Línea de catálogo
+            </p>
 
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600">
+            <h1 className="mt-4 max-w-3xl font-[family-name:var(--font-display)] text-4xl leading-[1.05] font-medium tracking-[-0.01em] text-ink-900 md:text-5xl lg:text-6xl">
+              {category.name}
+            </h1>
+
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-600">
               {category.description ||
                 `${products.length} modelos fabricados en nuestra planta. Todos se pueden ajustar en medidas, acabado y tapiz según tu proyecto.`}
             </p>
           </Reveal>
 
           {children.length > 0 && (
-            <RevealGroup className="mt-8 flex flex-wrap gap-2" step={0.04}>
+            <RevealGroup className="mt-10 flex flex-wrap gap-2" step={0.04}>
               {children.map((child) => (
                 <RevealItem key={child.slug}>
                   <Link
                     href={`/catalogo/${child.slug}`}
-                    className="inline-flex items-baseline gap-2 border border-ink-200 bg-paper px-4 py-2 text-sm text-ink-700 transition-colors hover:border-brand-600 hover:text-brand-600"
+                    className="group inline-flex items-baseline gap-2 border border-ink-900/15 bg-white px-4 py-2 text-sm text-ink-700 transition-all hover:border-accent-600 hover:bg-accent-600 hover:text-white"
                   >
                     {child.name}
-                    <span className="text-xs tabular-nums text-ink-400">
+                    <span className="text-xs tabular-nums text-ink-400 transition-colors group-hover:text-white/70">
                       {child.productCount}
                     </span>
                   </Link>
@@ -86,9 +113,9 @@ export default async function CategoryPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Rejilla de producto */}
-      <section className="container-page py-12 md:py-16">
-        <p className="mb-8 text-sm text-ink-500">
+      {/* ── Grid de producto ── */}
+      <section className="container-page py-14 md:py-20">
+        <p className="mb-10 text-sm text-ink-500 tabular-nums">
           {products.length}{" "}
           {products.length === 1 ? "modelo" : "modelos"} en esta línea
         </p>
@@ -121,24 +148,56 @@ export default async function CategoryPage({ params }: Props) {
         )}
       </section>
 
-      {/* Cierre */}
-      <section className="border-t border-ink-200 bg-white">
-        <div className="container-page flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="heading-section">¿No encuentras la medida?</h2>
-            <p className="mt-2 max-w-lg text-ink-600">
-              Fabricamos sobre pedido. Mándanos las medidas y el acabado que
-              necesitas y te cotizamos el mueble exacto.
-            </p>
+      {/* ── Cierre: panel oscuro de conversión ── */}
+      <section className="bg-paper">
+        <div className="container-page py-14 md:py-20">
+          <div className="relative bg-plum-900 p-8 text-white md:p-12">
+            <span
+              aria-hidden
+              className="absolute top-0 left-0 h-[2px] w-20 bg-accent-600"
+            />
+            <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end md:gap-12">
+              <div>
+                <p className="eyebrow flex items-center gap-3 text-accent-400">
+                  <span className="inline-block h-px w-10 bg-accent-400" />
+                  Fabricación sobre pedido
+                </p>
+                <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl leading-tight font-medium text-white md:text-4xl">
+                  ¿No encuentras la medida{" "}
+                  <span className="text-sand-100/60">o el acabado exacto?</span>
+                </h2>
+                <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/75">
+                  Fabricamos sobre pedido. Mándanos las medidas, el acabado y
+                  el tapiz que necesitas y te cotizamos el mueble exacto para
+                  tu proyecto.
+                </p>
+              </div>
+              <a
+                href={whatsappUrl(waMessages.category(category.name))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex w-full items-center justify-center gap-2 bg-accent-600 px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-accent-700 md:w-auto"
+              >
+                Cotizar a medida
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  aria-hidden
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  <path
+                    d="M5 12h14M13 6l6 6-6 6"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
           </div>
-          <a
-            href={whatsappUrl(waMessages.category(category.name))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 bg-accent-600 px-7 py-4 text-sm font-medium text-white transition-colors hover:bg-accent-700"
-          >
-            Cotizar a medida
-          </a>
         </div>
       </section>
     </>
