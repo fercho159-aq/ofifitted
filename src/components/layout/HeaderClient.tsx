@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { SearchBar } from "@/components/layout/SearchBar";
-import { searchProducts, type SearchResult } from "@/lib/search-action";
+import { searchProducts, type SearchResponse } from "@/lib/search-action";
 import { trackConversion } from "@/lib/gtag";
 import { drawer, megaPanel, overlay } from "@/lib/motion";
 import { contact, waMessages, whatsappUrl, WHATSAPP_NUMBER } from "@/lib/site";
@@ -651,26 +651,30 @@ function MobileDrawer({
 
 /* ══════════════════════════════════════════════════════════════════ */
 
+const EMPTY_SEARCH: SearchResponse = { results: [], total: 0, categories: [] };
+
 function DrawerSearch({ onNavigate }: { onNavigate: () => void }) {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [data, setData] = useState<SearchResponse>(EMPTY_SEARCH);
   const [loading, setLoading] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const doSearch = useCallback((q: string) => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
     if (q.trim().length < 2) {
-      setResults([]);
+      setData(EMPTY_SEARCH);
       setLoading(false);
       return;
     }
     setLoading(true);
     debounceRef.current = setTimeout(async () => {
       const r = await searchProducts(q);
-      setResults(r);
+      setData(r);
       setLoading(false);
     }, 200);
   }, []);
+
+  const results = data.results;
 
   return (
     <div className="border-b border-ink-100 px-5 py-3">
@@ -692,7 +696,7 @@ function DrawerSearch({ onNavigate }: { onNavigate: () => void }) {
         {query && (
           <button
             type="button"
-            onClick={() => { setQuery(""); setResults([]); }}
+            onClick={() => { setQuery(""); setData(EMPTY_SEARCH); }}
             className="text-ink-400"
             aria-label="Limpiar búsqueda"
           >

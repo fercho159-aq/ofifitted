@@ -1,47 +1,74 @@
 "use server";
 
-import { getProducts, type ProductImage } from "./catalog";
+import {
+  getCategories,
+  getProductCategories,
+  getProducts,
+  type ProductImage,
+} from "./catalog";
+import { displayName } from "./taxonomy";
 
 export type SearchResult = {
   slug: string;
   title: string;
   image: ProductImage | null;
+  category: string | null;
+  categorySlug: string | null;
 };
 
-export async function searchProducts(query: string): Promise<SearchResult[]> {
+export type SearchResponse = {
+  results: SearchResult[];
+  total: number;
+  /** Categorías cuyo nombre contiene la consulta. */
+  categories: { slug: string; name: string; count: number }[];
+};
+
+const RESULT_LIMIT = 6;
+
+function scoreTitle(title: string, q: string, words: string[]): number {
+  if (title === q) return 100;
+  if (title.startsWith(q)) return 80;
+  if (title.includes(q)) return 60;
+  const matched = words.filter((w) => title.includes(w));
+  if (matched.length === words.length) return 40;
+  if (matched.length > 0) return 20 * (matched.length / words.length);
+  return 0;
+}
+
+export async function searchProducts(query: string): Promise<SearchResponse> {
   const q = query.trim().toLowerCase();
-  if (q.length < 2) return [];
+  if (q.length < 2) return { results: [], total: 0, categories: [] };
 
   const words = q.split(/\s+/);
   const products = getProducts();
 
   const matches: { product: (typeof products)[number]; score: number }[] = [];
-
   for (const p of products) {
-    const title = p.title.toLowerCase();
-    let score = 0;
-
-    if (title === q) {
-      score = 100;
-    } else if (title.startsWith(q)) {
-      score = 80;
-    } else if (title.includes(q)) {
-      score = 60;
-    } else {
-      const matched = words.filter((w) => title.includes(w));
-      if (matched.length === words.length) score = 40;
-      else if (matched.length > 0) score = 20 * (matched.length / words.length);
-    }
-
+    const score = scoreTitle(p.title.toLowerCase(), q, words);
     if (score > 0) matches.push({ product: p, score });
   }
+  matches.sort((a, b) => b.score - a.score);
 
-  return matches
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 4)
-    .map((m) => ({
+  const results: SearchResult[] = matches.slice(0, RESULT_LIMIT).map((m) => {
+    const cat = getProductCategories(m.product)[0] ?? null;
+    return {
       slug: m.product.slug,
       title: m.product.title,
       image: m.product.images[0] ?? null,
-    }));
+      category: cat ? displayName(cat.slug, cat.name) : null,
+      categorySlug: cat?.slug ?? null,
+    };
+  });
+
+  const categories = getCategories()
+    .filter((c) => c.productCount > 0)
+    .map((c) => ({
+      slug: c.slug,
+      name: displayName(c.slug, c.name),
+      count: c.productCount,
+    }))
+    .filter((c) => c.name.toLowerCase().includes(q))
+    .slice(0, 3);
+
+  return { results, total: matches.length, categories };
 }
