@@ -6,6 +6,7 @@
  * catálogo se mueva a un CMS, solo cambia este archivo.
  */
 import rawCatalog from "@/data/catalog.json";
+import catalogOverrides from "@/data/catalog-overrides.json";
 import cutoutsData from "@/data/cutouts.json";
 import { displayName, HIDDEN_CATEGORY_SLUGS } from "./taxonomy";
 
@@ -38,6 +39,13 @@ export type Product = {
    * hay fondo que quitar.
    */
   cutout: ProductCutout | null;
+  /**
+   * Slugs de los PDFs del `/catalogos` donde el producto aparece.
+   * Lo llena la heurística de `scripts/match-catalogs.py` cruzando los
+   * nombres de los PDFs contra los títulos del dump. Vacío cuando no
+   * matcheó ningún catálogo analizado.
+   */
+  catalogs: string[];
 };
 
 export type ProductModel = {
@@ -120,6 +128,22 @@ function toCategory(c: RawCategory): Category {
   };
 }
 
+/* ── Overrides manuales ───────────────────────────────────────────────
+   El cliente pidió publicar sólo los productos que aparecen en los
+   primeros cuatro PDFs de catálogos. La heurística que los cruza vive
+   en `scripts/match-catalogs.py` y guarda su resultado en
+   `catalog-overrides.json` (un sidecar aparte para que la regeneración
+   de `catalog.json` por `import-media.mjs` no lo pise).
+
+   Si un producto no está en `hidden` ni en `catalogsByProduct`, significa
+   que no se pudo evaluar (título sin tokens distintivos): se deja
+   visible por seguridad, con `catalogs: []`. */
+const HIDDEN_PRODUCT_SLUGS = new Set<string>(catalogOverrides.hidden);
+const CATALOGS_BY_PRODUCT = catalogOverrides.catalogsByProduct as Record<
+  string,
+  string[]
+>;
+
 function toProduct(p: RawProduct): Product {
   return {
     wpId: p.wpId,
@@ -138,17 +162,28 @@ function toProduct(p: RawProduct): Product {
           height: CUTOUTS[p.slug].height,
         }
       : null,
+    catalogs: CATALOGS_BY_PRODUCT[p.slug] ?? [],
   };
 }
 
-const allCategories: Category[] = (rawCatalog.categories as RawCategory[]).map(
-  toCategory
-);
-
-/** Solo productos con al menos una imagen: sin foto no hay ficha que valga. */
+/** Solo productos con imagen y no marcados como ocultos por los overrides. */
 const allProducts: Product[] = (rawCatalog.products as RawProduct[])
   .map(toProduct)
-  .filter((p) => p.images.length > 0);
+  .filter((p) => p.images.length > 0 && !HIDDEN_PRODUCT_SLUGS.has(p.slug));
+
+/* productCount del dump quedó desactualizado al ocultar productos; se
+   recalcula a partir del catálogo filtrado para que las tarjetas de
+   categoría y el mega menú muestren el conteo real. */
+const productCountByCat = new Map<number, number>();
+for (const p of allProducts) {
+  for (const id of p.categoryIds) {
+    productCountByCat.set(id, (productCountByCat.get(id) ?? 0) + 1);
+  }
+}
+
+const allCategories: Category[] = (rawCatalog.categories as RawCategory[])
+  .map(toCategory)
+  .map((c) => ({ ...c, productCount: productCountByCat.get(c.id) ?? 0 }));
 
 const categoriesById = new Map(allCategories.map((c) => [c.id, c]));
 const categoriesBySlug = new Map(allCategories.map((c) => [c.slug, c]));

@@ -11,6 +11,7 @@ import {
   getProducts,
   getRelatedProducts,
 } from "@/lib/catalog";
+import { formatSize, getCatalogBySlug } from "@/lib/catalogs";
 import { contact, waMessages, whatsappUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -221,6 +222,60 @@ export default async function ProductPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
+
+              {/* ── Lo encuentras en… ──
+                  Los PDFs publicados que incluyen esta pieza. El match se
+                  resuelve en build desde `catalog-overrides.json`; si un
+                  slug ya no está publicado, `getCatalogBySlug` devuelve
+                  undefined y se filtra. */}
+              {(() => {
+                const inCatalogs = product.catalogs
+                  .map((slug) => getCatalogBySlug(slug))
+                  .filter((c): c is NonNullable<typeof c> => Boolean(c));
+                if (inCatalogs.length === 0) return null;
+                return (
+                  <div className="mt-10 border-t border-ink-200 pt-6">
+                    <p className="eyebrow text-ink-400">
+                      Lo encuentras en{" "}
+                      {inCatalogs.length === 1 ? "este catálogo" : "estos catálogos"}
+                    </p>
+                    <ul className="mt-3 space-y-2">
+                      {inCatalogs.map((c) => (
+                        <li key={c.slug}>
+                          <a
+                            href={c.pdf}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group flex items-center justify-between gap-3 border border-ink-200 px-4 py-3 transition-colors hover:border-brand-600"
+                          >
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-medium text-ink-900 group-hover:text-brand-600">
+                                {c.title}
+                              </p>
+                              <p className="mt-0.5 text-xs text-ink-500">
+                                {c.summary}
+                              </p>
+                            </div>
+                            <div className="flex shrink-0 items-center gap-2 text-xs text-ink-400">
+                              <span>{formatSize(c.sizeBytes)}</span>
+                              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden className="text-brand-600">
+                                <path
+                                  d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"
+                                  stroke="currentColor"
+                                  strokeWidth="1.7"
+                                  fill="none"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </div>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
             </Reveal>
           </div>
         </div>

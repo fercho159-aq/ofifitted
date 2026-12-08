@@ -1,0 +1,1539 @@
+{
+  "generatedAt": "2026-12-08",
+  "generatedBy": "scratchpad/match_by_name.py — heurística por nombre contra 4 PDFs",
+  "pdfsAnalyzed": [
+    "silleria-black",
+    "silleria-econo",
+    "catalogo-ofifitted-2026",
+    "sillas-bancos-trabajo"
+  ],
+  "hidden": [
+    "altea-01-2",
+    "altea-02-2",
+    "altea-03-2",
+    "altea-04-2",
+    "altea-05-2",
+    "altus-2",
+    "archivero-horizontal-18",
+    "axio-01-2",
+    "axio-03-2",
+    "axio-16-2",
+    "axio-18-2",
+    "axio-19-2",
+    "banca-4-plazas-cromo-re-941-2",
+    "banca-siluetta-al-943-2",
+    "banca-sky-43-2",
+    "banca-stampa-al-983-2",
+    "banca-triton-43-plazas-2",
+    "banco-bing-2",
+    "banco-cory-2",
+    "banco-soqo-2",
+    "banco-stilissima-2",
+    "banco-tilat-2",
+    "banco-tolix-2",
+    "blokhuse-2",
+    "bote-de-basura-metalico-2",
+    "caballerizas-2",
+    "caja-fuerte-empotrable-12",
+    "caja-morrallera-4",
+    "cajonera-c2p-2",
+    "cajonera-metalica-basica-2",
+    "cajonera-movil-2",
+    "cartagena-ejecutivo-2",
+    "cartagena-visita-4",
+    "centuria-directivo-2",
+    "cofre-electronico-empotrable-4",
+    "comedor-vasari-2",
+    "comoda-metalica-2",
+    "comoda-modular-2",
+    "conjunto-armonia-2",
+    "conjunto-charlote-2",
+    "conjunto-dansy-2",
+    "conjunto-directivo-2",
+    "conjunto-ejecutivo-brenn-2",
+    "conjunto-ejecutivo-miami-2",
+    "conjunto-miami-2",
+    "conjunto-nex-2",
+    "cristal-esmerilado-jm-909ge-2",
+    "cristal-jm-1070a-2",
+    "cristal-jm-909g-2",
+    "cristal-templado-jm-ut56-2",
+    "cubo-1-36-2",
+    "cubo-90-2",
+    "cubo-esquina-2",
+    "directivo-napo-2",
+    "divetro-240-2",
+    "divetro-360-2",
+    "ejecutivo-escuadra-2",
+    "ejecutivo-mayorca-2",
+    "escritorio-boho-2",
+    "escritorio-cristal-templado-2",
+    "escritorio-cristal-templado-jm-ut57-2",
+    "escritorio-dak-2",
+    "escritorio-ejecutivo-bohom-2",
+    "escritorio-ejecutivo-linea-italia-2",
+    "escritorio-ejecutivo-paq-cil-2",
+    "escritorio-espo-2",
+    "escritorio-forza-2",
+    "escritorio-jm-1321-2",
+    "escritorio-jm-1361-2",
+    "escritorio-jr-gne-712-2",
+    "escritorio-macau-2",
+    "escritorio-orion-2",
+    "escritorio-practi-k-2",
+    "escritorio-versk-2",
+    "escritorio-xpress-2",
+    "estante-de-medicina-4",
+    "evo-fast-01-2",
+    "evo-fast-02-2",
+    "evo-fast-03-2",
+    "fintness-estudio-walk-2",
+    "fitness-studio-bike-al-5500-2",
+    "frankfurt-2",
+    "gabinete-metalico-universal-para-oficina-2",
+    "gabinete-universal-2",
+    "gamer-002-2",
+    "gamer-003-2",
+    "genova-2",
+    "georgia-2",
+    "gondola-a-pared-4",
+    "hannover-2",
+    "hit-vivanti-2",
+    "indiana-2",
+    "jm-909m-2",
+    "leva-01-2",
+    "leva-02-2",
+    "locker-de-2-puertas-con-ventila-2",
+    "locker-de-4321-puerta-con-rejilla-2",
+    "locker-estandar-3-puertas-2",
+    "locker-estandar-5-puertas-2",
+    "louis-2",
+    "manchester-ejecutivo-2",
+    "mesa-comedor-vasari-2",
+    "mesa-de-centro-pianno-2",
+    "mesa-de-junta-pata-mia-2",
+    "mesa-de-juntas-armonia-2",
+    "mesa-de-juntas-mia-4",
+    "mesa-de-juntas-pianno-2",
+    "mesa-de-juntas-xl-2",
+    "mesa-de-usos-multiples-2",
+    "mesa-franky-2",
+    "mesa-gardenia-ct-2",
+    "mesa-premium-2",
+    "mesa-retractil-2",
+    "milano-2",
+    "mj-base-2",
+    "mj-basic-2",
+    "mj-cristal-2",
+    "mj-cristalt-2",
+    "mj-max-240-2",
+    "mj-max120-2",
+    "mj-nit-2",
+    "mj-think-2",
+    "mj-voul-2",
+    "modelo-alumcruada-2",
+    "modelo-alumedro-2",
+    "modelo-cidro-a-2",
+    "modelo-dublin-2",
+    "modulo-operativo-2-2",
+    "modulo-operativo-3-2",
+    "modulo-operativo-4",
+    "montreal-versa-2",
+    "paquete-directivo-3-2",
+    "paquete-ejecutivo-2",
+    "paquete-ejecutivo-armonia-2",
+    "pianno-01-2",
+    "pisa-con-librero-2",
+    "pofit-al-2535-2",
+    "practi-k-2",
+    "prestige-2",
+    "privacias-2",
+    "recepcion-trigo-2",
+    "repisa-2",
+    "resen-nacional-2",
+    "rocco-eames-con-pata-metalica-2",
+    "rodavento-2",
+    "secretarial-gne-706-2",
+    "secretarial-gne-710-2",
+    "secretarial-gnn-600-2",
+    "secretarial-gnn-670-2",
+    "secretarial-lindoia-2",
+    "secretarial-mayorca-2",
+    "secretarial-nacional-2",
+    "secretarial-resen-2",
+    "secretarial-suez-2",
+    "silla-aprendiz-2",
+    "silla-aspen-ohe-110-2",
+    "silla-belfast-2",
+    "silla-beretta-2",
+    "silla-bethel-2",
+    "silla-brindisi-visita-2",
+    "silla-camerun-ejecutiva-2",
+    "silla-camerun-visita-2",
+    "silla-cartagena-alto-4",
+    "silla-cartagena-bajo-2",
+    "silla-cory-2",
+    "silla-croacia-ejecutiva-2",
+    "silla-cromwell-2",
+    "silla-dava-2",
+    "silla-directiva-adelfa-2",
+    "silla-directiva-alessa-4",
+    "silla-directiva-chester-2",
+    "silla-directiva-meta-2",
+    "silla-directiva-paoly-2",
+    "silla-directiva-tukana-2",
+    "silla-drezzen-2",
+    "silla-eames-2",
+    "silla-ejecutiva-primma-versa-2",
+    "silla-ejecutiva-visita-tapizada-en-tela-re-1805-2",
+    "silla-ergoflex-2",
+    "silla-ergoli-2",
+    "silla-finistierre-ejecutiva-2",
+    "silla-finistierre-gris-2",
+    "silla-flux-al-2615-2",
+    "silla-flux-al2613-2",
+    "silla-gardenia-cc-2",
+    "silla-guillot-2",
+    "silla-harvey-ejecutiva-2",
+    "silla-honolulu-2",
+    "silla-iberia-2",
+    "silla-iron-2",
+    "silla-islandia-2",
+    "silla-italian-2",
+    "silla-joy-2",
+    "silla-komfort-versa-2",
+    "silla-lavori-2",
+    "silla-liberty-ejecutiva-2",
+    "silla-lisboa-2",
+    "silla-macro-versaal-418c-2",
+    "silla-manchester-ejecutiva-2",
+    "silla-manchester-visita-2",
+    "silla-maui-2",
+    "silla-natalino-ohe-705-2",
+    "silla-nova-al-416-2",
+    "silla-ohe-98-2",
+    "silla-operativa-clio-rs-660-2",
+    "silla-paoli-ohv-508-2",
+    "silla-peninsula-2",
+    "silla-perusa-2",
+    "silla-prisma-al-420-2",
+    "silla-qatar-2",
+    "silla-rocco-eames-2",
+    "silla-rusia-2",
+    "silla-stilissima-2",
+    "silla-t816-2",
+    "silla-t822-2",
+    "silla-tex-2",
+    "silla-therapy-ohe-53-2",
+    "silla-tilat-2",
+    "silla-tolix-2",
+    "silla-tototo-2",
+    "silla-varsovia-2",
+    "silla-vega-al-417-2",
+    "silla-visita-rm-9005-2",
+    "silla-vivanti-2",
+    "silla-w-1007-2",
+    "silla-york-gris-2",
+    "silla-york-negra-2",
+    "sillon-bolt-2",
+    "sillon-directivo-alusef-2",
+    "sillon-directivo-rm-9034-2",
+    "sillon-directivo-sidon-2",
+    "sillon-elution-ohe-99-2",
+    "sillon-gardenia-dl-2",
+    "sillon-gardenia-lc-2",
+    "sillon-porto-al-490-2",
+    "sillon-presidencial-rm-9000-2",
+    "sillon-shakespeare-2",
+    "sofa-brisa-1-plaza-2",
+    "sofa-brisa-2-plazas-2",
+    "sofa-brisa-3-plazas-2",
+    "sofa-brop-2",
+    "sofa-dico-al-530-1-plaza-2",
+    "sofa-hong-1-plaza-2",
+    "sofa-hong-2-plazas-2",
+    "sofa-ikory-2",
+    "sofa-wilmo-2",
+    "sofa-winner-3-2-1-plaza-versa-2",
+    "taburete-tolix-2",
+    "tempo-01-2",
+    "tempo-02-2",
+    "tempo-03-2",
+    "tempo-04-2",
+    "tempo-05-2",
+    "tempo-06-2",
+    "triceta-operativa-2",
+    "urbania-01-2",
+    "urbania-02-2",
+    "urbania-03-2",
+    "urbania-04-2",
+    "vasari-2",
+    "zion-2"
+  ],
+  "catalogsByProduct": {
+    "aire-bala-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "aire-en-v-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "aire-gota-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "aire-recto-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "aire-recto-en-l-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "alfiere-a-q-600-2": [
+      "silleria-black"
+    ],
+    "alfiere-a-t-600-2": [
+      "silleria-black"
+    ],
+    "archivero-vertical-6": [
+      "sillas-bancos-trabajo"
+    ],
+    "banca-en-polipropileno-3-plazas-cromo-re-931-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "banca-rewind-2-plazas-pintada-re-572-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "banca-rewind-3-plazas-cromo-re-573-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "banca-rewind-4-plazas-pintada-re-574-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "banca-stecca-8-2": [
+      "silleria-black"
+    ],
+    "banca-vesper-3pp-y-4pp-2": [
+      "silleria-black"
+    ],
+    "banco-alto-rewind-re-571-c-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "banco-dot-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "banco-industrial-antifatiga-puliuretano-ri-50-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "banco-momo-3-2": [
+      "silleria-black"
+    ],
+    "banco-piazza-3a-2": [
+      "silleria-black"
+    ],
+    "banco-piazza-3b-2": [
+      "silleria-black"
+    ],
+    "banco-pigreco-2": [
+      "silleria-black"
+    ],
+    "banco-ri-100-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "banco-split-3a-2": [
+      "silleria-black"
+    ],
+    "banco-split-3b-2": [
+      "silleria-black"
+    ],
+    "banco-stecca-5-2": [
+      "silleria-black"
+    ],
+    "banco-stecca-6-2": [
+      "silleria-black"
+    ],
+    "banco-stecca-7-2": [
+      "silleria-black"
+    ],
+    "banco-torre-s-2": [
+      "silleria-black"
+    ],
+    "banco-tulip-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "banco-vesper-3a-2": [
+      "silleria-black"
+    ],
+    "banco-vesper-3t-2": [
+      "silleria-black"
+    ],
+    "banco-villa-3-2": [
+      "silleria-black"
+    ],
+    "base-04-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "base-05-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "base-09-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "base-12-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "base-13-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "base-14-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "butaca-universitaria-de-lujo-re-981-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "butaca-universitaria-italiana-en-polipropileno-re-1069-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "butaca-universitaria-italiana-tapizada-re-1061-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "butaca-universitaria-re-921-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "caja-fuerte-en-distintas-medidas-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "caja-fuerte-en-forma-de-libro-4": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "cajonera-fija-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "cajonera-fija-de-1-cajon-papelero-y-un-cajon-archivero-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "carrito-transportador-de-libros-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "delta-2": [
+      "silleria-econo"
+    ],
+    "ejecutivo-de-melamina-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "equa-ohe-183-gris-2": [
+      "silleria-econo"
+    ],
+    "escritorio-de-dos-cajoneras-4": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "escritorio-delta-2": [
+      "silleria-econo"
+    ],
+    "escritorio-design-2": [
+      "silleria-black"
+    ],
+    "escritorio-ejecutivo-max-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "escritorio-esquinero-con-minimampara-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "escritorio-max-150-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "esquinero-armonia-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "esquinero-miami-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "gamer-001-2": [
+      "silleria-black"
+    ],
+    "gamer-arizona-2": [
+      "silleria-black"
+    ],
+    "gamer-lisboa-2": [
+      "silleria-black"
+    ],
+    "gamer-sapporo-2": [
+      "silleria-black"
+    ],
+    "gamer-tokio-2": [
+      "silleria-black"
+    ],
+    "gondola-central-4": [
+      "sillas-bancos-trabajo"
+    ],
+    "guarda-visible-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "gubi-ohm-131-2": [
+      "silleria-econo"
+    ],
+    "liberty-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "linea-alpha-2": [
+      "silleria-econo"
+    ],
+    "linea-de-revolution-2-2": [
+      "silleria-econo"
+    ],
+    "linea-ellitico-2": [
+      "silleria-econo"
+    ],
+    "linea-ellitico-net-2": [
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "linea-ellitico-plastica-2": [
+      "silleria-econo"
+    ],
+    "linea-innova-2": [
+      "silleria-econo"
+    ],
+    "linea-revolution-1-2": [
+      "silleria-econo"
+    ],
+    "linea-revolution-3-2": [
+      "silleria-econo"
+    ],
+    "linea-revolution-4-2": [
+      "silleria-econo"
+    ],
+    "linea-sistema-h-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "mesa-1-q-700-2": [
+      "silleria-black"
+    ],
+    "mesa-a-t-600-2": [
+      "silleria-black"
+    ],
+    "mesa-alfiere-b-q-600-2": [
+      "silleria-black"
+    ],
+    "mesa-alfiere-b-q-700-2": [
+      "silleria-black"
+    ],
+    "mesa-alfiere-b-t-600-2": [
+      "silleria-black"
+    ],
+    "mesa-alfiere-b-t-800-2": [
+      "silleria-black"
+    ],
+    "mesa-b-r-2400-2": [
+      "silleria-black"
+    ],
+    "mesa-de-juntas-aire-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "mesa-de-trabajo-max-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "mesa-de-trabajo-miami-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "mesa-de-trabajo-modular-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "mesa-magnolia-2": [
+      "silleria-econo"
+    ],
+    "mesa-oslo-2": [
+      "silleria-econo"
+    ],
+    "mesa-oslo-dt-2": [
+      "silleria-econo"
+    ],
+    "mesa-oslo-family-2": [
+      "silleria-econo"
+    ],
+    "mesa-russ-bt-2": [
+      "silleria-econo"
+    ],
+    "mesa-russ-ct-2": [
+      "silleria-econo"
+    ],
+    "mesa-stato-a-q-600-2": [
+      "silleria-black"
+    ],
+    "mesa-stato-b-q-600-4": [
+      "silleria-black"
+    ],
+    "mesa-stato-b-t-600-2": [
+      "silleria-black"
+    ],
+    "mesa-ta-1-q-600-2": [
+      "silleria-black"
+    ],
+    "mesa-ta-2-q-600-2": [
+      "silleria-black"
+    ],
+    "mesa-vu-a-r-1600-2": [
+      "silleria-black"
+    ],
+    "mesa-vu-a-r-2000-2": [
+      "silleria-black"
+    ],
+    "mesa-vu-b-q-900-2": [
+      "silleria-black"
+    ],
+    "mesa-vu-b-r-1600-2": [
+      "silleria-black"
+    ],
+    "mesa-vu-b-r-2000-2": [
+      "silleria-black"
+    ],
+    "mj-circular-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "modelo-alumin-alta-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "modelo-aluminio-baja-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "porta-cpu-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "pupitre-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "pupitre-de-capacitacion-1-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "pupitre-de-capacitacion-2-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "pupitre-de-capacitacion-3-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "pupitre-de-capacitacion-4-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "pupitre-quick-2": [
+      "sillas-bancos-trabajo",
+      "silleria-econo"
+    ],
+    "pupitre-re-1061-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "pupitre-skate-training-rm-9026-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "racks-de-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "rocco-eames-con-brazos-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-econo"
+    ],
+    "sec-metalico-arena-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "secretarial-jm-1171-malta-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "secretarial-jm-1181-fenix-2": [
+      "silleria-econo"
+    ],
+    "secretarial-jm-1184-fenix-3c-2": [
+      "silleria-econo"
+    ],
+    "secretarial-metalico-arena-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "secretarial-nacional-malta-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-air-ohv-133-2": [
+      "silleria-econo"
+    ],
+    "silla-air-ohv-134-2": [
+      "silleria-econo"
+    ],
+    "silla-alex-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-alufsen-ohe-403-2": [
+      "silleria-econo"
+    ],
+    "silla-alufsen-ohv-408-2": [
+      "silleria-econo"
+    ],
+    "silla-arne-2": [
+      "silleria-econo"
+    ],
+    "silla-arsenal-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-arsenal-con-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-arsenal-de-visita-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-arsenal-visita-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-athelier-2": [
+      "silleria-econo"
+    ],
+    "silla-athenas-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-athenas-ejecutiva-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-austria-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-austria-con-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-austria-ejecutiva-4": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-berlin-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-berlin-ejecutiva-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-bio-ohe-113-2": [
+      "silleria-econo"
+    ],
+    "silla-black-jack-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-blair-2": [
+      "silleria-econo"
+    ],
+    "silla-bond-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-bond-con-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-bond-ejecutiva-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-bond-roc-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-bond-visita-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-borsani-2": [
+      "silleria-econo"
+    ],
+    "silla-bosse-ohe-63-2": [
+      "silleria-econo"
+    ],
+    "silla-bosse-ohe-65-2": [
+      "silleria-econo"
+    ],
+    "silla-brindisi-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-cool-para-visitante-respaldo-plipropileno-y-asiento-tapizado-en-piel-re-780-p-n-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-cool-para-visitante-respaldo-plipropileno-y-asiento-tapizado-en-piel-re-790-p-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-cool-para-visitante-respaldo-plipropileno-y-asiento-tapizado-en-tela-re-780-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-cool-para-visitante-respaldo-plipropileno-y-asiento-tapizado-en-tela-re-790-c-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-cosmo-al-430-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-croacia-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-croma-ohe-193-2": [
+      "silleria-econo"
+    ],
+    "silla-croma-ohv-198-2": [
+      "silleria-econo"
+    ],
+    "silla-de-lujo-version-banco-alto-descansa-pies-rs-500-40-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-de-trabajo-respaldo-en-mesh-rs-490-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-de-trabajo-rs-460-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "silla-de-trabajo-rs-500-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "silla-de-trabajo-version-banco-alto-con-descansa-pies-rs-460-45-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "silla-de-visita-italiana-en-polipropileno-re-1068-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-de-visita-italiana-tapizada-re-1060-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "silla-dinamarca-4": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-directiva-bond-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-directiva-croma-2": [
+      "silleria-econo"
+    ],
+    "silla-directiva-rp-7050-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-directiva-shell-2": [
+      "silleria-econo"
+    ],
+    "silla-dot-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-dot-base-metalica-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-draco-2": [
+      "silleria-econo"
+    ],
+    "silla-draco-ohe-603-2": [
+      "silleria-econo"
+    ],
+    "silla-ejecutiva-bond-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-ejecutiva-de-trabajo-alto-re-1300-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "silla-ejecutiva-en-mesh-visita-re-1955-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-ejecutiva-en-piel-simil-bajo-rp-8001-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-ejecutiva-en-piel-simil-piel-alto-rp-8000-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-ejecutiva-tapizada-en-tela-respaldo-alto-re-1800-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-ejecutiva-tapizada-en-tela-respaldo-bajo-re-1801-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-ejecutiva-visita-mesh-tela-re-1965-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-en-piel-mesh-visita-rp-4605-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-equa-ohe-185-2": [
+      "silleria-econo"
+    ],
+    "silla-equa-ohv-188-2": [
+      "silleria-econo"
+    ],
+    "silla-eslovaquia-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-estibable-para-eventos-re-911-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-estibable-para-eventos-re-980-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-finisterre-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-finisterre-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-gerencial-medio-estructura-gris-re-1201-gr-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-gerencial-medio-re-1201-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "silla-grace-2": [
+      "silleria-econo"
+    ],
+    "silla-habana-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-habana-ejecutiva-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-hawaii-ohv-92-2": [
+      "silleria-econo"
+    ],
+    "silla-iris-longe-2": [
+      "silleria-econo"
+    ],
+    "silla-irlanda-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-iso-2": [
+      "sillas-bancos-trabajo",
+      "silleria-econo"
+    ],
+    "silla-kin-2": [
+      "silleria-econo"
+    ],
+    "silla-klc-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-lituania-ejecutiva-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-lituania-visita-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-madagascar-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-madagascar-ejecutiva-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-manchester-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-manchester-con-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-medellin-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-milan-alto-2": [
+      "silleria-econo"
+    ],
+    "silla-milan-bajo-2": [
+      "silleria-econo"
+    ],
+    "silla-milos-c-brazos-2": [
+      "silleria-econo"
+    ],
+    "silla-milos-s-brazos-2": [
+      "silleria-econo"
+    ],
+    "silla-momo-1-2": [
+      "silleria-black"
+    ],
+    "silla-momo-2-2": [
+      "silleria-black"
+    ],
+    "silla-multifuncional-4-puntos-con-rodajas-asiento-abatible-re-1515-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-multifuncional-skip-con-rodajas-respaldo-mesh-re-685-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-new-admiral-brazo-hook-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-econo"
+    ],
+    "silla-new-admiral-brazo-venere-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-econo"
+    ],
+    "silla-operativa-con-reclinamiento-rs-430-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo"
+    ],
+    "silla-operativa-para-computo-rs-470-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-operativa-para-computo-rs-550-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-operativa-quadra-respaldo-mesh-rs-680-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-operativa-quadra-version-banco-alto-rs-680-45-gris-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-operativa-version-banco-alto-tipo-cajero-rs-490-45-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-oslo-2": [
+      "silleria-econo"
+    ],
+    "silla-pablo-alto-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-pablo-bajo-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-pablo-visita-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-padua-2": [
+      "silleria-econo"
+    ],
+    "silla-paoli-ohe-503-2": [
+      "silleria-black"
+    ],
+    "silla-para-analista-confort-rs-650-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-para-visitante-gran-confort-con-brazos-re-1090-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-para-visitante-gran-confort-tipo-trineo-con-brazos-re-1095-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-piazza-1-2": [
+      "silleria-black"
+    ],
+    "silla-piazza-2-2": [
+      "silleria-black"
+    ],
+    "silla-quo-ohe-803-2": [
+      "silleria-econo"
+    ],
+    "silla-quo-ohe-805-2": [
+      "silleria-econo"
+    ],
+    "silla-retro-visita-eco-leather-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-rewind-con-rodajas-re-570r-c-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-rewind-re-570-23-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-robin-cajera-aro-de-nylon-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-robin-medio-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "silla-robin-medio-base-zeta-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-robin-medio-fija-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "silla-rocco-eames-mecedora-kids-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "silla-samos-cabecera-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-samos-ejecutiva-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-semi-ejecutiva-alto-re-1510-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-semi-ejecutiva-bajo-re-1500-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-skate-task-rm-9025-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-skeiter-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-sling-ohe-94plus-4": [
+      "silleria-econo"
+    ],
+    "silla-sling-ohv-94plus-2": [
+      "silleria-econo"
+    ],
+    "silla-sling-ohv-94plus-gris-2": [
+      "silleria-econo"
+    ],
+    "silla-soho-ohe-95-2": [
+      "silleria-econo"
+    ],
+    "silla-split-1-2": [
+      "silleria-black"
+    ],
+    "silla-split-gl-2": [
+      "silleria-black"
+    ],
+    "silla-split-kids-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "silla-stecca-1-2": [
+      "silleria-black"
+    ],
+    "silla-stecca-2-2": [
+      "silleria-black"
+    ],
+    "silla-stecca-l-2": [
+      "silleria-black"
+    ],
+    "silla-sucre-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-torre-2": [
+      "silleria-black"
+    ],
+    "silla-travis-ohe-293-2": [
+      "silleria-econo"
+    ],
+    "silla-travis-ohe-295-2": [
+      "silleria-econo"
+    ],
+    "silla-travis-ohv-298-2": [
+      "silleria-econo"
+    ],
+    "silla-tulip-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-ucrania-secretarial-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-ucrania-visita-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-valentina-alto-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-valentina-bajo-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-valentina-visita-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-vesper-1-sw-2": [
+      "silleria-black"
+    ],
+    "silla-vesper-2-sw-2": [
+      "silleria-black"
+    ],
+    "silla-viena-con-brazos-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-econo"
+    ],
+    "silla-viena-sin-brazos-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-econo"
+    ],
+    "silla-villa-1-2": [
+      "silleria-black"
+    ],
+    "silla-visita-en-mesh-rp-4505-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-visita-piel-simil-rp-8005-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-visita-staff-rm-9011-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "silla-walter-cajera-aro-cromado-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "silla-whale-ohe-100-2": [
+      "silleria-econo"
+    ],
+    "silla-wicker-ohe-139-4": [
+      "silleria-econo"
+    ],
+    "silla-wicker-ohv-140-2": [
+      "silleria-econo"
+    ],
+    "silla-winchester-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-zaid-alto-2": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-zaid-visita-4": [
+      "catalogo-ofifitted-2026"
+    ],
+    "silla-zoe-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "sillon-directivo-ciani-2": [
+      "silleria-econo"
+    ],
+    "sillon-dot-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "sillon-ejecutivo-con-cabecera-dynamic-mesh-piel-rm-7050-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-ejecutivo-con-cabecera-dynamic-mesh-tela-rm-7000-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-ejecutivo-en-malla-respaldo-alto-re-1700-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-ejecutivo-en-malla-respaldo-bajo-re-1701-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-ejecutivo-en-mesh-con-cabecera-re-1950-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-ejecutivo-en-mesh-respaldo-medio-re-1951-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-ejecutivo-en-mesh-respaldo-medio-rp-4501-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-ejecutivo-mesh-tela-con-cabecera-re-1960-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-ejecutivo-mesh-tela-respaldo-medio-re-1961-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-ejecutivo-quadra-alto-re-1360-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "sillon-ejecutivo-quadra-medio-re-1361-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black"
+    ],
+    "sillon-ejecutivo-staff-rm-9010-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "sillon-gerencial-con-cabecera-estructura-gris-re-1200-gr-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-gerencial-con-cabecera-re-1200-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-gerencial-en-mesh-con-cabecera-piel-rp-4500-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-gerencial-en-piel-mesh-con-cabecera-rp-4600-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-gerencial-en-piel-mesh-respaldo-medio-rp-4601-2": [
+      "catalogo-ofifitted-2026",
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-gerencial-regency-piel-rp-1400-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "sillon-gerencial-rm-9001-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "sillon-magnolia-cc-2": [
+      "silleria-econo"
+    ],
+    "sillon-magnolia-lc-2": [
+      "silleria-econo"
+    ],
+    "sillon-magnolia-ot-2": [
+      "silleria-econo"
+    ],
+    "sillon-magnolia-sf-2": [
+      "silleria-econo"
+    ],
+    "sillon-retro-alto-mesh-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "sillon-retro-alto-tapiz-eco-leather-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-retro-bajo-mesh-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "sillon-retro-bajo-tapiz-eco-leather-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "sillon-retro-visita-mesh-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "sillon-visita-quadra-re-1365-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "sistema-movil-en-gabinetesarchivero-con-puerta-rectraitl-adaptado-a-tu-espacio-2": [
+      "sillas-bancos-trabajo",
+      "silleria-black",
+      "silleria-econo"
+    ],
+    "split-2": [
+      "silleria-black"
+    ],
+    "stella-al-2510-2": [
+      "sillas-bancos-trabajo"
+    ],
+    "step-oht-219-y-221cr-2": [
+      "silleria-black"
+    ],
+    "step-ohv-210-2": [
+      "silleria-black"
+    ],
+    "step-ohv-211-y-216cr-2": [
+      "silleria-black"
+    ],
+    "step-ohv-212-y-217cr-2": [
+      "silleria-black"
+    ],
+    "step-ohv-213-y-218cr-2": [
+      "silleria-black"
+    ],
+    "taburete-budi-2": [
+      "silleria-econo"
+    ],
+    "taburete-dirk-2": [
+      "silleria-econo"
+    ],
+    "taburete-dirk-curvo-2": [
+      "silleria-econo"
+    ],
+    "taburete-gubi-ohm-130-2": [
+      "silleria-econo"
+    ],
+    "vento-01-2": [
+      "silleria-econo"
+    ],
+    "vento-02-2": [
+      "silleria-econo"
+    ],
+    "vento-03-2": [
+      "silleria-econo"
+    ],
+    "vento-04-2": [
+      "silleria-econo"
+    ],
+    "vesper-1-2": [
+      "silleria-black"
+    ],
+    "vesper-2-2": [
+      "silleria-black"
+    ],
+    "vesper-3b-2": [
+      "silleria-black"
+    ],
+    "vesper-banca-3p-y-4p-2": [
+      "silleria-black"
+    ],
+    "vu-b-t-1100-2": [
+      "silleria-black"
+    ],
+    "vu-b-t-1300-2": [
+      "silleria-black"
+    ]
+  }
+}
