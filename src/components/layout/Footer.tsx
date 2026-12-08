@@ -13,23 +13,51 @@ export function Footer() {
 
   return (
     <footer className="mt-24 border-t border-ink-200 bg-white">
-      {/* Cierre de venta: última oportunidad antes del pie legal. */}
-      <div className="border-b border-ink-200 bg-brand-600 text-white">
-        <div className="container-page flex flex-col items-start gap-6 py-12 md:flex-row md:items-center md:justify-between">
+      {/* Cierre de venta: última oportunidad antes del pie legal.
+          Pasa de banner plano a panel plum-900 con línea roja — mismo
+          tratamiento que las zonas de conversión de la ficha y del
+          listado por categoría. */}
+      <div className="relative border-b border-ink-200 bg-plum-900 text-white">
+        <span
+          aria-hidden
+          className="absolute top-0 left-0 h-[2px] w-20 bg-accent-600"
+        />
+        <div className="container-page flex flex-col items-start gap-8 py-14 md:flex-row md:items-end md:justify-between md:gap-12">
           <div>
-            <h2 className="heading-section max-w-xl text-white">
-              ¿Tienes un proyecto en puerta?
+            <p className="eyebrow flex items-center gap-3 text-accent-400">
+              <span className="inline-block h-px w-10 bg-accent-400" />
+              Proyectos llave en mano
+            </p>
+            <h2 className="heading-section mt-4 max-w-xl text-white">
+              ¿Tienes un proyecto{" "}
+              <span className="text-sand-100/60">en puerta?</span>
             </h2>
-            <p className="mt-3 max-w-lg text-sm text-white/70">
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/75">
               Mándanos el plano. Te devolvemos distribución, mobiliario y
               cotización por partida. Sin costo y sin compromiso.
             </p>
           </div>
           <Link
             href="/proyectos#cotizar"
-            className="shrink-0 bg-white px-7 py-4 text-sm font-medium text-brand-700 transition-colors hover:bg-ink-50"
+            className="group inline-flex shrink-0 items-center gap-2 bg-accent-600 px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-accent-700"
           >
             Cotiza tu proyecto
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              aria-hidden
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            >
+              <path
+                d="M5 12h14M13 6l6 6-6 6"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </Link>
         </div>
       </div>
