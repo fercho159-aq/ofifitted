@@ -71,8 +71,19 @@ export default function ProyectosPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-ink-900 py-24 md:py-32">
+      {/* ── Hero ──
+          Mismo lenguaje editorial que el hero de la Home pero más
+          compacto (no full-screen): esta página se llega con intención,
+          el usuario ya pasó por la Home. 70svh es suficiente para
+          presentar la promesa sin obligar a scrollear antes del
+          contenido. Fondo plum-900 con la imagen a 35% + gradientes
+          nuevos. */}
+      <section className="relative flex min-h-[70svh] items-end overflow-hidden bg-plum-900">
+        <span
+          aria-hidden
+          className="absolute top-0 left-0 z-20 h-[2px] w-full bg-accent-600"
+        />
+
         {heroImage && (
           <div className="absolute inset-0">
             <Image
@@ -83,90 +94,162 @@ export default function ProyectosPage() {
               sizes="100vw"
               placeholder="blur"
               blurDataURL={heroImage.blurDataURL}
-              className="object-cover opacity-40"
+              className="object-cover opacity-35"
             />
             <div
               aria-hidden
-              className="absolute inset-0 bg-linear-to-r from-ink-900/95 via-ink-900/70 to-ink-900/30"
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to top, var(--color-plum-900) 0%, color-mix(in oklab, var(--color-plum-900) 80%, transparent) 40%, color-mix(in oklab, var(--color-plum-900) 20%, transparent) 75%, transparent 100%)",
+              }}
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to right, color-mix(in oklab, var(--color-navy-800) 70%, transparent) 0%, color-mix(in oklab, var(--color-navy-800) 20%, transparent) 55%, transparent 100%)",
+              }}
             />
           </div>
         )}
-        <div className="container-page relative z-10">
-          <Reveal>
-            <p className="eyebrow text-accent-400">
-              Proyectos corporativos llave en mano
-            </p>
-            <h1 className="heading-hero mt-4 max-w-4xl text-[clamp(2.1rem,5.2vw,4.4rem)]! leading-[1.04]! text-white">
-              Un solo proveedor para equipar todo tu proyecto.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">
-              Oficinas, open spaces, salas de juntas, lobbies y áreas comunes.
-              Proyectamos sobre tu plano, fabricamos en planta propia,
-              entregamos e instalamos con fecha comprometida.
-            </p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="#cotizar"
-                className="inline-flex items-center justify-center bg-accent-600 px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-accent-700"
-              >
-                Cotiza tu proyecto
-              </Link>
-              <a
-                href={whatsappUrl(waMessages.consult)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center border border-white/25 px-8 py-4 text-sm font-medium text-white transition-colors hover:border-white/60 hover:bg-white/5"
-              >
-                Agendar asesoría con un especialista
-              </a>
-            </div>
-          </Reveal>
+
+        <div className="container-page relative z-10 grid grid-cols-1 gap-y-10 pt-32 pb-16 md:grid-cols-12 md:gap-x-10 md:pt-40 md:pb-20">
+          <div className="md:col-span-8">
+            <Reveal>
+              <p className="eyebrow flex items-center gap-3 text-accent-400">
+                <span className="inline-block h-px w-10 bg-accent-400" />
+                Proyectos corporativos llave en mano
+              </p>
+              <h1 className="heading-hero mt-6 text-[clamp(2.2rem,5.8vw,4.8rem)]! leading-[1.02]! tracking-[-0.01em] text-white">
+                Un solo proveedor{" "}
+                <span className="text-sand-100/65">
+                  para equipar todo tu proyecto.
+                </span>
+              </h1>
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">
+                Oficinas, open spaces, salas de juntas, lobbies y áreas
+                comunes. Proyectamos sobre tu plano, fabricamos en planta
+                propia, entregamos e instalamos con fecha comprometida.
+              </p>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="#cotizar"
+                  className="group inline-flex items-center justify-center gap-2 bg-accent-600 px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-accent-700"
+                >
+                  Cotiza tu proyecto
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    aria-hidden
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    <path
+                      d="M5 12h14M13 6l6 6-6 6"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </Link>
+                <a
+                  href={whatsappUrl(waMessages.consult)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center border border-white/30 px-8 py-4 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/70 hover:bg-white/10"
+                >
+                  Agendar asesoría
+                </a>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* Para quién */}
-      <section className="container-page py-20 md:py-28">
-        <Reveal>
-          <p className="eyebrow text-accent-600">¿Con quién trabajamos?</p>
-          <h2 className="heading-section mt-3 max-w-2xl">
-            Para quien decide y ejecuta proyectos completos.
-          </h2>
-        </Reveal>
-
-        <RevealGroup
-          className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
-          step={0.1}
-        >
-          {AUDIENCES.map((item) => (
-            <RevealItem key={item.title}>
-              <article className="h-full border border-ink-200 bg-white p-7">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-600">
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden
-                  >
-                    {item.icon}
-                  </svg>
+      {/* ── Para quién / Audiences ──
+          Grid 4 cards estilo "ficha técnica" con el mismo lenguaje que
+          PartnersSection (número tabular arriba a la derecha, icono
+          rojo arriba a la izquierda, línea roja superior que crece al
+          hover). Fondo paper para contrastar con el hero oscuro. */}
+      <section className="scroll-mt-24 bg-paper">
+        <div className="container-page py-20 md:py-28">
+          <div className="max-w-2xl">
+            <Reveal>
+              <p className="eyebrow flex items-center gap-3 text-accent-600">
+                <span className="inline-block h-px w-10 bg-accent-600" />
+                ¿Con quién trabajamos?
+              </p>
+              <h2 className="heading-section mt-4">
+                Para quien decide{" "}
+                <span className="text-ink-500">
+                  y ejecuta proyectos completos.
                 </span>
-                <h3 className="mt-5 font-[family-name:var(--font-display)] text-xl font-medium text-ink-900">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-600">
-                  {item.body}
-                </p>
-              </article>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+              </h2>
+            </Reveal>
+          </div>
+
+          <RevealGroup
+            className="mt-14 grid border-t border-ink-200 sm:grid-cols-2 lg:grid-cols-4"
+            step={0.08}
+          >
+            {AUDIENCES.map((item, i) => (
+              <RevealItem
+                key={item.title}
+                /* Divisores: border-right entre columnas, border-bottom en
+                   la fila superior en móvil. Se calcula por índice y por
+                   el total de columnas del breakpoint. La última de cada
+                   fila no lleva right border. */
+                className={
+                  "group relative border-b border-ink-200 sm:border-b-0 " +
+                  // sm (2 cols): la 1ra y 3ra llevan right border
+                  (i % 2 === 0 ? "sm:border-r sm:border-r-ink-200 " : "") +
+                  // lg (4 cols): quita el right border de la 2da (índice 1)
+                  // y añade al 2do y 3ro
+                  "lg:border-r lg:border-r-ink-200 " +
+                  (i === AUDIENCES.length - 1 ? "lg:border-r-transparent " : "")
+                }
+              >
+                <span
+                  aria-hidden
+                  className="absolute top-0 left-0 h-[2px] w-0 bg-accent-600 transition-all duration-500 ease-[var(--ease-brand)] group-hover:w-full"
+                />
+                <article className="h-full p-6 md:p-8">
+                  <div className="flex items-start justify-between gap-4">
+                    <svg
+                      width="26"
+                      height="26"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="text-accent-600"
+                      aria-hidden
+                    >
+                      {item.icon}
+                    </svg>
+                    <span className="font-[family-name:var(--font-display)] text-xs tabular-nums text-ink-400">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 font-[family-name:var(--font-display)] text-lg font-medium text-ink-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-600">
+                    {item.body}
+                  </p>
+                </article>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
       </section>
 
       <SpacesSection />
@@ -174,52 +257,65 @@ export default function ProyectosPage() {
       <ProcessSection />
       <PartnersSection />
 
-      {/* Por qué Ofifitted */}
-      <section className="container-page py-20 md:py-28">
-        <Reveal>
-          <p className="eyebrow text-accent-600">Por qué Ofifitted</p>
-          <h2 className="heading-section mt-3 max-w-2xl">
-            Lo que un intermediario no puede ofrecer.
-          </h2>
-        </Reveal>
+      {/* ── Por qué Ofifitted / Advantages ──
+          Grid 2x2 con cada ventaja numerada y top-border grueso tipo
+          Testimonials. Fondo sand-100 para marcar ritmo con el navy de
+          PartnersSection. */}
+      <section className="bg-sand-100">
+        <div className="container-page py-20 md:py-28">
+          <div className="max-w-2xl">
+            <Reveal>
+              <p className="eyebrow flex items-center gap-3 text-accent-600">
+                <span className="inline-block h-px w-10 bg-accent-600" />
+                Por qué Ofifitted
+              </p>
+              <h2 className="heading-section mt-4">
+                Lo que un intermediario{" "}
+                <span className="text-slate-600">no puede ofrecer.</span>
+              </h2>
+            </Reveal>
+          </div>
 
-        <RevealGroup className="mt-12 grid gap-8 md:grid-cols-2" step={0.09}>
-          {ADVANTAGES.map((item) => (
-            <RevealItem key={item.title}>
-              <div className="flex gap-4">
-                <span
-                  aria-hidden
-                  className="mt-2 h-px w-8 shrink-0 bg-accent-600"
-                />
-                <div>
-                  <h3 className="font-medium text-ink-900">{item.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-600">
+          <RevealGroup
+            className="mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2"
+            step={0.09}
+          >
+            {ADVANTAGES.map((item, i) => (
+              <RevealItem key={item.title}>
+                <div className="border-t-2 border-ink-900 pt-6">
+                  <span className="font-[family-name:var(--font-display)] text-sm tabular-nums text-accent-600">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-xl font-medium text-ink-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-700">
                     {item.body}
                   </p>
                 </div>
-              </div>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+              </RevealItem>
+            ))}
+          </RevealGroup>
 
-        <Reveal delay={0.1}>
-          <p className="mt-12 text-sm text-ink-500">
-            ¿Quieres revisar líneas y acabados antes?{" "}
-            <Link
-              href="/catalogo"
-              className="font-medium text-ink-900 underline underline-offset-4 hover:text-brand-600"
-            >
-              Ver catálogo general
-            </Link>{" "}
-            ·{" "}
-            <Link
-              href="/catalogos"
-              className="font-medium text-ink-900 underline underline-offset-4 hover:text-brand-600"
-            >
-              Catálogos PDF
-            </Link>
-          </p>
-        </Reveal>
+          <Reveal delay={0.1}>
+            <p className="mt-14 border-t border-ink-900/15 pt-6 text-sm text-ink-600">
+              ¿Quieres revisar líneas y acabados antes?{" "}
+              <Link
+                href="/catalogo"
+                className="font-medium text-ink-900 underline underline-offset-4 hover:text-brand-600"
+              >
+                Ver catálogo general
+              </Link>{" "}
+              ·{" "}
+              <Link
+                href="/catalogos"
+                className="font-medium text-ink-900 underline underline-offset-4 hover:text-brand-600"
+              >
+                Catálogos PDF
+              </Link>
+            </p>
+          </Reveal>
+        </div>
       </section>
 
       <ProjectQuoteSection />
