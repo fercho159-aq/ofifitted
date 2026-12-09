@@ -12,7 +12,8 @@ import { cn } from "@/lib/utils";
  * Dejarlo vacío hace que la tarjeta se vea incompleta y baja el clic.
  *
  * Cambios del rediseño:
- * - Fondo del visor: white → sand-100 (mismo neutral cálido que la ficha).
+ * - Fondo del visor: white. El cliente pidió fondo blanco uniforme en todas
+ *   las fotos de producto, así la silla recortada se funde con la tarjeta.
  * - Badge "Ver en 3D": brand-600 → accent-600, con linea roja a la
  *   izquierda para marcarlo como destacado del catálogo.
  * - Línea roja superior que crece de 0% a 100% al hover (patrón que
@@ -37,7 +38,7 @@ export function ProductCard({
       href={`/producto/${product.slug}`}
       className={cn("group block", className)}
     >
-      <div className="relative aspect-square overflow-hidden bg-sand-100">
+      <div className="relative aspect-square overflow-hidden bg-white">
         {/* Línea roja superior que crece al hover. */}
         <span
           aria-hidden

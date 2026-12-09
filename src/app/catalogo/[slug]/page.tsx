@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -14,6 +15,31 @@ import { waMessages, whatsappUrl } from "@/lib/site";
 import { HIDDEN_CATEGORY_SLUGS } from "@/lib/taxonomy";
 
 type Props = { params: Promise<{ slug: string }> };
+
+/**
+ * Imagen de ambiente para el hero de cada categoría (petición del cliente:
+ * mismo lenguaje que el home, foto de fondo con oscurecido editorial).
+ * Se resuelve por palabra clave del slug/nombre y reutiliza los posters
+ * de ambiente que ya viven en /public/videos. Si nada hace match, cae a
+ * open-space — nunca queda un hero sin fondo.
+ */
+const HERO_IMAGES: { match: RegExp; src: string }[] = [
+  { match: /escritorio|mesa|benching|centro|estaci/, src: "/videos/benching.webp" },
+  { match: /metal|locker|caja-fuerte|fuerte/, src: "/videos/lockers-industriales.webp" },
+  { match: /archiv|cajon|libr|credenza|almacen|gabinete/, src: "/videos/cajoneras.webp" },
+  { match: /recep/, src: "/videos/open-space.webp" },
+  { match: /sillon|sala|espera/, src: "/videos/direccion.webp" },
+  {
+    match: /silla|operativ|directiv|ejecutiv|visita|interior|restaur|escolar|industrial/,
+    src: "/videos/direccion.webp",
+  },
+];
+
+function categoryHeroImage(slug: string, name: string): string {
+  const hay = `${slug} ${name}`.toLowerCase();
+  for (const { match, src } of HERO_IMAGES) if (match.test(hay)) return src;
+  return "/videos/open-space.webp";
+}
 
 export function generateStaticParams() {
   return getCategories()
@@ -55,12 +81,47 @@ export default async function CategoryPage({ params }: Props) {
 
   const products = getProductsByCategory(category);
   const children = getChildren(category);
+  const heroImage = categoryHeroImage(category.slug, category.name);
 
   return (
     <>
-      {/* ── Hero / encabezado ── */}
-      <section className="border-b border-ink-200 bg-sand-100">
-        <div className="container-page py-14 md:py-20">
+      {/* ── Hero / encabezado ──
+          Foto de ambiente de fondo con oscurecido editorial (mismos
+          degradados plum + navy que el home), texto en blanco. */}
+      <section className="relative overflow-hidden bg-plum-900">
+        {/* Línea de acento superior — firma del rediseño. */}
+        <span
+          aria-hidden
+          className="absolute top-0 left-0 z-20 h-[2px] w-full bg-accent-600"
+        />
+
+        <Image
+          src={heroImage}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to top, var(--color-plum-900) 0%, color-mix(in oklab, var(--color-plum-900) 80%, transparent) 45%, color-mix(in oklab, var(--color-plum-900) 30%, transparent) 100%)",
+          }}
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to right, color-mix(in oklab, var(--color-navy-800) 75%, transparent) 0%, color-mix(in oklab, var(--color-navy-800) 20%, transparent) 60%, transparent 100%)",
+          }}
+        />
+
+        <div className="container-page relative z-10 py-16 md:py-24 lg:py-28">
           <Reveal preset="up">
             <nav
               aria-label="Ruta"
@@ -68,26 +129,26 @@ export default async function CategoryPage({ params }: Props) {
             >
               <Link
                 href="/catalogo"
-                className="text-ink-500 hover:text-accent-600"
+                className="text-white/60 hover:text-accent-400"
               >
                 Catálogo
               </Link>
-              <span className="text-ink-300" aria-hidden>
+              <span className="text-white/30" aria-hidden>
                 /
               </span>
-              <span className="text-ink-900">{category.name}</span>
+              <span className="text-white">{category.name}</span>
             </nav>
 
-            <p className="eyebrow flex items-center gap-3 text-accent-600">
-              <span className="inline-block h-px w-10 bg-accent-600" />
+            <p className="eyebrow flex items-center gap-3 text-accent-400">
+              <span className="inline-block h-px w-10 bg-accent-400" />
               Línea de catálogo
             </p>
 
-            <h1 className="mt-4 max-w-3xl font-[family-name:var(--font-display)] text-4xl leading-[1.05] font-medium tracking-[-0.01em] text-ink-900 md:text-5xl lg:text-6xl">
+            <h1 className="mt-4 max-w-3xl font-[family-name:var(--font-display)] text-4xl leading-[1.05] font-medium tracking-[-0.01em] text-white md:text-5xl lg:text-6xl">
               {category.name}
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-600">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80">
               {category.description ||
                 `${products.length} modelos fabricados en nuestra planta. Todos se pueden ajustar en medidas, acabado y tapiz según tu proyecto.`}
             </p>
@@ -99,10 +160,10 @@ export default async function CategoryPage({ params }: Props) {
                 <RevealItem key={child.slug}>
                   <Link
                     href={`/catalogo/${child.slug}`}
-                    className="group inline-flex items-baseline gap-2 border border-ink-900/15 bg-white px-4 py-2 text-sm text-ink-700 transition-all hover:border-accent-600 hover:bg-accent-600 hover:text-white"
+                    className="group inline-flex items-baseline gap-2 border border-white/25 bg-white/5 px-4 py-2 text-sm text-white/85 backdrop-blur-sm transition-all hover:border-accent-400 hover:bg-accent-600 hover:text-white"
                   >
                     {child.name}
-                    <span className="text-xs tabular-nums text-ink-400 transition-colors group-hover:text-white/70">
+                    <span className="text-xs tabular-nums text-white/50 transition-colors group-hover:text-white/70">
                       {child.productCount}
                     </span>
                   </Link>

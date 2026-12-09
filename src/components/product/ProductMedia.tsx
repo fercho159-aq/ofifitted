@@ -76,11 +76,11 @@ export function ProductMedia({ product }: { product: Product }) {
           </div>
         ) : (
           <div key="fotos">
-            {/* Fondo sand-100 en vez de white: el producto (object-contain)
-                se destaca mejor sobre el neutral cálido, y conecta con la
-                paleta del rediseño. Un filamento rojo arriba a la izquierda
-                marca el panel como "visor de producto". */}
-            <div className="relative aspect-square w-full overflow-hidden bg-sand-100 sm:aspect-4/3">
+            {/* Fondo blanco uniforme (petición del cliente): las fotos de
+                producto vienen recortadas sobre blanco, así el visor se funde
+                con ellas. Un filamento rojo arriba a la izquierda marca el
+                panel como "visor de producto". */}
+            <div className="relative aspect-square w-full overflow-hidden bg-white sm:aspect-4/3">
               <span
                 aria-hidden
                 className="absolute top-0 left-0 z-10 h-[2px] w-12 bg-accent-600"
@@ -118,7 +118,7 @@ export function ProductMedia({ product }: { product: Product }) {
                     aria-label={`Ver imagen ${i + 1} de ${product.images.length}`}
                     aria-current={i === active}
                     className={cn(
-                      "relative aspect-square w-16 shrink-0 overflow-hidden bg-sand-100 transition-all sm:w-20",
+                      "relative aspect-square w-16 shrink-0 overflow-hidden bg-white transition-all sm:w-20",
                       i === active
                         ? "ring-2 ring-accent-600"
                         : "opacity-60 ring-1 ring-ink-200 hover:opacity-100"
