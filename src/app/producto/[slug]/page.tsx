@@ -2,18 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { CatalogFilter } from "@/components/catalog/CatalogFilter";
+import { CatalogSidebar } from "@/components/catalog/CatalogSidebar";
 import { ProductMedia } from "@/components/product/ProductMedia";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import {
-  getChildren,
   getProductBySlug,
   getProductCategories,
   getProductPrimaryCategory,
   getProducts,
   getRelatedProducts,
-  getRootCategory,
 } from "@/lib/catalog";
 import { formatSize, getCatalogBySlug } from "@/lib/catalogs";
 import { contact, waMessages, whatsappUrl } from "@/lib/site";
@@ -70,23 +68,18 @@ export default async function ProductPage({ params }: Props) {
   const related = getRelatedProducts(product);
   const primaryCategory = categories[0];
 
-  // Contexto del filtro sticky: línea raíz del mueble y sus subcategorías,
-  // resaltando la línea exacta a la que pertenece el producto.
-  const filterCategory = getProductPrimaryCategory(product);
-  const filterRoot = filterCategory ? getRootCategory(filterCategory) : null;
-  const filterSubs = filterRoot ? getChildren(filterRoot) : [];
+  // Categoría para la barra lateral: la línea exacta del producto.
+  const sidebarCategory = getProductPrimaryCategory(product);
 
   return (
     <>
-      {filterRoot && filterCategory && (
-        <CatalogFilter
-          root={filterRoot}
-          subcategories={filterSubs}
-          activeSlug={filterCategory.slug}
-        />
-      )}
+      <div className="container-page pt-8 pb-16 md:pt-12 md:pb-20">
+        <div className="grid gap-10 lg:grid-cols-[200px_1fr] lg:gap-12">
+          {sidebarCategory && (
+            <CatalogSidebar activeSlug={sidebarCategory.slug} />
+          )}
 
-      <article className="container-page pt-8 pb-16 md:pt-12 md:pb-20">
+          <article>
         {/* Migas con separador tipo "/" en ink-300 (igual que antes).
             Mantiene su rol de navegación discreta. */}
         <nav
@@ -299,6 +292,8 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </div>
       </article>
+        </div>
+      </div>
 
       {related.length > 0 && (
         <section className="border-t border-ink-200 bg-sand-100">

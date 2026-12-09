@@ -3,15 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { CatalogFilter } from "@/components/catalog/CatalogFilter";
+import { CatalogSidebar } from "@/components/catalog/CatalogSidebar";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import {
   getCategories,
   getCategoryBySlug,
-  getChildren,
   getProductsByCategory,
-  getRootCategory,
 } from "@/lib/catalog";
 import { waMessages, whatsappUrl } from "@/lib/site";
 import { HIDDEN_CATEGORY_SLUGS } from "@/lib/taxonomy";
@@ -82,8 +80,6 @@ export default async function CategoryPage({ params }: Props) {
   if (!category) notFound();
 
   const products = getProductsByCategory(category);
-  const root = getRootCategory(category);
-  const subcategories = getChildren(root);
   const heroImage = categoryHeroImage(category.slug, category.name);
 
   return (
@@ -159,49 +155,48 @@ export default async function CategoryPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ── Filtro sticky por línea y subcategoría ──
-          Acompaña el scroll (sticky bajo el header). Reemplaza los pills
-          que antes vivían dentro del hero: así el filtro sigue disponible
-          mientras el usuario recorre la cuadrícula. */}
-      <CatalogFilter
-        root={root}
-        subcategories={subcategories}
-        activeSlug={category.slug}
-      />
-
-      {/* ── Grid de producto ── */}
+      {/* ── Listado con barra lateral de categorías ──
+          La barra lateral (izquierda) reemplaza al filtro sticky: lista
+          completa de categorías que acompaña el scroll en desktop y colapsa
+          en móvil. */}
       <section className="container-page py-14 md:py-20">
-        <p className="mb-10 text-sm text-ink-500 tabular-nums">
-          {products.length}{" "}
-          {products.length === 1 ? "modelo" : "modelos"} en esta línea
-        </p>
+        <div className="grid gap-10 lg:grid-cols-[220px_1fr] lg:gap-12">
+          <CatalogSidebar activeSlug={category.slug} />
 
-        {products.length > 0 ? (
-          <RevealGroup
-            className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4"
-            step={0.04}
-          >
-            {products.map((product, i) => (
-              <RevealItem key={product.slug}>
-                <ProductCard product={product} priority={i < 4} />
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        ) : (
-          <div className="border border-dashed border-ink-200 py-16 text-center">
-            <p className="text-ink-600">
-              Todavía no hay modelos publicados en esta línea.
+          <div>
+            <p className="mb-10 text-sm text-ink-500 tabular-nums">
+              {products.length}{" "}
+              {products.length === 1 ? "modelo" : "modelos"} en esta línea
             </p>
-            <a
-              href={whatsappUrl(waMessages.category(category.name))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex bg-accent-600 px-6 py-3 text-sm font-medium text-white hover:bg-accent-700"
-            >
-              Pregúntanos por WhatsApp
-            </a>
+
+            {products.length > 0 ? (
+              <RevealGroup
+                className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-3"
+                step={0.04}
+              >
+                {products.map((product, i) => (
+                  <RevealItem key={product.slug}>
+                    <ProductCard product={product} priority={i < 4} />
+                  </RevealItem>
+                ))}
+              </RevealGroup>
+            ) : (
+              <div className="border border-dashed border-ink-200 py-16 text-center">
+                <p className="text-ink-600">
+                  Todavía no hay modelos publicados en esta línea.
+                </p>
+                <a
+                  href={whatsappUrl(waMessages.category(category.name))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex bg-accent-600 px-6 py-3 text-sm font-medium text-white hover:bg-accent-700"
+                >
+                  Pregúntanos por WhatsApp
+                </a>
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </section>
 
       {/* ── Cierre: panel oscuro de conversión ── */}
