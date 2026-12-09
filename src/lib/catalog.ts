@@ -217,6 +217,19 @@ export function getChildren(category: Category): Category[] {
     .sort((a, b) => b.productCount - a.productCount);
 }
 
+/** Sube por la cadena de padres hasta la categoría raíz de la línea. */
+export function getRootCategory(category: Category): Category {
+  let current = category;
+  const seen = new Set<number>([current.id]);
+  while (current.parent !== 0) {
+    const parent = categoriesById.get(current.parent);
+    if (!parent || seen.has(parent.id)) break;
+    seen.add(parent.id);
+    current = parent;
+  }
+  return current;
+}
+
 export function getProducts(): Product[] {
   return allProducts;
 }
@@ -250,6 +263,21 @@ export function getProductCategories(product: Product): Category[] {
   return product.categoryIds
     .map((id) => categoriesById.get(id))
     .filter((c): c is Category => Boolean(c));
+}
+
+/**
+ * Categoría más específica de un producto, para armar el filtro de la ficha.
+ * Prefiere una subcategoría (con padre real) sobre una raíz, así el chip que
+ * se resalta es la línea exacta del mueble.
+ */
+export function getProductPrimaryCategory(product: Product): Category | null {
+  const cats = getProductCategories(product).filter(
+    (c) => !HIDDEN_CATEGORY_SLUGS.has(c.slug)
+  );
+  if (cats.length === 0) return null;
+  return (
+    cats.find((c) => c.parent !== 0 && categoriesById.has(c.parent)) ?? cats[0]
+  );
 }
 
 /**

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { CatalogFilter } from "@/components/catalog/CatalogFilter";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import {
@@ -10,6 +11,7 @@ import {
   getCategoryBySlug,
   getChildren,
   getProductsByCategory,
+  getRootCategory,
 } from "@/lib/catalog";
 import { waMessages, whatsappUrl } from "@/lib/site";
 import { HIDDEN_CATEGORY_SLUGS } from "@/lib/taxonomy";
@@ -80,7 +82,8 @@ export default async function CategoryPage({ params }: Props) {
   if (!category) notFound();
 
   const products = getProductsByCategory(category);
-  const children = getChildren(category);
+  const root = getRootCategory(category);
+  const subcategories = getChildren(root);
   const heroImage = categoryHeroImage(category.slug, category.name);
 
   return (
@@ -153,26 +156,18 @@ export default async function CategoryPage({ params }: Props) {
                 `${products.length} modelos fabricados en nuestra planta. Todos se pueden ajustar en medidas, acabado y tapiz según tu proyecto.`}
             </p>
           </Reveal>
-
-          {children.length > 0 && (
-            <RevealGroup className="mt-10 flex flex-wrap gap-2" step={0.04}>
-              {children.map((child) => (
-                <RevealItem key={child.slug}>
-                  <Link
-                    href={`/catalogo/${child.slug}`}
-                    className="group inline-flex items-baseline gap-2 border border-white/25 bg-white/5 px-4 py-2 text-sm text-white/85 backdrop-blur-sm transition-all hover:border-accent-400 hover:bg-accent-600 hover:text-white"
-                  >
-                    {child.name}
-                    <span className="text-xs tabular-nums text-white/50 transition-colors group-hover:text-white/70">
-                      {child.productCount}
-                    </span>
-                  </Link>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          )}
         </div>
       </section>
+
+      {/* ── Filtro sticky por línea y subcategoría ──
+          Acompaña el scroll (sticky bajo el header). Reemplaza los pills
+          que antes vivían dentro del hero: así el filtro sigue disponible
+          mientras el usuario recorre la cuadrícula. */}
+      <CatalogFilter
+        root={root}
+        subcategories={subcategories}
+        activeSlug={category.slug}
+      />
 
       {/* ── Grid de producto ── */}
       <section className="container-page py-14 md:py-20">

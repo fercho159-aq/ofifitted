@@ -2,14 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { CatalogFilter } from "@/components/catalog/CatalogFilter";
 import { ProductMedia } from "@/components/product/ProductMedia";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import {
+  getChildren,
   getProductBySlug,
   getProductCategories,
+  getProductPrimaryCategory,
   getProducts,
   getRelatedProducts,
+  getRootCategory,
 } from "@/lib/catalog";
 import { formatSize, getCatalogBySlug } from "@/lib/catalogs";
 import { contact, waMessages, whatsappUrl } from "@/lib/site";
@@ -66,8 +70,22 @@ export default async function ProductPage({ params }: Props) {
   const related = getRelatedProducts(product);
   const primaryCategory = categories[0];
 
+  // Contexto del filtro sticky: línea raíz del mueble y sus subcategorías,
+  // resaltando la línea exacta a la que pertenece el producto.
+  const filterCategory = getProductPrimaryCategory(product);
+  const filterRoot = filterCategory ? getRootCategory(filterCategory) : null;
+  const filterSubs = filterRoot ? getChildren(filterRoot) : [];
+
   return (
     <>
+      {filterRoot && filterCategory && (
+        <CatalogFilter
+          root={filterRoot}
+          subcategories={filterSubs}
+          activeSlug={filterCategory.slug}
+        />
+      )}
+
       <article className="container-page pt-8 pb-16 md:pt-12 md:pb-20">
         {/* Migas con separador tipo "/" en ink-300 (igual que antes).
             Mantiene su rol de navegación discreta. */}

@@ -76,8 +76,10 @@ export type MegaGroup = {
 };
 
 /**
- * Mega menú reorganizado a 10 grupos siguiendo el mockup del cliente.
- * El panel los acomoda en dos filas de cinco. Subcategorías del mockup
+ * Mega menú reorganizado siguiendo el mockup del cliente. A petición suya,
+ * "Muebles metálicos" dejó de ser un grupo propio y ahora es la segunda
+ * columna de "Almacenamiento" (lockers, cajas fuertes y metálicos).
+ * El panel acomoda los grupos en dos filas. Subcategorías del mockup
  * que no existen en el dump (operativos escritorios, secretariales,
  * capacitación, bancos, metálicas/modulares bench, gabinetes metálicos,
  * salas por plazas, ofertas, línea terraza partida) se omiten en vez de
@@ -137,6 +139,16 @@ export const megaMenu: MegaGroup[] = [
           { label: "Credenzas", slug: "credenza" },
         ],
       },
+      {
+        // El cliente pidió que los muebles metálicos vivan junto con el
+        // almacenamiento (antes eran un grupo aparte en la barra).
+        title: "Metálicos",
+        items: [
+          { label: "Lockers", slug: "lockers" },
+          { label: "Cajas fuertes", slug: "caja-fuerte" },
+          { label: "Muebles metálicos", slug: "muebles-metalicos" },
+        ],
+      },
     ],
   },
   {
@@ -181,24 +193,6 @@ export const megaMenu: MegaGroup[] = [
       {
         title: "Modelos",
         items: [{ label: "Mesas de trabajo", slug: "mesas-de-trabajo" }],
-      },
-    ],
-  },
-  {
-    label: "Muebles metálicos",
-    href: "/catalogo/muebles-metalicos",
-    blurb:
-      "Resguardo con lámina calibre comercial y acabado electrostático horneado.",
-    featuredCategorySlug: "lockers",
-    columns: [
-      {
-        title: "Modelos",
-        items: [
-          { label: "Lockers", slug: "lockers" },
-          { label: "Archiveros", slug: "archiveros" },
-          { label: "Cajas fuertes", slug: "caja-fuerte" },
-          { label: "Muebles metálicos", slug: "muebles-metalicos" },
-        ],
       },
     ],
   },
