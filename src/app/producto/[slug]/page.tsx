@@ -146,6 +146,7 @@ export default async function ProductPage({ params }: Props) {
 
               {product.description && (
                 <div className="mt-8 border-t border-ink-200 pt-6">
+                  <h2 className="eyebrow mb-3 text-ink-400">Descripción</h2>
                   <p className="leading-relaxed whitespace-pre-line text-ink-700">
                     {product.description}
                   </p>
@@ -153,19 +154,19 @@ export default async function ProductPage({ params }: Props) {
               )}
 
               {/* ── Panel de cotización ──
-                  Fondo plum-900 con línea roja superior. Es la zona
-                  de conversión: contraste máximo contra el paper del
-                  resto de la página para que la gente sepa dónde pedir. */}
-              <div className="relative mt-10 bg-plum-900 p-6 text-white md:p-8">
+                  Rediseño minimalista (estilo Requiez): tarjeta clara con
+                  filamento rojo arriba, en vez del panel oscuro. Sigue siendo
+                  la zona de conversión, pero más aireada y sobria. */}
+              <div className="relative mt-10 border border-ink-200 bg-white p-6 md:p-8">
                 <span
                   aria-hidden
                   className="absolute top-0 left-0 h-[2px] w-16 bg-accent-600"
                 />
-                <p className="eyebrow flex items-center gap-3 text-accent-400">
-                  <span className="inline-block h-px w-8 bg-accent-400" />
+                <p className="eyebrow flex items-center gap-3 text-accent-600">
+                  <span className="inline-block h-px w-8 bg-accent-600" />
                   Precio a medida
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-white/80">
+                <p className="mt-4 text-sm leading-relaxed text-ink-600">
                   Fabricamos sobre pedido: el precio depende de las medidas,
                   el acabado y el tapiz. Mándanos el modelo y te contestamos
                   con precio y tiempo de entrega.
@@ -205,12 +206,12 @@ export default async function ProductPage({ params }: Props) {
                   </svg>
                 </a>
 
-                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-white/15 pt-4 text-xs text-white/55">
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-ink-200 pt-4 text-xs text-ink-400">
                   {contact.phones.map((phone) => (
                     <a
                       key={phone.tel}
                       href={`tel:${phone.tel}`}
-                      className="tabular-nums transition-colors hover:text-white"
+                      className="tabular-nums transition-colors hover:text-ink-900"
                     >
                       o llama al {phone.value}
                     </a>
