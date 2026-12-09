@@ -24,7 +24,7 @@ const EMPTY: SearchResponse = { results: [], total: 0, categories: [] };
 const QUICK_LINKS = [
   { label: "Sillas ejecutivas", href: "/catalogo/ejecutivo-sillas" },
   { label: "Escritorios directivos", href: "/catalogo/directivo-escritorios" },
-  { label: "Lockers", href: "/catalogo/lockers" },
+  { label: "Sillas de visita", href: "/catalogo/de-visita" },
   { label: "Sala de espera", href: "/catalogo/sala-de-espera" },
 ];
 
@@ -210,6 +210,14 @@ export function SearchBar({ onOpenChange }: { onOpenChange?: (open: boolean) => 
               </div>
             ) : (
               <div className="max-h-[70vh] overflow-y-auto">
+                {/* Conteo de resultados (estilo Requiez). */}
+                <div className="flex items-center justify-between border-b border-ink-100 px-4 py-2.5">
+                  <p className="text-sm font-medium text-ink-900">
+                    Resultados{" "}
+                    <span className="tabular-nums text-ink-400">({total})</span>
+                  </p>
+                </div>
+
                 {/* Coincidencias por nombre de categoría — llevan al listado. */}
                 {categories.length > 0 && (
                   <div className="border-b border-ink-100 px-4 py-3">

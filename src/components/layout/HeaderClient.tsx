@@ -718,7 +718,12 @@ function DrawerSearch({ onNavigate }: { onNavigate: () => void }) {
           )}
 
           {results.length > 0 && (
-            <ul className="space-y-1">
+            <>
+              <p className="px-1 pb-2 text-sm font-medium text-ink-900">
+                Resultados{" "}
+                <span className="tabular-nums text-ink-400">({data.total})</span>
+              </p>
+              <ul className="space-y-1">
               {results.map((r) => (
                 <li key={r.slug}>
                   <Link
@@ -755,7 +760,8 @@ function DrawerSearch({ onNavigate }: { onNavigate: () => void }) {
                   </Link>
                 </li>
               ))}
-            </ul>
+              </ul>
+            </>
           )}
         </div>
       )}
