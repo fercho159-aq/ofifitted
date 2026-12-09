@@ -16,9 +16,12 @@ Es una heurística por nombre: un producto cuenta como "aparece" si al
 menos uno de sus tokens distintivos del título (quitando palabras de
 categoría y atributo) se encuentra como palabra completa dentro del
 texto normalizado del PDF. Falsos positivos y negativos son posibles;
-revisa visualmente el resultado antes de publicar. Los productos cuyo
-título no tiene tokens distintivos (ej. "Sillón", "Escritorio") se
-dejan visibles por seguridad, con `catalogs: []`.
+revisa visualmente el resultado antes de publicar.
+
+Regla del cliente (estricta): lo que no se confirma en los 4 catálogos
+no se publica. Por eso los productos cuyo título no tiene tokens
+distintivos (ej. "Sillón", "Escritorio", "Locker") también se ocultan,
+no se dejan visibles: no hay forma de confirmar que estén en un PDF.
 
 Requiere `pypdf` (pip install pypdf).
 """
@@ -130,7 +133,10 @@ def main() -> None:
     for p in products:
         tokens = title_distinctive(p["title"])
         if not tokens:
+            # Sin tokens distintivos no se puede confirmar en ningún PDF.
+            # Regla estricta del cliente: se oculta en vez de publicarse.
             tokenless += 1
+            hidden.append(p["slug"])
             continue
 
         for slug, text in texts.items():
@@ -145,14 +151,15 @@ def main() -> None:
     total = len(products)
     visible = total - len(hidden)
     print(f"\nTotal productos: {total}")
-    print(f"Sin tokens distintivos (visibles por seguridad): {tokenless}")
-    print(f"Visibles con match: {visible - tokenless}")
+    print(f"Sin tokens distintivos (ocultos, estricto): {tokenless}")
+    print(f"Visibles (todos con match en los 4 PDFs): {visible}")
     print(f"Ocultos: {len(hidden)}")
 
     overrides = {
         "generatedAt": "2026-12-08",
         "generatedBy": "scripts/match-catalogs.py",
         "pdfsAnalyzed": PDF_SLUGS,
+        "hiddenPolicy": "strict: tokenless y sin-match ocultos",
         "hidden": sorted(hidden),
         "catalogsByProduct": {
             k: sorted(set(v)) for k, v in sorted(catalogs_by_prod.items())
