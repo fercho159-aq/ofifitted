@@ -61,13 +61,13 @@ const ADVANTAGES = [
   },
 ];
 
-export default function ProyectosPage() {
-  const heroImage =
-    getProductBySlug("mesa-de-juntas-armonia-2")?.images[0] ??
-    (() => {
-      const fallback = getCategoryBySlug("recepciones");
-      return fallback ? getCategoryCover(fallback) : null;
-    })();
+export default async function ProyectosPage() {
+  const heroProduct = await getProductBySlug("mesa-de-juntas-armonia-2");
+  let heroImage = heroProduct?.images[0] ?? null;
+  if (!heroImage) {
+    const fallback = await getCategoryBySlug("recepciones");
+    heroImage = fallback ? await getCategoryCover(fallback) : null;
+  }
 
   return (
     <>

@@ -40,7 +40,7 @@ export async function searchProducts(query: string): Promise<SearchResponse> {
   if (q.length < 2) return { results: [], total: 0, categories: [] };
 
   const words = q.split(/\s+/);
-  const products = getProducts();
+  const products = await getProducts();
 
   const matches: { product: (typeof products)[number]; score: number }[] = [];
   for (const p of products) {
@@ -49,18 +49,20 @@ export async function searchProducts(query: string): Promise<SearchResponse> {
   }
   matches.sort((a, b) => b.score - a.score);
 
-  const results: SearchResult[] = matches.slice(0, RESULT_LIMIT).map((m) => {
-    const cat = getProductCategories(m.product)[0] ?? null;
-    return {
-      slug: m.product.slug,
-      title: m.product.title,
-      image: m.product.images[0] ?? null,
-      category: cat ? displayName(cat.slug, cat.name) : null,
-      categorySlug: cat?.slug ?? null,
-    };
-  });
+  const results: SearchResult[] = await Promise.all(
+    matches.slice(0, RESULT_LIMIT).map(async (m) => {
+      const cat = (await getProductCategories(m.product))[0] ?? null;
+      return {
+        slug: m.product.slug,
+        title: m.product.title,
+        image: m.product.images[0] ?? null,
+        category: cat ? displayName(cat.slug, cat.name) : null,
+        categorySlug: cat?.slug ?? null,
+      };
+    }),
+  );
 
-  const categories = getCategories()
+  const categories = (await getCategories())
     .filter((c) => c.productCount > 0)
     .map((c) => ({
       slug: c.slug,

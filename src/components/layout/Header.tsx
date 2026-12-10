@@ -37,48 +37,60 @@ export type NavGroup = {
  * Corre en el servidor durante el build: el cliente recibe la estructura ya
  * armada, con conteos e imagen de portada, y no vuelve a tocar el catálogo.
  */
-function buildNav(): NavGroup[] {
-  return megaMenu.map((group) => {
-    const columns: NavColumn[] = group.columns.map((col) => ({
-      title: col.title,
-      href: col.href ? `/catalogo/${col.href}` : null,
-      items: col.items.flatMap((item) => {
-        const category = getCategoryBySlug(item.slug);
-        if (!category) return [];
-        return [
-          {
-            label: item.label,
-            href: `/catalogo/${category.slug}`,
-            count: category.productCount,
-          },
-        ];
-      }),
-    }));
+async function buildNav(): Promise<NavGroup[]> {
+  return Promise.all(
+    megaMenu.map(async (group) => {
+      const columns: NavColumn[] = await Promise.all(
+        group.columns.map(async (col) => ({
+          title: col.title,
+          href: col.href ? `/catalogo/${col.href}` : null,
+          items: (
+            await Promise.all(
+              col.items.map(async (item) => {
+                const category = await getCategoryBySlug(item.slug);
+                if (!category) return [];
+                return [
+                  {
+                    label: item.label,
+                    href: `/catalogo/${category.slug}`,
+                    count: category.productCount,
+                  },
+                ];
+              }),
+            )
+          ).flat(),
+        })),
+      );
 
-    const featuredCategory = getCategoryBySlug(group.featuredCategorySlug);
-    const cover = featuredCategory ? getCategoryCover(featuredCategory) : null;
+      const featuredCategory = await getCategoryBySlug(
+        group.featuredCategorySlug,
+      );
+      const cover = featuredCategory
+        ? await getCategoryCover(featuredCategory)
+        : null;
 
-    return {
-      label: group.label,
-      href: group.href,
-      blurb: group.blurb,
-      columns,
-      featured:
-        featuredCategory && cover
-          ? {
-              label: featuredCategory.name,
-              href: `/catalogo/${featuredCategory.slug}`,
-              image: cover,
-            }
-          : null,
-    };
-  });
+      return {
+        label: group.label,
+        href: group.href,
+        blurb: group.blurb,
+        columns,
+        featured:
+          featuredCategory && cover
+            ? {
+                label: featuredCategory.name,
+                href: `/catalogo/${featuredCategory.slug}`,
+                image: cover,
+              }
+            : null,
+      };
+    }),
+  );
 }
 
-export function Header() {
+export async function Header() {
   return (
     <HeaderClient
-      groups={buildNav()}
+      groups={await buildNav()}
       primary={[...primaryLinks]}
       links={[...navLinks]}
     />

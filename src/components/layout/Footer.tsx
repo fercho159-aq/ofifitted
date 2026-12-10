@@ -7,8 +7,8 @@ import { getRootCategories } from "@/lib/catalog";
 import { contact, site } from "@/lib/site";
 import { navLinks, primaryLinks } from "@/lib/taxonomy";
 
-export function Footer() {
-  const categories = getRootCategories().slice(0, 8);
+export async function Footer() {
+  const categories = (await getRootCategories()).slice(0, 8);
   const year = new Date().getFullYear();
 
   return (

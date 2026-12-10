@@ -17,39 +17,45 @@ import { cn } from "@/lib/utils";
  * Desktop: lista fija que acompaña el scroll. Móvil: acordeón colapsado para
  * no comerse la vertical.
  */
-export function CatalogSidebar({ activeSlug }: { activeSlug: string }) {
-  const active = getCategoryBySlug(activeSlug);
-  const rootSlug = active ? getRootCategory(active).slug : activeSlug;
+export async function CatalogSidebar({ activeSlug }: { activeSlug: string }) {
+  const active = await getCategoryBySlug(activeSlug);
+  const rootSlug = active ? (await getRootCategory(active)).slug : activeSlug;
 
-  const groups = megaMenu.map((g) => {
-    const gslug = g.href.startsWith("/catalogo/")
-      ? g.href.slice("/catalogo/".length)
-      : "";
-    const seen = new Set<string>();
-    const items = g.columns
-      .flatMap((c) => c.items)
-      .flatMap((it) => {
-        if (seen.has(it.slug)) return [];
-        seen.add(it.slug);
-        const cat = getCategoryBySlug(it.slug);
-        return cat
-          ? [{ label: it.label, slug: it.slug, count: cat.productCount }]
-          : [];
-      });
-    const root = gslug ? getCategoryBySlug(gslug) : undefined;
-    const isActive =
-      gslug === rootSlug ||
-      gslug === activeSlug ||
-      items.some((i) => i.slug === activeSlug);
-    return {
-      label: g.label,
-      slug: gslug,
-      href: g.href,
-      count: root?.productCount,
-      items,
-      isActive,
-    };
-  });
+  const groups = await Promise.all(
+    megaMenu.map(async (g) => {
+      const gslug = g.href.startsWith("/catalogo/")
+        ? g.href.slice("/catalogo/".length)
+        : "";
+      const seen = new Set<string>();
+      const items = (
+        await Promise.all(
+          g.columns
+            .flatMap((c) => c.items)
+            .map(async (it) => {
+              if (seen.has(it.slug)) return [];
+              seen.add(it.slug);
+              const cat = await getCategoryBySlug(it.slug);
+              return cat
+                ? [{ label: it.label, slug: it.slug, count: cat.productCount }]
+                : [];
+            }),
+        )
+      ).flat();
+      const root = gslug ? await getCategoryBySlug(gslug) : undefined;
+      const isActive =
+        gslug === rootSlug ||
+        gslug === activeSlug ||
+        items.some((i) => i.slug === activeSlug);
+      return {
+        label: g.label,
+        slug: gslug,
+        href: g.href,
+        count: root?.productCount,
+        items,
+        isActive,
+      };
+    }),
+  );
 
   const list = (
     <nav aria-label="Categorías del catálogo" className="text-sm">

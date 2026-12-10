@@ -11,8 +11,6 @@
  * equipa, nunca "un proyecto que hicimos para X". Cuando el cliente entregue
  * fotos reales de obra, se cambian en `image` sin tocar los componentes.
  */
-import { getProductBySlug, type ProductImage } from "./catalog";
-
 export type Space = {
   id: string;
   title: string;
@@ -67,11 +65,6 @@ export const SPACES: Space[] = [
     catalogHref: "/catalogo/linea-de-restaruante",
   },
 ];
-
-export function getSpaceImage(space: Space): ProductImage | null {
-  const product = getProductBySlug(space.image.product);
-  return product?.images[space.image.index] ?? product?.images[0] ?? null;
-}
 
 /** Ventajas para arquitectos, interioristas, constructoras y desarrolladores. */
 export const PARTNER_BENEFITS = [

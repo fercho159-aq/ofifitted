@@ -3,8 +3,8 @@ import Link from "next/link";
 import { getRootCategories } from "@/lib/catalog";
 import { waMessages, whatsappUrl } from "@/lib/site";
 
-export default function NotFound() {
-  const categories = getRootCategories().slice(0, 6);
+export default async function NotFound() {
+  const categories = (await getRootCategories()).slice(0, 6);
 
   return (
     <section className="container-page flex min-h-[60vh] flex-col justify-center py-20">

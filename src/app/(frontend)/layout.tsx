@@ -52,6 +52,13 @@ export const viewport: Viewport = {
   themeColor: "#2d2e80",
 };
 
+/**
+ * ISR: las páginas del sitio se regeneran como máximo cada 60 s leyendo del
+ * catálogo (Payload). Así una edición en el panel aparece sola en el sitio en
+ * ~1-2 min, sin necesidad de redesplegar.
+ */
+export const revalidate = 60;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {

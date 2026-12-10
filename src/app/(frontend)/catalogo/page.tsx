@@ -6,7 +6,7 @@ import { ProjectsBanner } from "@/components/home/ProjectsBanner";
 import { ViewerTeaser } from "@/components/home/ViewerTeaser";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import {
-  catalogStats,
+  getCatalogStats,
   getCategoryCover,
   getChildren,
   getProductBySlug,
@@ -28,11 +28,22 @@ export const metadata: Metadata = {
  * grid de categorías con fondo sand-100 en los visores y micro-detalle
  * de hover alineado al resto del rediseño.
  */
-export default function CatalogPage() {
-  const roots = getRootCategories();
-  const visualizable = getVisualizableProducts();
+export default async function CatalogPage() {
+  const roots = await getRootCategories();
+  const visualizable = await getVisualizableProducts();
   const teaserProduct =
-    getProductBySlug("altus-2") ?? visualizable.find((p) => p.cutout) ?? null;
+    (await getProductBySlug("altus-2")) ??
+    visualizable.find((p) => p.cutout) ??
+    null;
+  const stats = await getCatalogStats();
+
+  const cards = await Promise.all(
+    roots.map(async (category) => ({
+      category,
+      cover: await getCategoryCover(category),
+      children: (await getChildren(category)).slice(0, 5),
+    })),
+  );
 
   return (
     <>
@@ -44,7 +55,7 @@ export default function CatalogPage() {
               Catálogo general
             </p>
             <h1 className="heading-section mt-4 max-w-3xl">
-              {catalogStats.products} modelos,{" "}
+              {stats.products} modelos,{" "}
               <span className="text-ink-500">todos fabricados por nosotros.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-600">
@@ -61,10 +72,7 @@ export default function CatalogPage() {
           className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
           step={0.06}
         >
-          {roots.map((category, i) => {
-            const cover = getCategoryCover(category);
-            const children = getChildren(category).slice(0, 5);
-
+          {cards.map(({ category, cover, children }, i) => {
             return (
               <RevealItem key={category.slug}>
                 <article>

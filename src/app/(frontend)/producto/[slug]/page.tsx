@@ -18,13 +18,13 @@ import { contact, waMessages, whatsappUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return getProducts().map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getProducts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) return {};
 
   const description =
@@ -61,15 +61,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  */
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) notFound();
 
-  const categories = getProductCategories(product);
-  const related = getRelatedProducts(product);
+  const categories = await getProductCategories(product);
+  const related = await getRelatedProducts(product);
   const primaryCategory = categories[0];
 
   // Categoría para la barra lateral: la línea exacta del producto.
-  const sidebarCategory = getProductPrimaryCategory(product);
+  const sidebarCategory = await getProductPrimaryCategory(product);
 
   return (
     <>

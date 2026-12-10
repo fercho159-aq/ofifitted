@@ -41,15 +41,15 @@ function categoryHeroImage(slug: string, name: string): string {
   return "/videos/open-space.webp";
 }
 
-export function generateStaticParams() {
-  return getCategories()
+export async function generateStaticParams() {
+  return (await getCategories())
     .filter((c) => !HIDDEN_CATEGORY_SLUGS.has(c.slug))
     .map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const category = getCategoryBySlug(slug);
+  const category = await getCategoryBySlug(slug);
   if (!category) return {};
 
   return {
@@ -76,10 +76,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  */
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
-  const category = getCategoryBySlug(slug);
+  const category = await getCategoryBySlug(slug);
   if (!category) notFound();
 
-  const products = getProductsByCategory(category);
+  const products = await getProductsByCategory(category);
   const heroImage = categoryHeroImage(category.slug, category.name);
 
   return (

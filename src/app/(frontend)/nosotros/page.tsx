@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { ScrollZoom } from "@/components/ui/ScrollFx";
 import {
-  catalogStats,
+  getCatalogStats,
   getCategoryBySlug,
   getCategoryCover,
 } from "@/lib/catalog";
@@ -45,10 +45,11 @@ const CAPABILITIES = [
   },
 ];
 
-export default function NosotrosPage() {
-  const heroCategory = getCategoryBySlug("centros-de-trabajo");
-  const heroImage = heroCategory ? getCategoryCover(heroCategory) : null;
+export default async function NosotrosPage() {
+  const heroCategory = await getCategoryBySlug("centros-de-trabajo");
+  const heroImage = heroCategory ? await getCategoryCover(heroCategory) : null;
 
+  const stats = await getCatalogStats();
   const figures = getFigures();
 
   return (
@@ -92,10 +93,10 @@ export default function NosotrosPage() {
           step={0.07}
         >
           <RevealItem>
-            <Figure value={String(catalogStats.products)} label="Modelos en catálogo" />
+            <Figure value={String(stats.products)} label="Modelos en catálogo" />
           </RevealItem>
           <RevealItem>
-            <Figure value={String(catalogStats.categories)} label="Líneas de producto" />
+            <Figure value={String(stats.categories)} label="Líneas de producto" />
           </RevealItem>
           <RevealItem>
             <Figure value="32" label="Estados con entrega" />

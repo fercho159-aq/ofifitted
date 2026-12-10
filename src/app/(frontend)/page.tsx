@@ -7,7 +7,7 @@ import { ProjectQuoteSection } from "@/components/projects/ProjectQuoteSection";
 import { SpacesSection } from "@/components/projects/SpacesSection";
 import { VideoReel } from "@/components/projects/VideoReel";
 import {
-  catalogStats,
+  getCatalogStats,
   getCategoryBySlug,
   getCategoryCover,
   getProductBySlug,
@@ -21,19 +21,25 @@ import {
  * socios comerciales → prueba social → brief de proyecto. El catálogo de
  * piezas sueltas cierra la página como complemento, no como protagonista.
  */
-export default function HomePage() {
+export default async function HomePage() {
   // Foto de ambiente (oficina de dirección completa), no un recorte de
   // producto: el hero vende el espacio terminado, no el mueble.
-  const heroImage =
-    getProductBySlug("centuria-directivo-2")?.images[0] ??
-    (() => {
-      const fallback = getCategoryBySlug("directivo-escritorios");
-      return fallback ? getCategoryCover(fallback) : null;
-    })();
+  const heroProduct = await getProductBySlug("centuria-directivo-2");
+  let heroImage = heroProduct?.images[0] ?? null;
+  if (!heroImage) {
+    const fallback = await getCategoryBySlug("directivo-escritorios");
+    heroImage = fallback ? await getCategoryCover(fallback) : null;
+  }
 
-  const catalogCards = getRootCategories()
-    .slice(0, 6)
-    .map((category) => ({ category, cover: getCategoryCover(category) }));
+  const roots = (await getRootCategories()).slice(0, 6);
+  const catalogCards = await Promise.all(
+    roots.map(async (category) => ({
+      category,
+      cover: await getCategoryCover(category),
+    })),
+  );
+
+  const stats = await getCatalogStats();
 
   return (
     <>
@@ -44,7 +50,7 @@ export default function HomePage() {
       <PartnersSection />
       <Testimonials />
       <ProjectQuoteSection />
-      <CatalogShortcut cards={catalogCards} productCount={catalogStats.products} />
+      <CatalogShortcut cards={catalogCards} productCount={stats.products} />
     </>
   );
 }

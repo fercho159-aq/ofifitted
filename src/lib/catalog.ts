@@ -1,14 +1,24 @@
 /**
  * Acceso al catálogo.
  *
- * Los datos salen del backup de WordPress y viven en un JSON estático, así
- * que todo esto corre en build time y no toca base de datos. Cuando el
- * catálogo se mueva a un CMS, solo cambia este archivo.
+ * Los datos viven en Payload (base de datos). Este módulo los lee y los
+ * normaliza al mismo modelo que usaba el sitio cuando el catálogo era un JSON
+ * estático, así que el resto de la app no cambió de forma: solo que ahora las
+ * consultas son asíncronas.
+ *
+ * Caché: `fetchCatalogData` usa `unstable_cache` con el tag "catalog", de modo
+ * que una edición en el panel (que dispara `revalidateTag("catalog")`) refresca
+ * el sitio sin redeploy. Dentro de un mismo render, `loadCatalog` (React cache)
+ * arma las estructuras una sola vez.
+ *
+ * `model`, `cutout` (visualizador 3D / "pruébalo en tu oficina") siguen
+ * viviendo en código y se fusionan por slug: no son parte del CMS.
  */
-import rawCatalog from "@/data/catalog.json";
-import catalogOverrides from "@/data/catalog-overrides.json";
+import { unstable_cache } from "next/cache";
+import { cache } from "react";
+
 import cutoutsData from "@/data/cutouts.json";
-import { displayName, HIDDEN_CATEGORY_SLUGS } from "./taxonomy";
+import { HIDDEN_CATEGORY_SLUGS } from "./taxonomy";
 
 export type ProductImage = {
   src: string;
@@ -26,46 +36,15 @@ export type Product = {
   categoryIds: number[];
   images: ProductImage[];
   createdAt: string;
-  /**
-   * Ruta del modelo 3D, cuando el producto tiene uno.
-   * Se llena desde `src/data/models.json` cuando lleguen los GLB de fábrica;
-   * mientras tanto es null y la ficha degrada a galería de fotos.
-   */
   model: ProductModel | null;
-  /**
-   * El producto recortado de su fondo, para pegarlo sobre la foto que sube
-   * el cliente en "Pruébalo en tu oficina". Lo genera
-   * `scripts/make-cutouts.mjs`; es null cuando la foto es de ambiente y no
-   * hay fondo que quitar.
-   */
   cutout: ProductCutout | null;
-  /**
-   * Slugs de los PDFs del `/catalogos` donde el producto aparece.
-   * Lo llena la heurística de `scripts/match-catalogs.py` cruzando los
-   * nombres de los PDFs contra los títulos del dump. Vacío cuando no
-   * matcheó ningún catálogo analizado.
-   */
   catalogs: string[];
 };
 
 export type ProductModel = {
-  /** GLB optimizado, servido desde /models. */
   glb: string;
-  /** USDZ para Quick Look en iOS. Opcional: model-viewer puede derivarlo. */
   usdz?: string;
-  /** Dimensiones reales en centímetros, para la ficha técnica. */
   dimensions?: { width: number; depth: number; height: number };
-  /**
-   * Qué tan fiel es el modelo al mueble, cuando no viene de fábrica. Se
-   * muestra con una etiqueta visible para que nadie crea que ese es
-   * exactamente el mueble que va a recibir.
-   *
-   * · "demo"        → modelo genérico de prueba, no se parece al producto.
-   * · "approximate" → modelado a partir de la foto del producto: se parece,
-   *                   pero medidas y acabados son aproximados.
-   *
-   * Sin este campo, el modelo es el real y no lleva etiqueta.
-   */
   fidelity?: "demo" | "approximate";
 };
 
@@ -85,26 +64,16 @@ export type Category = {
   children: number[];
 };
 
-type RawCategory = (typeof rawCatalog)["categories"][number];
-type RawProduct = (typeof rawCatalog)["products"][number];
-
 /* ── Modelos 3D ───────────────────────────────────────────────────────
    Mapa slug -> modelo. Se irá llenando conforme Ofifitted entregue los GLB.
-   El sitio entero está escrito para funcionar con este mapa vacío: sin
-   modelo, la ficha degrada a galería de fotos sin dejar huecos.
-
-   La única entrada de hoy es el escritorio de prueba que genera
-   `scripts/make-placeholder-model.mjs`. Está aquí para poder revisar el
-   visor y la realidad aumentada antes de la primera entrega de modelos;
-   se quita en cuanto llegue el GLB real de este producto.               */
+   El sitio entero funciona con este mapa vacío: sin modelo, la ficha degrada
+   a galería de fotos.                                                     */
 const MODELS: Record<string, ProductModel> = {
   "escritorio-dak-2": {
     glb: "/models/escritorio-demo.glb",
     dimensions: { width: 160, depth: 70, height: 75 },
     fidelity: "demo",
   },
-  // Modelada en código a partir de la foto (scripts/make-chair-model.mjs),
-  // no entregada por fábrica: las medidas son aproximadas.
   "silla-cartagena-alto-4": {
     glb: "/models/silla-cartagena-alto.glb",
     dimensions: { width: 64, depth: 64, height: 110 },
@@ -112,113 +81,242 @@ const MODELS: Record<string, ProductModel> = {
   },
 };
 
-const CUTOUTS = cutoutsData as Record<string, ProductCutout & { fromImage: number }>;
-
-/* ── Normalización ───────────────────────────────────────────────────── */
-
-function toCategory(c: RawCategory): Category {
-  return {
-    id: c.id,
-    slug: c.slug,
-    name: displayName(c.slug, c.name),
-    parent: c.parent,
-    description: c.description,
-    productCount: c.productCount,
-    children: c.children,
-  };
-}
-
-/* ── Overrides manuales ───────────────────────────────────────────────
-   El cliente pidió publicar sólo los productos que aparecen en los
-   primeros cuatro PDFs de catálogos. La heurística que los cruza vive
-   en `scripts/match-catalogs.py` y guarda su resultado en
-   `catalog-overrides.json` (un sidecar aparte para que la regeneración
-   de `catalog.json` por `import-media.mjs` no lo pise).
-
-   Si un producto no está en `hidden` ni en `catalogsByProduct`, significa
-   que no se pudo evaluar (título sin tokens distintivos): se deja
-   visible por seguridad, con `catalogs: []`. */
-const HIDDEN_PRODUCT_SLUGS = new Set<string>(catalogOverrides.hidden);
-const CATALOGS_BY_PRODUCT = catalogOverrides.catalogsByProduct as Record<
+const CUTOUTS = cutoutsData as Record<
   string,
-  string[]
+  ProductCutout & { fromImage: number }
 >;
 
-function toProduct(p: RawProduct): Product {
-  return {
-    wpId: p.wpId,
-    slug: p.slug,
-    title: p.title,
-    description: p.description,
-    excerpt: p.excerpt,
-    categoryIds: p.categoryIds,
-    images: p.images as ProductImage[],
-    createdAt: p.createdAt,
-    model: MODELS[p.slug] ?? null,
-    cutout: CUTOUTS[p.slug]
-      ? {
-          src: CUTOUTS[p.slug].src,
-          width: CUTOUTS[p.slug].width,
-          height: CUTOUTS[p.slug].height,
-        }
-      : null,
-    catalogs: CATALOGS_BY_PRODUCT[p.slug] ?? [],
+/* ── Lexical → texto plano ─────────────────────────────────────────────
+   La descripción se guarda como richText (lexical) en Payload; el sitio la
+   consume como string. */
+type LexNode = { type?: string; text?: string; children?: LexNode[] };
+function lexicalToText(value: unknown): string {
+  if (!value || typeof value !== "object") return "";
+  const root = (value as { root?: LexNode }).root ?? (value as LexNode);
+  const walk = (n: LexNode): string => {
+    if (!n) return "";
+    if (n.type === "text") return n.text ?? "";
+    const inner = Array.isArray(n.children) ? n.children.map(walk).join("") : "";
+    if (n.type === "paragraph" || n.type === "heading") return `${inner}\n`;
+    return inner;
   };
+  return (root.children ?? []).map(walk).join("").trim();
 }
 
-/** Solo productos con imagen y no marcados como ocultos por los overrides. */
-const allProducts: Product[] = (rawCatalog.products as RawProduct[])
-  .map(toProduct)
-  .filter((p) => p.images.length > 0 && !HIDDEN_PRODUCT_SLUGS.has(p.slug));
+/* ── Carga desde Payload ───────────────────────────────────────────────
+   Devuelve datos planos (serializables) para que `unstable_cache` pueda
+   cachearlos entre peticiones hasta que se revalide el tag "catalog".     */
+type RawCat = {
+  id: number;
+  slug: string;
+  name: string;
+  parent: number;
+  description: string;
+};
+type RawProd = {
+  wpId: number;
+  slug: string;
+  title: string;
+  description: string;
+  excerpt: string;
+  visible: boolean;
+  categoryIds: number[];
+  images: ProductImage[];
+  createdAt: string;
+  catalogs: string[];
+};
 
-/* productCount del dump quedó desactualizado al ocultar productos; se
-   recalcula a partir del catálogo filtrado para que las tarjetas de
-   categoría y el mega menú muestren el conteo real. */
-const productCountByCat = new Map<number, number>();
-for (const p of allProducts) {
-  for (const id of p.categoryIds) {
-    productCountByCat.set(id, (productCountByCat.get(id) ?? 0) + 1);
+const fetchCatalogData = unstable_cache(
+  async (): Promise<{ categories: RawCat[]; products: RawProd[] }> => {
+    // Carga diferida: así Payload (server-only, pesado) no entra en el grafo
+    // estático de cada página, solo en este chunk asíncrono.
+    const { getPayload } = await import("payload");
+    const { default: config } = await import("@payload-config");
+    const payload = await getPayload({ config });
+    const [cats, prods] = await Promise.all([
+      payload.find({
+        collection: "categorias",
+        limit: 1000,
+        depth: 0,
+        pagination: false,
+      }),
+      payload.find({
+        collection: "productos",
+        limit: 10000,
+        depth: 0,
+        pagination: false,
+      }),
+    ]);
+
+    // payloadId -> wpId, para traducir las relaciones a los ids numéricos
+    // heredados que usa todo el sitio.
+    const wpIdByPayloadId = new Map<number | string, number>();
+    for (const c of cats.docs as Record<string, unknown>[]) {
+      if (c.wpId != null) wpIdByPayloadId.set(c.id as number, c.wpId as number);
+    }
+
+    const categories: RawCat[] = (cats.docs as Record<string, unknown>[]).map(
+      (c) => ({
+        id: c.wpId as number,
+        slug: c.slug as string,
+        name: c.nombre as string,
+        parent:
+          c.padre != null
+            ? wpIdByPayloadId.get(c.padre as number) ?? 0
+            : 0,
+        description: (c.descripcion as string) ?? "",
+      }),
+    );
+
+    const products: RawProd[] = (prods.docs as Record<string, unknown>[]).map(
+      (p) => ({
+        wpId: p.wpId as number,
+        slug: p.slug as string,
+        title: p.titulo as string,
+        description: p.descripcion ? lexicalToText(p.descripcion) : "",
+        excerpt: (p.excerpt as string) ?? "",
+        visible: p.visible !== false,
+        categoryIds: Array.isArray(p.categorias)
+          ? (p.categorias as number[])
+              .map((id) => wpIdByPayloadId.get(id))
+              .filter((x): x is number => x != null)
+          : [],
+        images: Array.isArray(p.imagenes)
+          ? (p.imagenes as Record<string, unknown>[]).map((i) => ({
+              src: i.url as string,
+              width: (i.width as number) ?? 0,
+              height: (i.height as number) ?? 0,
+              blurDataURL: (i.blurDataURL as string) ?? "",
+            }))
+          : [],
+        createdAt: p.createdAt
+          ? new Date(p.createdAt as string).toISOString()
+          : "",
+        catalogs: Array.isArray(p.catalogos)
+          ? (p.catalogos as Record<string, unknown>[])
+              .map((c) => c.slug as string)
+              .filter(Boolean)
+          : [],
+      }),
+    );
+
+    return { categories, products };
+  },
+  ["catalog-data"],
+  // TTL corto: los datos se refrescan solos. Combinado con el `revalidate`
+  // del layout, una edición en el panel aparece en el sitio en ~1-2 min.
+  { revalidate: 60 },
+);
+
+/* ── Estructuras en memoria (una vez por render) ─────────────────────── */
+const loadCatalog = cache(async () => {
+  const { categories: rawCats, products: rawProds } = await fetchCatalogData();
+
+  const allProducts: Product[] = rawProds
+    .filter((p) => p.images.length > 0 && p.visible)
+    .map((p) => ({
+      wpId: p.wpId,
+      slug: p.slug,
+      title: p.title,
+      description: p.description,
+      excerpt: p.excerpt,
+      categoryIds: p.categoryIds,
+      images: p.images,
+      createdAt: p.createdAt,
+      model: MODELS[p.slug] ?? null,
+      cutout: CUTOUTS[p.slug]
+        ? {
+            src: CUTOUTS[p.slug].src,
+            width: CUTOUTS[p.slug].width,
+            height: CUTOUTS[p.slug].height,
+          }
+        : null,
+      catalogs: p.catalogs,
+    }));
+
+  const productCountByCat = new Map<number, number>();
+  for (const p of allProducts) {
+    for (const id of p.categoryIds) {
+      productCountByCat.set(id, (productCountByCat.get(id) ?? 0) + 1);
+    }
   }
-}
 
-const allCategories: Category[] = (rawCatalog.categories as RawCategory[])
-  .map(toCategory)
-  .map((c) => ({ ...c, productCount: productCountByCat.get(c.id) ?? 0 }));
+  // children: se calcula a partir de la relación padre.
+  const childrenByParent = new Map<number, number[]>();
+  for (const c of rawCats) {
+    if (c.parent) {
+      const arr = childrenByParent.get(c.parent) ?? [];
+      arr.push(c.id);
+      childrenByParent.set(c.parent, arr);
+    }
+  }
 
-const categoriesById = new Map(allCategories.map((c) => [c.id, c]));
-const categoriesBySlug = new Map(allCategories.map((c) => [c.slug, c]));
-const productsBySlug = new Map(allProducts.map((p) => [p.slug, p]));
+  const allCategories: Category[] = rawCats.map((c) => ({
+    id: c.id,
+    slug: c.slug,
+    name: c.name,
+    parent: c.parent,
+    description: c.description,
+    productCount: productCountByCat.get(c.id) ?? 0,
+    children: childrenByParent.get(c.id) ?? [],
+  }));
+
+  const categoriesById = new Map(allCategories.map((c) => [c.id, c]));
+  const categoriesBySlug = new Map(allCategories.map((c) => [c.slug, c]));
+  const productsBySlug = new Map(allProducts.map((p) => [p.slug, p]));
+
+  return {
+    allProducts,
+    allCategories,
+    categoriesById,
+    categoriesBySlug,
+    productsBySlug,
+  };
+});
 
 /* ── Consultas ───────────────────────────────────────────────────────── */
 
-export function getCategories(): Category[] {
+export async function getCategories(): Promise<Category[]> {
+  const { allCategories } = await loadCatalog();
   return allCategories.filter((c) => !HIDDEN_CATEGORY_SLUGS.has(c.slug));
 }
 
-export function getCategoryBySlug(slug: string): Category | undefined {
+export async function getCategoryBySlug(
+  slug: string,
+): Promise<Category | undefined> {
+  const { categoriesBySlug } = await loadCatalog();
   return categoriesBySlug.get(slug);
 }
 
-export function getCategoryById(id: number): Category | undefined {
+export async function getCategoryById(
+  id: number,
+): Promise<Category | undefined> {
+  const { categoriesById } = await loadCatalog();
   return categoriesById.get(id);
 }
 
 /** Categorías raíz, de mayor a menor inventario. */
-export function getRootCategories(): Category[] {
-  return getCategories()
+export async function getRootCategories(): Promise<Category[]> {
+  const { allCategories, categoriesById } = await loadCatalog();
+  return allCategories
+    .filter((c) => !HIDDEN_CATEGORY_SLUGS.has(c.slug))
     .filter((c) => c.parent === 0 || !categoriesById.has(c.parent))
     .sort((a, b) => b.productCount - a.productCount);
 }
 
-export function getChildren(category: Category): Category[] {
+export async function getChildren(category: Category): Promise<Category[]> {
+  const { categoriesById } = await loadCatalog();
   return category.children
     .map((id) => categoriesById.get(id))
-    .filter((c): c is Category => Boolean(c) && !HIDDEN_CATEGORY_SLUGS.has(c!.slug))
+    .filter(
+      (c): c is Category => Boolean(c) && !HIDDEN_CATEGORY_SLUGS.has(c!.slug),
+    )
     .sort((a, b) => b.productCount - a.productCount);
 }
 
 /** Sube por la cadena de padres hasta la categoría raíz de la línea. */
-export function getRootCategory(category: Category): Category {
+export async function getRootCategory(category: Category): Promise<Category> {
+  const { categoriesById } = await loadCatalog();
   let current = category;
   const seen = new Set<number>([current.id]);
   while (current.parent !== 0) {
@@ -230,20 +328,26 @@ export function getRootCategory(category: Category): Category {
   return current;
 }
 
-export function getProducts(): Product[] {
+export async function getProducts(): Promise<Product[]> {
+  const { allProducts } = await loadCatalog();
   return allProducts;
 }
 
-export function getProductBySlug(slug: string): Product | undefined {
+export async function getProductBySlug(
+  slug: string,
+): Promise<Product | undefined> {
+  const { productsBySlug } = await loadCatalog();
   return productsBySlug.get(slug);
 }
 
 /**
  * Productos de una categoría, incluyendo los de sus subcategorías.
- * En este catálogo un producto puede estar en varias ramas a la vez, así que
- * se deduplica por slug.
+ * Un producto puede estar en varias ramas; se deduplica por slug.
  */
-export function getProductsByCategory(category: Category): Product[] {
+export async function getProductsByCategory(
+  category: Category,
+): Promise<Product[]> {
+  const { allProducts, categoriesById } = await loadCatalog();
   const ids = new Set<number>([category.id]);
   const walk = (c: Category) => {
     for (const childId of c.children) {
@@ -259,7 +363,10 @@ export function getProductsByCategory(category: Category): Product[] {
 }
 
 /** Las categorías a las que pertenece un producto, para migas y enlaces. */
-export function getProductCategories(product: Product): Category[] {
+export async function getProductCategories(
+  product: Product,
+): Promise<Category[]> {
+  const { categoriesById } = await loadCatalog();
   return product.categoryIds
     .map((id) => categoriesById.get(id))
     .filter((c): c is Category => Boolean(c));
@@ -267,13 +374,15 @@ export function getProductCategories(product: Product): Category[] {
 
 /**
  * Categoría más específica de un producto, para armar el filtro de la ficha.
- * Prefiere una subcategoría (con padre real) sobre una raíz, así el chip que
- * se resalta es la línea exacta del mueble.
  */
-export function getProductPrimaryCategory(product: Product): Category | null {
-  const cats = getProductCategories(product).filter(
-    (c) => !HIDDEN_CATEGORY_SLUGS.has(c.slug)
-  );
+export async function getProductPrimaryCategory(
+  product: Product,
+): Promise<Category | null> {
+  const { categoriesById } = await loadCatalog();
+  const cats = product.categoryIds
+    .map((id) => categoriesById.get(id))
+    .filter((c): c is Category => Boolean(c))
+    .filter((c) => !HIDDEN_CATEGORY_SLUGS.has(c.slug));
   if (cats.length === 0) return null;
   return (
     cats.find((c) => c.parent !== 0 && categoriesById.has(c.parent)) ?? cats[0]
@@ -282,33 +391,52 @@ export function getProductPrimaryCategory(product: Product): Category | null {
 
 /**
  * Productos relacionados: mismos padres, excluyendo el actual.
- * Sirve para la fila de "También te puede servir" en la ficha.
  */
-export function getRelatedProducts(product: Product, limit = 4): Product[] {
+export async function getRelatedProducts(
+  product: Product,
+  limit = 4,
+): Promise<Product[]> {
+  const { allProducts } = await loadCatalog();
   const ids = new Set(product.categoryIds);
   return allProducts
-    .filter((p) => p.slug !== product.slug && p.categoryIds.some((id) => ids.has(id)))
+    .filter(
+      (p) =>
+        p.slug !== product.slug && p.categoryIds.some((id) => ids.has(id)),
+    )
     .slice(0, limit);
 }
 
 /** Primera imagen utilizable de una categoría, para tarjetas y mega menú. */
-export function getCategoryCover(category: Category): ProductImage | null {
-  const [first] = getProductsByCategory(category);
+export async function getCategoryCover(
+  category: Category,
+): Promise<ProductImage | null> {
+  const [first] = await getProductsByCategory(category);
   return first?.images[0] ?? null;
 }
 
-export function getProductsWithModel(): Product[] {
+export async function getProductsWithModel(): Promise<Product[]> {
+  const { allProducts } = await loadCatalog();
   return allProducts.filter((p) => p.model !== null);
 }
 
 /** Productos que se pueden probar sobre una foto: con recorte o con modelo. */
-export function getVisualizableProducts(): Product[] {
+export async function getVisualizableProducts(): Promise<Product[]> {
+  const { allProducts } = await loadCatalog();
   return allProducts.filter((p) => p.cutout !== null || p.model !== null);
 }
 
-export const catalogStats = {
-  products: allProducts.length,
-  categories: getCategories().length,
-  withModel: allProducts.filter((p) => p.model).length,
-  visualizable: allProducts.filter((p) => p.cutout || p.model).length,
-};
+export async function getCatalogStats(): Promise<{
+  products: number;
+  categories: number;
+  withModel: number;
+  visualizable: number;
+}> {
+  const { allProducts } = await loadCatalog();
+  const categories = (await getCategories()).length;
+  return {
+    products: allProducts.length,
+    categories,
+    withModel: allProducts.filter((p) => p.model).length,
+    visualizable: allProducts.filter((p) => p.cutout || p.model).length,
+  };
+}

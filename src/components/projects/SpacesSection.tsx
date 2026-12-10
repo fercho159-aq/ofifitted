@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { getSpaceImage, SPACES } from "@/lib/projects";
+import { SPACES } from "@/lib/projects";
+import { getSpaceImage } from "@/lib/project-images";
 import { cn } from "@/lib/utils";
 
 /**
@@ -64,13 +65,15 @@ const LAYOUT: Record<string, CellLayout> = {
   },
 };
 
-export function SpacesSection({
+export async function SpacesSection({
   id = "espacios",
   quoteHref = "#cotizar",
 }: {
   id?: string;
   quoteHref?: string;
 }) {
+  const images = await Promise.all(SPACES.map((space) => getSpaceImage(space)));
+
   return (
     <section id={id} className="scroll-mt-24 bg-paper">
       <div className="container-page py-20 md:py-28">
@@ -98,7 +101,7 @@ export function SpacesSection({
           step={0.08}
         >
           {SPACES.map((space, i) => {
-            const image = getSpaceImage(space);
+            const image = images[i];
             const layout = LAYOUT[space.id] ?? {
               cell: "md:col-span-6",
               sizes: "(max-width: 768px) 100vw, 50vw",
