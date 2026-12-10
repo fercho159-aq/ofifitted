@@ -4,22 +4,47 @@ import { fileURLToPath } from "url";
 import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import { es } from "@payloadcms/translations/languages/es";
 import sharp from "sharp";
 
 import { Users } from "./collections/Users";
 import { Media } from "./collections/Media";
+import { Categorias } from "./collections/Categorias";
+import { Productos } from "./collections/Productos";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
+const serverURL =
+  process.env.NEXT_PUBLIC_SERVER_URL || "https://www.ofifitted.com";
+
 export default buildConfig({
+  serverURL,
   admin: {
     user: Users.slug,
     meta: {
       titleSuffix: "· Ofifitted",
+      description:
+        "Panel de administración de Ofifitted: catálogo, productos y categorías.",
+      icons: [{ rel: "icon", url: "/icon.png" }],
+      openGraph: {
+        title: "Ofifitted · Panel de administración",
+        description: "Gestión del catálogo de Ofifitted.",
+        images: [
+          {
+            url: `${serverURL}/brand/og-default.jpg`,
+            width: 1200,
+            height: 630,
+          },
+        ],
+      },
     },
   },
-  collections: [Users, Media],
+  collections: [Users, Media, Categorias, Productos],
+  i18n: {
+    supportedLanguages: { es },
+    fallbackLanguage: "es",
+  },
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
