@@ -807,3 +807,26 @@ const MODELS: Record<string, ProductModel> = {
 | `ae09c33` | Sitio completo. El historial previo se colapsó aquí a propósito |
 | `fb9d8b6` | Arreglo del deploy: quita dependencias sin usar |
 | `c228e56` | Oswald y Poppins; corrige tipografías que no se aplicaban |
+
+## Panel (Payload CMS) — trampas que ya costaron tiempo
+
+- **La base de datos de Neon es la misma en local y en producción.** El
+  `DATABASE_URI` de `.env.local` apunta a la misma `neondb` que usa Vercel
+  (`POSTGRES_URL`). Sembrar o editar en local toca producción.
+- **Payload solo sincroniza el esquema (`push`) en desarrollo, no en el build
+  de producción.** Si agregas o cambias campos de una colección, levanta el
+  `dev` una vez para que el esquema se aplique a Neon *antes* de desplegar;
+  si no, el build de Vercel falla con `errorMissingColumn`.
+- **El plugin de Vercel Blob agrega una columna oculta `_objectkey` a la
+  colección `media`, pero solo cuando está activo** (es decir, cuando hay
+  `BLOB_READ_WRITE_TOKEN`). En local, sin token, el `push` no la crea y el
+  build de Vercel (con token) falla. Para cambios futuros en `media`/uploads,
+  corre el `dev` con un `BLOB_READ_WRITE_TOKEN` en `.env.local` para que el
+  `push` incluya las columnas del plugin. (El nombre real es `_objectkey`, no
+  `_object_key`: deja que Payload cree la columna, no la agregues a mano.)
+- **El sitio se compila con webpack** (`next build --webpack`), no con
+  Turbopack: Turbopack entra en panic generando source maps del grafo de
+  Payload. El `dev` sí usa Turbopack sin problema.
+- **Las imágenes de producto admiten dos orígenes:** las heredadas (ruta
+  directa en `imagenes[].url`) y las subidas desde el panel (relación
+  `imagenes[].imagen` → `media`). `catalog.ts` resuelve ambas.
