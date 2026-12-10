@@ -6,10 +6,10 @@
  * estático, así que el resto de la app no cambió de forma: solo que ahora las
  * consultas son asíncronas.
  *
- * Caché: `fetchCatalogData` usa `unstable_cache` con el tag "catalog", de modo
- * que una edición en el panel (que dispara `revalidateTag("catalog")`) refresca
- * el sitio sin redeploy. Dentro de un mismo render, `loadCatalog` (React cache)
- * arma las estructuras una sola vez.
+ * Caché: `fetchCatalogData` usa `unstable_cache` con un TTL corto y, junto con
+ * el `revalidate` del layout (ISR), hace que una edición en el panel aparezca
+ * en el sitio en ~1-2 min sin redeploy. Dentro de un mismo render, `loadCatalog`
+ * (React cache) arma las estructuras una sola vez.
  *
  * `model`, `cutout` (visualizador 3D / "pruébalo en tu oficina") siguen
  * viviendo en código y se fusionan por slug: no son parte del CMS.
@@ -86,6 +86,12 @@ const CUTOUTS = cutoutsData as Record<
   ProductCutout & { fromImage: number }
 >;
 
+/* Blur de respaldo para imágenes subidas desde el panel (Payload no genera un
+   placeholder). Es un 1×1 gris claro; Next lo escala como fondo difuminado.
+   Así `<Image placeholder="blur">` nunca recibe un blurDataURL vacío. */
+const FALLBACK_BLUR =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAO7u7gAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+
 /* ── Lexical → texto plano ─────────────────────────────────────────────
    La descripción se guarda como richText (lexical) en Payload; el sitio la
    consume como string. */
@@ -133,7 +139,7 @@ const fetchCatalogData = unstable_cache(
     const { getPayload } = await import("payload");
     const { default: config } = await import("@payload-config");
     const payload = await getPayload({ config });
-    const [cats, prods] = await Promise.all([
+    const [cats, prods, media] = await Promise.all([
       payload.find({
         collection: "categorias",
         limit: 1000,
@@ -146,7 +152,31 @@ const fetchCatalogData = unstable_cache(
         depth: 0,
         pagination: false,
       }),
+      payload.find({
+        collection: "media",
+        limit: 100000,
+        depth: 0,
+        pagination: false,
+      }),
     ]);
+
+    // Imágenes subidas desde el panel: id -> datos del archivo. En depth 0 la
+    // relación `imagen` de un producto es solo el id; lo resolvemos con este mapa.
+    type MediaDoc = {
+      url: string;
+      width: number;
+      height: number;
+      alt: string;
+    };
+    const mediaById = new Map<number | string, MediaDoc>();
+    for (const m of media.docs as Record<string, unknown>[]) {
+      mediaById.set(m.id as number, {
+        url: (m.url as string) ?? "",
+        width: (m.width as number) ?? 0,
+        height: (m.height as number) ?? 0,
+        alt: (m.alt as string) ?? "",
+      });
+    }
 
     // payloadId -> wpId, para traducir las relaciones a los ids numéricos
     // heredados que usa todo el sitio.
@@ -182,12 +212,31 @@ const fetchCatalogData = unstable_cache(
               .filter((x): x is number => x != null)
           : [],
         images: Array.isArray(p.imagenes)
-          ? (p.imagenes as Record<string, unknown>[]).map((i) => ({
-              src: i.url as string,
-              width: (i.width as number) ?? 0,
-              height: (i.height as number) ?? 0,
-              blurDataURL: (i.blurDataURL as string) ?? "",
-            }))
+          ? (p.imagenes as Record<string, unknown>[])
+              .map((i): ProductImage | null => {
+                // Imagen subida desde el panel (relación a "media").
+                if (i.imagen != null) {
+                  const m = mediaById.get(i.imagen as number);
+                  if (!m || !m.url) return null;
+                  return {
+                    src: m.url,
+                    width: m.width,
+                    height: m.height,
+                    blurDataURL: FALLBACK_BLUR,
+                  };
+                }
+                // Imagen heredada (ruta directa del sitio).
+                if (i.url) {
+                  return {
+                    src: i.url as string,
+                    width: (i.width as number) ?? 0,
+                    height: (i.height as number) ?? 0,
+                    blurDataURL: (i.blurDataURL as string) || FALLBACK_BLUR,
+                  };
+                }
+                return null;
+              })
+              .filter((img): img is ProductImage => img != null)
           : [],
         createdAt: p.createdAt
           ? new Date(p.createdAt as string).toISOString()

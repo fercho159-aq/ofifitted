@@ -80,35 +80,43 @@ export const Productos: CollectionConfig = {
               labels: { singular: "Imagen", plural: "Imágenes" },
               admin: {
                 description:
-                  "La primera imagen es la principal. Arrastra para reordenar.",
+                  "La primera imagen es la portada. Arrastra las filas (icono ⠿) para reordenar. En cada fila, arrastra o elige el archivo.",
               },
               fields: [
                 {
-                  name: "url",
-                  type: "text",
-                  label: "Ruta / URL de la imagen",
-                  required: true,
+                  name: "imagen",
+                  type: "upload",
+                  relationTo: "media",
+                  label: "Imagen",
+                  admin: {
+                    description:
+                      "Arrastra un archivo aquí o haz clic para elegirlo de tu computadora.",
+                  },
                 },
                 {
                   name: "alt",
                   type: "text",
                   label: "Texto alternativo (SEO/accesibilidad)",
-                },
-                {
-                  type: "row",
-                  fields: [
-                    { name: "width", type: "number", label: "Ancho (px)", admin: { width: "50%" } },
-                    { name: "height", type: "number", label: "Alto (px)", admin: { width: "50%" } },
-                  ],
-                },
-                {
-                  name: "blurDataURL",
-                  type: "textarea",
-                  label: "Placeholder (blur)",
                   admin: {
-                    description: "Generado automáticamente. No es necesario editarlo.",
+                    description:
+                      "Opcional. Si lo dejas vacío, se usa el nombre del producto.",
                   },
                 },
+                {
+                  name: "url",
+                  type: "text",
+                  label: "Ruta heredada",
+                  admin: {
+                    condition: (_data, siblingData) => !siblingData?.imagen,
+                    description:
+                      "Imagen ya existente del sitio. Si subes una imagen arriba, se usa esa en su lugar.",
+                  },
+                },
+                // Campos técnicos: ocultos. Para las imágenes heredadas ya vienen
+                // con valor; para las subidas, las dimensiones salen del archivo.
+                { name: "width", type: "number", admin: { hidden: true } },
+                { name: "height", type: "number", admin: { hidden: true } },
+                { name: "blurDataURL", type: "textarea", admin: { hidden: true } },
               ],
             },
           ],

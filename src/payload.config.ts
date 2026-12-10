@@ -5,6 +5,7 @@ import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { es } from "@payloadcms/translations/languages/es";
+import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import sharp from "sharp";
 
 import { Users } from "./collections/Users";
@@ -17,6 +18,11 @@ const dirname = path.dirname(filename);
 
 const serverURL =
   process.env.NEXT_PUBLIC_SERVER_URL || "https://www.ofifitted.com";
+
+// Vercel Blob guarda las imágenes subidas desde el panel. El token lo inyecta
+// Vercel al crear el store (BLOB_READ_WRITE_TOKEN). Sin token (desarrollo
+// local), el plugin no se activa y las subidas van a disco.
+const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
 
 export default buildConfig({
   serverURL,
@@ -46,6 +52,15 @@ export default buildConfig({
     fallbackLanguage: "es",
   },
   editor: lexicalEditor(),
+  plugins: blobToken
+    ? [
+        vercelBlobStorage({
+          enabled: true,
+          collections: { media: true },
+          token: blobToken,
+        }),
+      ]
+    : [],
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
