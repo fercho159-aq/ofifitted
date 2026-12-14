@@ -7,6 +7,28 @@
 
 ---
 
+## ⚡ Actualización 2026-12-14 — feedback de Aldo (referencia: Gebesa)
+
+> El dueño (Aldo) revisó el sitio y pidió algo **limpio tipo [Gebesa](https://www.gebesa.com/)**:
+> **menos azul**, mucho blanco, y que los **heros no se vean pixelados**. Esto **ajusta** la
+> dirección de la sección 1 de abajo. Ver detalle y avance en [`BITACORA.md`](./BITACORA.md).
+
+**Cambios respecto al plan original:**
+- **Paleta:** en vez de la dirección borgoña/plum editorial, vamos a **blanco dominante +
+  rojo Ofifitted (#e30613) como único acento puntual**. El azul `--color-brand-600`
+  (#2d2e80) se **retira** de barra superior, nav y fondos; a lo sumo queda un neutro
+  oscuro para algún contraste. (Los tokens plum/sand/navy quedan declarados pero sin uso
+  protagónico.)
+- **Heros (causa raíz):** los assets de `public/videos/*.webp|mp4` son de IA en **retrato
+  540×960** y se mostraban horizontal a ~1023 px → pixelado. Sin fotos reales disponibles,
+  la solución es **no estirarlos**: mostrarlos en un marco contenido a tamaño nativo
+  (layout tipo Gebesa, media a la derecha / texto a la izquierda con mucho blanco).
+  Aplica a **todos** los heros (home, categorías, proyectos).
+- **Flujo:** rama `rediseno-home` → **preview de Vercel** para aprobación de Aldo →
+  merge a `main` solo si aprueba.
+
+---
+
 ## 0. Estado actual (lo que ya existe, no rehacer)
 
 **Stack técnico:**
