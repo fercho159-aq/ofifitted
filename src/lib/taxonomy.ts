@@ -116,9 +116,12 @@ export const megaMenu: MegaGroup[] = [
         items: [
           { label: "Directivas", slug: "directivo" },
           { label: "Ejecutivas", slug: "ejecutivo-sillas" },
+          { label: "Secretariales", slug: "secretariales" },
           { label: "Operativas", slug: "operativas" },
           { label: "De visita", slug: "de-visita" },
+          { label: "Capacitación", slug: "capacitacion" },
           { label: "Industriales", slug: "industriales" },
+          { label: "Bancos", slug: "bancos" },
         ],
       },
     ],
