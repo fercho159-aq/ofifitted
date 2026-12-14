@@ -208,7 +208,6 @@ export const megaMenu: MegaGroup[] = [
       {
         title: "Mobiliario",
         items: [
-          { label: "Contract", slug: "sala-de-espera" },
           { label: "Sillones directivos", slug: "directivos" },
           { label: "Sillones ejecutivos", slug: "ejecutivos" },
         ],
