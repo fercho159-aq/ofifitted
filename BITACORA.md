@@ -34,7 +34,27 @@ más **limpio tipo [Gebesa](https://www.gebesa.com/)**: menos azul, y que las
 - [ ] Arreglar los demás heros (categorías, proyectos) con el mismo criterio.
 - [ ] Preview en rama para revisión de Aldo.
 
-**Ejecutado / Solucionado:** _(se irá llenando conforme avanza)_
+**Ejecutado / Solucionado** (rama `rediseno-home`, commit `feat(home): rediseño limpio tipo Gebesa`):
+- ✅ **Header de-azulado:** barra superior azul (`bg-brand-600`) → blanca; enlaces
+  activos en rojo, hover neutro; iconos de redes en tono oscuro.
+- ✅ **Hero rediseñado (arreglo de pixelación):** de fondo oscuro a pantalla completa
+  (borgoña `plum-900` + navy) → **layout claro**: texto a la izquierda sobre blanco +
+  **media contenido a su tamaño nativo** a la derecha. Los assets son 540×960 verticales;
+  al no estirarlos a ~1023px ya **no se pixelan**. Tira "incluye" limpia bajo el hero.
+  Verificado nítido en desktop y móvil.
+- ✅ **Secciones oscuras neutralizadas:** `plum-900` (borgoña) y `navy-800` (navy azul)
+  → `ink-900` (negro cálido neutro) en SpacesSection, VideoReel, ProcessSection,
+  PartnersSection, ProjectQuoteSection. Paleta final: **blanco + negro + rojo**.
+- ✅ **Azul residual → rojo de acento:** hovers/links/activos (`brand-600/700`),
+  chip seleccionado del formulario, selección de texto (`::selection`) y **focus-ring
+  global** pasaron a `accent` (rojo). `tsc --noEmit` en verde.
+- ⏳ **Preview:** rama subida; Vercel genera el preview para que Aldo lo apruebe.
+
+**Pendiente (si Aldo aprueba la dirección):**
+- Aplicar el mismo de-azulado a **páginas internas** (ProjectsBanner, ValueStrip,
+  ViewerTeaser, CategoriesSection usan `brand` todavía) y a los **heros de otras páginas**
+  (proyectos, categorías) con el criterio de "media contenido, sin estirar".
+- Valorar adaptar/regenerar los assets de IA a mayor resolución u horizontal real.
 
 ---
 
