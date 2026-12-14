@@ -199,7 +199,7 @@ export const megaMenu: MegaGroup[] = [
     ],
   },
   {
-    label: "Salas de espera",
+    label: "Contract",
     href: "/catalogo/sala-de-espera",
     blurb:
       "Sillones y bancas para lobbies, consultorios y áreas de atención a cliente.",
