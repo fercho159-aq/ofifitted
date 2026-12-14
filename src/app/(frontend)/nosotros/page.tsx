@@ -71,18 +71,23 @@ export default async function NosotrosPage() {
         </div>
       </section>
 
+      {/* Imagen contenida (no full-bleed): el cover es ~750px, estirarlo
+          a todo el ancho lo pixelaba. En un marco acotado (max-w-4xl) se
+          ve nítido y acompaña el lenguaje de tarjetas del rediseño. */}
       {heroImage && (
-        <ScrollZoom className="relative aspect-16/9 max-h-[60vh] w-full bg-ink-100">
-          <Image
-            src={heroImage.src}
-            alt=""
-            fill
-            sizes="100vw"
-            placeholder="blur"
-            blurDataURL={heroImage.blurDataURL}
-            className="object-cover"
-          />
-        </ScrollZoom>
+        <div className="container-page pb-16 md:pb-24">
+          <ScrollZoom className="relative mx-auto aspect-[16/10] w-full max-w-4xl overflow-hidden rounded-2xl bg-ink-100">
+            <Image
+              src={heroImage.src}
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 100vw, 56rem"
+              placeholder="blur"
+              blurDataURL={heroImage.blurDataURL}
+              className="object-cover"
+            />
+          </ScrollZoom>
+        </div>
       )}
 
       {/* Cifras. Las verificables salen del catálogo; el resto está

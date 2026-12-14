@@ -56,6 +56,19 @@ más **limpio tipo [Gebesa](https://www.gebesa.com/)**: menos azul, y que las
   (proyectos, categorías) con el criterio de "media contenido, sin estirar".
 - Valorar adaptar/regenerar los assets de IA a mayor resolución u horizontal real.
 
+**Actualización (tarde) — heros de otras páginas optimizados:**
+- ✅ **Hero de `/proyectos`:** era full-bleed oscuro (`bg-plum-900` + gradientes
+  `navy-800`) con la imagen estirada a `opacity-35` → azul + pixelada. Rehecho con el
+  mismo lenguaje del Home: fondo blanco, acento rojo y un **recorrido contenido**
+  (`AutoplayVideo` open-space, asset 540×960) en marco `aspect-[4/5] max-w-[460px]` → nítido.
+  Se quitaron los imports/consultas del cover que ya no se usaban (`tsc`/`eslint` en verde).
+- ✅ **Hero de `/nosotros`:** la banda `aspect-16/9` a todo el ancho estiraba el cover
+  (~750px) hasta ~1920px → pixelado. Ahora va **contenida** (`max-w-4xl`, marco
+  redondeado) → nítida.
+- ℹ️ **VideoReel y Home:** ya estaban bien (las tarjetas muestran el media por debajo de
+  su tamaño nativo, ~360px desde 540px). Catálogo/Catálogos usan portadas reales de alta
+  resolución. Verificado en desktop y móvil (preview local).
+
 ---
 
 ## 2026-12-14 — Catálogo de Sillas + Contract (previo, en `main`)

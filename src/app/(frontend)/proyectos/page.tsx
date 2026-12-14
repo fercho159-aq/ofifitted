@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
 import { PartnersSection } from "@/components/projects/PartnersSection";
@@ -7,8 +6,8 @@ import { ProcessSection } from "@/components/projects/ProcessSection";
 import { ProjectQuoteSection } from "@/components/projects/ProjectQuoteSection";
 import { SpacesSection } from "@/components/projects/SpacesSection";
 import { VideoReel } from "@/components/projects/VideoReel";
+import { AutoplayVideo } from "@/components/ui/AutoplayVideo";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { getCategoryBySlug, getCategoryCover, getProductBySlug } from "@/lib/catalog";
 import { waMessages, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -62,73 +61,33 @@ const ADVANTAGES = [
 ];
 
 export default async function ProyectosPage() {
-  const heroProduct = await getProductBySlug("mesa-de-juntas-armonia-2");
-  let heroImage = heroProduct?.images[0] ?? null;
-  if (!heroImage) {
-    const fallback = await getCategoryBySlug("recepciones");
-    heroImage = fallback ? await getCategoryCover(fallback) : null;
-  }
-
   return (
     <>
       {/* ── Hero ──
-          Mismo lenguaje editorial que el hero de la Home pero más
-          compacto (no full-screen): esta página se llega con intención,
-          el usuario ya pasó por la Home. 70svh es suficiente para
-          presentar la promesa sin obligar a scrollear antes del
-          contenido. Fondo plum-900 con la imagen a 35% + gradientes
-          nuevos. */}
-      <section className="relative flex min-h-[70svh] items-end overflow-hidden bg-plum-900">
+          Mismo lenguaje que el hero de la Home (rediseño 2026-12 ·
+          referencia Gebesa): fondo blanco, acento rojo y el media
+          CONTENIDO a su tamaño nativo (assets 540×960 verticales),
+          nunca a pantalla completa — así no se pixela. */}
+      <section className="relative overflow-hidden bg-white">
         <span
           aria-hidden
           className="absolute top-0 left-0 z-20 h-[2px] w-full bg-accent-600"
         />
 
-        {heroImage && (
-          <div className="absolute inset-0">
-            <Image
-              src={heroImage.src}
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              placeholder="blur"
-              blurDataURL={heroImage.blurDataURL}
-              className="object-cover opacity-35"
-            />
-            <div
-              aria-hidden
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(to top, var(--color-plum-900) 0%, color-mix(in oklab, var(--color-plum-900) 80%, transparent) 40%, color-mix(in oklab, var(--color-plum-900) 20%, transparent) 75%, transparent 100%)",
-              }}
-            />
-            <div
-              aria-hidden
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(to right, color-mix(in oklab, var(--color-navy-800) 70%, transparent) 0%, color-mix(in oklab, var(--color-navy-800) 20%, transparent) 55%, transparent 100%)",
-              }}
-            />
-          </div>
-        )}
-
-        <div className="container-page relative z-10 grid grid-cols-1 gap-y-10 pt-32 pb-16 md:grid-cols-12 md:gap-x-10 md:pt-40 md:pb-20">
-          <div className="md:col-span-8">
+        <div className="container-page grid grid-cols-1 items-center gap-y-12 pt-28 pb-16 md:grid-cols-12 md:gap-x-12 md:pt-32 md:pb-24 lg:min-h-[78svh]">
+          <div className="md:col-span-7 lg:col-span-6">
             <Reveal>
-              <p className="eyebrow flex items-center gap-3 text-accent-400">
-                <span className="inline-block h-px w-10 bg-accent-400" />
+              <p className="eyebrow flex items-center gap-3 text-accent-600">
+                <span className="inline-block h-px w-10 bg-accent-600" />
                 Proyectos corporativos llave en mano
               </p>
-              <h1 className="heading-hero mt-6 text-[clamp(2.2rem,5.8vw,4.8rem)]! leading-[1.02]! tracking-[-0.01em] text-white">
+              <h1 className="heading-hero mt-6 text-[clamp(2.2rem,5.6vw,4.6rem)]! leading-[1.0]! tracking-[-0.01em] text-ink-900">
                 Un solo proveedor{" "}
-                <span className="text-sand-100/65">
+                <span className="text-ink-400">
                   para equipar todo tu proyecto.
                 </span>
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-600 md:text-lg">
                 Oficinas, open spaces, salas de juntas, lobbies y áreas
                 comunes. Proyectamos sobre tu plano, fabricamos en planta
                 propia, entregamos e instalamos con fecha comprometida.
@@ -162,10 +121,32 @@ export default async function ProyectosPage() {
                   href={whatsappUrl(waMessages.consult)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center border border-white/30 px-8 py-4 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/70 hover:bg-white/10"
+                  className="inline-flex items-center justify-center border border-ink-200 px-8 py-4 text-sm font-medium text-ink-800 transition-colors hover:border-ink-400 hover:bg-ink-50"
                 >
                   Agendar asesoría
                 </a>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Columna media: el recorrido va contenido a su tamaño nativo
+              (540×960 vertical) → se ve nítido, no estirado a pantalla
+              completa como antes. */}
+          <div className="md:col-span-5 md:col-start-8">
+            <Reveal delay={0.1}>
+              <div className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-2xl bg-ink-100 shadow-lift lg:ml-auto">
+                <AutoplayVideo
+                  src="/videos/open-space.mp4"
+                  poster="/videos/open-space.webp"
+                  label="Open space equipado por Ofifitted, recorrido ilustrativo"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <span
+                  aria-hidden
+                  className="absolute top-3 left-3 border border-white/25 bg-black/30 px-2 py-0.5 text-[10px] tracking-wide text-white/90 uppercase backdrop-blur-sm"
+                >
+                  Ilustrativo · IA
+                </span>
               </div>
             </Reveal>
           </div>
@@ -176,7 +157,7 @@ export default async function ProyectosPage() {
           Grid 4 cards estilo "ficha técnica" con el mismo lenguaje que
           PartnersSection (número tabular arriba a la derecha, icono
           rojo arriba a la izquierda, línea roja superior que crece al
-          hover). Fondo paper para contrastar con el hero oscuro. */}
+          hover). */}
       <section className="scroll-mt-24 bg-paper">
         <div className="container-page py-20 md:py-28">
           <div className="max-w-2xl">
