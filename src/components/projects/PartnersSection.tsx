@@ -7,7 +7,7 @@ import { waMessages, whatsappUrl } from "@/lib/site";
 /**
  * Socios comerciales (Fase 2 · H3 · parte 5a).
  *
- * Pivota de `bg-brand-700` a `bg-navy-800`: una navy más saturada,
+ * Pivota de `bg-brand-700` a `bg-ink-900`: una navy más saturada,
  * distinta del azul del logo, que marca esta sección como "mensaje a
  * profesionales" y rompe el bloque de tres oscuros seguidos (process
  * en plum, video en ink, partners en navy).
@@ -18,7 +18,7 @@ import { waMessages, whatsappUrl } from "@/lib/site";
  */
 export function PartnersSection({ id = "socios" }: { id?: string }) {
   return (
-    <section id={id} className="scroll-mt-24 bg-navy-800 text-white">
+    <section id={id} className="scroll-mt-24 bg-ink-900 text-white">
       <div className="container-page grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
         <Reveal>
           <p className="eyebrow flex items-center gap-3 text-accent-400">

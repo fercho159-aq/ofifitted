@@ -108,13 +108,13 @@ body[data-scroll-locked="true"] {
 }
 
 ::selection {
-  background: var(--color-brand-600);
+  background: var(--color-accent-600);
   color: white;
 }
 
 /* Foco visible y consistente para navegación por teclado. */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-brand-600);
+  outline: 2px solid var(--color-accent-600);
   outline-offset: 3px;
   border-radius: 2px;
 }

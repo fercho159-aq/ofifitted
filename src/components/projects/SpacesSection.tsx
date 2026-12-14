@@ -140,7 +140,7 @@ export async function SpacesSection({
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(to top, var(--color-plum-900) 0%, color-mix(in oklab, var(--color-plum-900) 70%, transparent) 30%, color-mix(in oklab, var(--color-plum-900) 10%, transparent) 60%, transparent 100%)",
+                        "linear-gradient(to top, var(--color-ink-900) 0%, color-mix(in oklab, var(--color-ink-900) 70%, transparent) 30%, color-mix(in oklab, var(--color-ink-900) 10%, transparent) 60%, transparent 100%)",
                     }}
                   />
 

@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
  * y el número gigante cambia con cada paso. El lector no puede
  * "saltarse" el proceso: tiene que scrollear por él.
  *
- * Fondo plum-900 para romper con la sección anterior (paper claro):
+ * Fondo ink-900 para romper con la sección anterior (paper claro):
  * aporta ritmo visual y refuerza la paleta del rediseño.
  *
  * El paso activo se detecta por paso, no por scroll global:
@@ -40,7 +40,7 @@ export function ProcessSection() {
       /* Sin `overflow-hidden`: rompe `position: sticky` porque el
          ancestro con overflow distinto de visible actúa como el
          scroll container de la sticky. */
-      className="relative bg-plum-900 text-white"
+      className="relative bg-ink-900 text-white"
     >
       <div className="container-page py-20 md:py-28">
         {/* Encabezado: mismo patrón que el bento (línea + eyebrow + titular

@@ -49,7 +49,7 @@ export function CatalogShortcut({
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
               <Link
                 href="/catalogo"
-                className="group inline-flex items-center gap-1.5 border-b border-ink-900 pb-0.5 text-ink-900 transition-colors hover:border-brand-600 hover:text-brand-600"
+                className="group inline-flex items-center gap-1.5 border-b border-ink-900 pb-0.5 text-ink-900 transition-colors hover:border-accent-600 hover:text-accent-600"
               >
                 Ver catálogo de productos
                 <svg
@@ -71,7 +71,7 @@ export function CatalogShortcut({
               </Link>
               <Link
                 href="/catalogos"
-                className="border-b border-ink-300 pb-0.5 text-ink-600 transition-colors hover:border-brand-600 hover:text-brand-600"
+                className="border-b border-ink-300 pb-0.5 text-ink-600 transition-colors hover:border-accent-600 hover:text-accent-600"
               >
                 Catálogos PDF
               </Link>

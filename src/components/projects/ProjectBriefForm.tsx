@@ -155,7 +155,7 @@ export function ProjectBriefForm() {
                 className={cn(
                   "border px-3.5 py-2 text-sm transition-colors",
                   active
-                    ? "border-brand-600 bg-brand-600 text-white"
+                    ? "border-accent-600 bg-accent-600 text-white"
                     : "border-ink-200 bg-white text-ink-700 hover:border-ink-400"
                 )}
               >

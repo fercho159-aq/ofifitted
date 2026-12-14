@@ -136,7 +136,7 @@ export function VideoReel() {
                     className="absolute inset-x-0 bottom-0 h-1/2"
                     style={{
                       background:
-                        "linear-gradient(to top, var(--color-plum-900) 0%, color-mix(in oklab, var(--color-plum-900) 55%, transparent) 50%, transparent 100%)",
+                        "linear-gradient(to top, var(--color-ink-900) 0%, color-mix(in oklab, var(--color-ink-900) 55%, transparent) 50%, transparent 100%)",
                     }}
                   />
 

@@ -24,7 +24,7 @@ export function SocialLinks({
   const live =
     tone === "light"
       ? "text-white/80 hover:text-white hover:bg-white/10"
-      : "text-ink-600 hover:text-brand-600 hover:bg-brand-50";
+      : "text-ink-600 hover:text-accent-600 hover:bg-ink-100";
   const pending = tone === "light" ? "text-white/35" : "text-ink-300";
 
   return (

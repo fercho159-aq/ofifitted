@@ -104,7 +104,7 @@ export function SearchBar({ onOpenChange }: { onOpenChange?: (open: boolean) => 
         aria-expanded={open}
         className={cn(
           "flex h-10 w-10 items-center justify-center transition-colors",
-          open ? "text-brand-600" : "text-ink-600 hover:text-brand-600"
+          open ? "text-accent-600" : "text-ink-600 hover:text-accent-600"
         )}
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -172,7 +172,7 @@ export function SearchBar({ onOpenChange }: { onOpenChange?: (open: boolean) => 
                       <Link
                         href={link.href}
                         onClick={close}
-                        className="flex items-center justify-between py-2.5 text-sm text-ink-700 transition-colors hover:text-brand-600"
+                        className="flex items-center justify-between py-2.5 text-sm text-ink-700 transition-colors hover:text-accent-600"
                       >
                         <span>{link.label}</span>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-ink-300" aria-hidden>
@@ -203,7 +203,7 @@ export function SearchBar({ onOpenChange }: { onOpenChange?: (open: boolean) => 
                 <Link
                   href="/catalogo"
                   onClick={close}
-                  className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700"
+                  className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent-600 hover:text-accent-700"
                 >
                   Ver todo el catálogo →
                 </Link>
@@ -228,7 +228,7 @@ export function SearchBar({ onOpenChange }: { onOpenChange?: (open: boolean) => 
                           <Link
                             href={`/catalogo/${c.slug}`}
                             onClick={close}
-                            className="flex items-baseline justify-between gap-2 py-1 text-sm text-ink-800 transition-colors hover:text-brand-600"
+                            className="flex items-baseline justify-between gap-2 py-1 text-sm text-ink-800 transition-colors hover:text-accent-600"
                           >
                             <span>{c.name}</span>
                             <span className="text-[11px] tabular-nums text-ink-300">
@@ -276,7 +276,7 @@ export function SearchBar({ onOpenChange }: { onOpenChange?: (open: boolean) => 
                               </div>
                             )}
                             <div className="min-w-0 flex-1">
-                              <p className="truncate text-sm font-medium text-ink-800 group-hover:text-brand-600">
+                              <p className="truncate text-sm font-medium text-ink-800 group-hover:text-accent-600">
                                 {r.title}
                               </p>
                               {r.category && (
@@ -285,7 +285,7 @@ export function SearchBar({ onOpenChange }: { onOpenChange?: (open: boolean) => 
                                 </p>
                               )}
                             </div>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="shrink-0 text-ink-300 transition-colors group-hover:text-brand-600" aria-hidden>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="shrink-0 text-ink-300 transition-colors group-hover:text-accent-600" aria-hidden>
                               <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                           </Link>
@@ -300,7 +300,7 @@ export function SearchBar({ onOpenChange }: { onOpenChange?: (open: boolean) => 
                   <Link
                     href="/catalogo"
                     onClick={close}
-                    className="flex items-center justify-between border-t border-ink-100 bg-ink-50/60 px-4 py-3 text-sm font-medium text-brand-600 transition-colors hover:bg-ink-100"
+                    className="flex items-center justify-between border-t border-ink-100 bg-ink-50/60 px-4 py-3 text-sm font-medium text-accent-600 transition-colors hover:bg-ink-100"
                   >
                     <span>
                       <span className="tabular-nums">+{remaining}</span> producto

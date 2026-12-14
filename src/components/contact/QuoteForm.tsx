@@ -167,7 +167,7 @@ export function QuoteForm() {
 export function inputClass(invalid: boolean) {
   return cn(
     "w-full border bg-white px-4 py-3 text-sm text-ink-900 outline-none transition-colors",
-    "placeholder:text-ink-400 focus:border-brand-600",
+    "placeholder:text-ink-400 focus:border-accent-600",
     invalid ? "border-accent-600" : "border-ink-200"
   );
 }

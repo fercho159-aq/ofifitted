@@ -88,7 +88,7 @@ export function HeaderClient({ groups, primary, links }: Props) {
   return (
     <>
       {/* ── Barra de confianza ─────────────────────────────────────── */}
-      <div className="bg-brand-600 text-white">
+      <div className="border-b border-ink-100 bg-white text-ink-600">
         <div className="container-page flex h-10 items-center justify-between text-xs sm:text-sm">
           <p className="hidden tracking-wide lg:block">
             Fabricantes directos · Envíos a toda la República Mexicana
@@ -107,7 +107,7 @@ export function HeaderClient({ groups, primary, links }: Props) {
                 <span>{phone.label} <strong>{phone.value}</strong></span>
               </a>
             ))}
-            <span className="h-4 w-px bg-white/25" aria-hidden />
+            <span className="h-4 w-px bg-ink-200" aria-hidden />
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}`}
               target="_blank"
@@ -120,8 +120,8 @@ export function HeaderClient({ groups, primary, links }: Props) {
               </svg>
               <span className="hidden sm:inline">WhatsApp</span>
             </a>
-            <span className="hidden h-4 w-px bg-white/25 lg:block" aria-hidden />
-            <SocialLinks tone="light" size="sm" className="-mr-1.5 hidden lg:flex" />
+            <span className="hidden h-4 w-px bg-ink-200 lg:block" aria-hidden />
+            <SocialLinks tone="dark" size="sm" className="-mr-1.5 hidden lg:flex" />
           </div>
         </div>
       </div>
@@ -179,8 +179,8 @@ export function HeaderClient({ groups, primary, links }: Props) {
                   className={cn(
                     "group relative flex h-[var(--header-h)] items-center px-2.5 text-sm font-medium whitespace-nowrap transition-colors xl:px-3",
                     isActive
-                      ? "text-brand-600"
-                      : "text-ink-800 hover:text-brand-600"
+                      ? "text-accent-600"
+                      : "text-ink-800 hover:text-ink-900"
                   )}
                 >
                   {link.label}
@@ -217,8 +217,8 @@ export function HeaderClient({ groups, primary, links }: Props) {
                     className={cn(
                       "group relative flex h-[var(--header-h)] items-center gap-1 px-2.5 text-sm font-medium whitespace-nowrap transition-colors xl:px-3",
                       showLine
-                        ? "text-brand-600"
-                        : "text-ink-600 hover:text-brand-600"
+                        ? "text-accent-600"
+                        : "text-ink-600 hover:text-ink-900"
                     )}
                   >
                     {PRODUCTS_MENU_LABEL}
@@ -260,8 +260,8 @@ export function HeaderClient({ groups, primary, links }: Props) {
                   className={cn(
                     "group relative hidden h-[var(--header-h)] items-center px-2.5 text-sm whitespace-nowrap transition-colors xl:flex",
                     isActive
-                      ? "text-brand-600"
-                      : "text-ink-600 hover:text-brand-600"
+                      ? "text-accent-600"
+                      : "text-ink-600 hover:text-ink-900"
                   )}
                 >
                   {link.label}
@@ -363,16 +363,16 @@ function ProductsPanel({
           <p className="mt-3 text-sm leading-relaxed text-ink-600">
             Piezas de fabricación propia para reposición o compras puntuales.
             ¿Equipas un espacio completo?{" "}
-            <Link href="/proyectos" className="font-medium text-brand-600 hover:text-brand-700">
+            <Link href="/proyectos" className="font-medium text-ink-900 hover:text-accent-600">
               Conoce Proyectos
             </Link>
             .
           </p>
           <div className="mt-4 flex flex-col gap-2 text-sm font-medium">
-            <Link href="/catalogo" className="text-ink-900 hover:text-brand-600">
+            <Link href="/catalogo" className="text-ink-900 hover:text-accent-600">
               Ver todos los productos →
             </Link>
-            <Link href="/catalogos" className="text-ink-600 hover:text-brand-600">
+            <Link href="/catalogos" className="text-ink-600 hover:text-accent-600">
               Descargar catálogos PDF →
             </Link>
           </div>
@@ -386,7 +386,7 @@ function ProductsPanel({
               <div key={group.label}>
                 <Link
                   href={group.href}
-                  className="eyebrow mb-3 block text-ink-900 hover:text-brand-600"
+                  className="eyebrow mb-3 block text-ink-900 hover:text-accent-600"
                 >
                   {group.label}
                 </Link>
@@ -396,7 +396,7 @@ function ProductsPanel({
                       <li key={item.href}>
                         <Link
                           href={item.href}
-                          className="flex items-baseline justify-between gap-2 py-1 text-sm text-ink-700 transition-colors hover:text-brand-600"
+                          className="flex items-baseline justify-between gap-2 py-1 text-sm text-ink-700 transition-colors hover:text-accent-600"
                         >
                           <span>{item.label}</span>
                           <span className="text-[11px] tabular-nums text-ink-300">

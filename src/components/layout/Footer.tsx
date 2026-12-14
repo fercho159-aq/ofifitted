@@ -90,7 +90,7 @@ export async function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm font-medium text-ink-900 transition-colors hover:text-brand-600"
+                  className="text-sm font-medium text-ink-900 transition-colors hover:text-accent-600"
                 >
                   {link.label}
                 </Link>
@@ -112,7 +112,7 @@ export async function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-ink-700 transition-colors hover:text-brand-600"
+                  className="text-sm text-ink-700 transition-colors hover:text-accent-600"
                 >
                   {link.label}
                 </Link>
@@ -121,7 +121,7 @@ export async function Footer() {
             <li>
               <Link
                 href="/aviso-de-privacidad"
-                className="text-sm text-ink-700 transition-colors hover:text-brand-600"
+                className="text-sm text-ink-700 transition-colors hover:text-accent-600"
               >
                 Aviso de privacidad
               </Link>
@@ -136,7 +136,7 @@ export async function Footer() {
               <li key={category.slug}>
                 <Link
                   href={`/catalogo/${category.slug}`}
-                  className="text-sm text-ink-700 transition-colors hover:text-brand-600"
+                  className="text-sm text-ink-700 transition-colors hover:text-accent-600"
                 >
                   {category.name}
                 </Link>
@@ -152,7 +152,7 @@ export async function Footer() {
               <li key={phone.tel}>
                 <PhoneLink
                   tel={phone.tel}
-                  className="tabular-nums transition-colors hover:text-brand-600"
+                  className="tabular-nums transition-colors hover:text-accent-600"
                 >
                   {phone.label} · {phone.value}
                 </PhoneLink>

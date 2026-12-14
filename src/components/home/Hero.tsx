@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { AutoplayVideo } from "@/components/ui/AutoplayVideo";
 import type { ProductImage } from "@/lib/catalog";
-import { DURATION, EASE } from "@/lib/motion";
+import { EASE } from "@/lib/motion";
 import { waMessages, whatsappUrl } from "@/lib/site";
 
 type Props = {
@@ -20,25 +20,19 @@ type Props = {
 };
 
 /* ────────────────────────────────────────────────────────────────────
-   Slider del home (Fase 3 · H7).
+   Slider del home (rediseño 2026-12 · referencia Gebesa).
 
    Cada slide cuenta UNA cosa (fabricante, a medida, calidad, llave en
-   mano). Son narrativas completas, no variaciones tibias del mismo copy
-   — ni Offiho ni Requiez usan slider; esta es nuestra apuesta editorial
-   y tiene que justificarse.
+   mano). Son narrativas completas, no variaciones tibias del mismo copy.
 
-   Media: posters WebP de los videos que ya viven en /public/videos. La
-   primera slide reemplaza el poster por el video completo porque es el
-   first-impression y el movimiento ayuda; las demás son estáticas con
-   una Ken-Burns sutil para que el fondo no se sienta muerto.
+   Layout CLARO: texto a la izquierda sobre blanco + media CONTENIDO a la
+   derecha. Los assets (public/videos/*.webp|mp4) son verticales 540×960;
+   por eso NO van a pantalla completa (ahí se estiraban y pixelaban), sino
+   en un marco a su tamaño nativo → se ven nítidos. Crossfade entre slides.
 
-   Autoplay 5 s con pausa en hover y en focus-within. El tiempo lo
-   confirmó el cliente y es más editorial que publicitario — a 3 s se
-   siente a tráiler, a 8 s se aburre.
-
-   Respeta prefers-reduced-motion al 100 %: sin autoplay, sin Ken Burns,
-   sin parallax (fade instantáneo entre slides si el usuario navega a
-   mano).                                                              */
+   Autoplay 5 s con pausa en hover y en focus-within. Respeta
+   prefers-reduced-motion al 100 %: sin autoplay, fade instantáneo entre
+   slides si el usuario navega a mano.                                  */
 
 type SlideMedia =
   | { kind: "video"; src: string; poster: string }
@@ -194,102 +188,23 @@ export function Hero({ image }: Props) {
       onBlur={() => setPaused(false)}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
-      className="relative flex min-h-[100svh] items-end overflow-hidden bg-plum-900"
+      className="relative overflow-hidden bg-white"
     >
-      {/* ── Línea de acento superior ──
-          Hilo rojo de 2 px cruzando el ancho — firma del rediseño. */}
+      {/* Hilo rojo de 2 px cruzando el ancho — único acento de color. */}
       <span
         aria-hidden
         className="absolute top-0 left-0 z-30 h-[2px] w-full bg-accent-600"
       />
 
-      {/* ── Barra de progreso del slide activo ──
-          Línea blanca que crece de 0 a 100 % durante AUTOPLAY_MS. Al
-          cambiar de slide se reinicia por el `key`. Se oculta con
-          prefers-reduced-motion o con pausa. */}
-      {!reduced && (
-        <motion.span
-          key={`progress-${index}-${paused ? "p" : "r"}`}
-          aria-hidden
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: paused ? 0 : 1 }}
-          transition={{ duration: AUTOPLAY_MS / 1000, ease: "linear" }}
-          className="absolute top-0 left-0 z-40 h-[2px] w-full origin-left bg-white/70"
-        />
-      )}
-
-      {/* ── Fondo con crossfade entre slides ──
-          mode="sync" para que el nuevo entre mientras el viejo sale: así
-          nunca hay un frame sin fondo. La Ken Burns vive en el motion.div
-          interior para que el crossfade sea solo opacidad. */}
-      <AnimatePresence initial={false} mode="sync">
-        <motion.div
-          key={current.id}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.9, ease: EASE }}
-          className="absolute inset-0"
-        >
-          <motion.div
-            initial={reduced ? false : { scale: 1 }}
-            animate={reduced ? undefined : { scale: 1.08 }}
-            transition={{
-              duration: (AUTOPLAY_MS + 900) / 1000,
-              ease: "linear",
-            }}
-            className="absolute inset-0 will-change-transform"
-          >
-            {current.media.kind === "video" ? (
-              <AutoplayVideo
-                src={current.media.src}
-                poster={current.media.poster}
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            ) : (
-              <Image
-                src={current.media.src}
-                alt=""
-                fill
-                priority={index === 0}
-                sizes="100vw"
-                placeholder="blur"
-                blurDataURL={image.blurDataURL}
-                className="object-cover"
-              />
-            )}
-          </motion.div>
-
-          {/* Oscurecido editorial — mismos dos degradados plum + navy
-              que cualquier slide hereda para mantener la lectura. */}
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to top, var(--color-plum-900) 0%, color-mix(in oklab, var(--color-plum-900) 85%, transparent) 35%, color-mix(in oklab, var(--color-plum-900) 20%, transparent) 70%, transparent 100%)",
-            }}
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to right, color-mix(in oklab, var(--color-navy-800) 75%, transparent) 0%, color-mix(in oklab, var(--color-navy-800) 25%, transparent) 55%, transparent 100%)",
-            }}
-          />
-        </motion.div>
-      </AnimatePresence>
-
-      {/* ── Contenido ── */}
+      {/* ── Contenido: texto a la izquierda, media contenido a la derecha ── */}
       <div
-        className="container-page relative z-10 grid grid-cols-1 gap-y-12 pt-32 pb-24 md:grid-cols-12 md:gap-x-10 md:pt-40 md:pb-32"
+        className="container-page grid grid-cols-1 items-center gap-y-10 pt-28 pb-14 md:grid-cols-12 md:gap-x-12 md:pt-32 md:pb-20 lg:min-h-[84svh]"
         role="group"
         aria-roledescription="slide"
         aria-label={`${index + 1} de ${slides.length}`}
       >
         {/* Columna principal: el copy rota por slide. */}
-        <div className="md:col-span-8">
+        <div className="md:col-span-6">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
@@ -298,24 +213,22 @@ export function Hero({ image }: Props) {
               exit={reduced ? undefined : { opacity: 0, y: -16 }}
               transition={{ duration: 0.55, ease: EASE }}
             >
-              <p className="eyebrow flex items-center gap-3 text-accent-400">
-                <span className="inline-block h-px w-10 bg-accent-400" />
+              <p className="eyebrow flex items-center gap-3 text-accent-600">
+                <span className="inline-block h-px w-10 bg-accent-600" />
                 {current.eyebrow}
               </p>
 
-              <h1 className="heading-hero mt-6 text-[clamp(2.4rem,6.4vw,5.6rem)]! leading-[0.98]! tracking-[-0.01em] text-white">
+              <h1 className="heading-hero mt-6 text-[clamp(2.2rem,5.6vw,4.8rem)]! leading-[0.98]! tracking-[-0.01em] text-ink-900">
                 {current.headline.top}
                 <br />
-                <span className="text-sand-100/70">
-                  {current.headline.bottom}
-                </span>
+                <span className="text-ink-400">{current.headline.bottom}</span>
               </h1>
 
-              <p className="mt-8 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
+              <p className="mt-7 max-w-xl text-base leading-relaxed text-ink-600 md:text-lg">
                 {current.body}
               </p>
 
-              <div className="mt-10">
+              <div className="mt-9">
                 {current.cta.external ? (
                   <a
                     href={current.cta.href}
@@ -339,86 +252,105 @@ export function Hero({ image }: Props) {
             </motion.div>
           </AnimatePresence>
 
-          {/* Enlace discreto al catálogo — no rota con el slide, es
-              funcional y queda disponible siempre. */}
-          <p className="mt-6 text-sm text-white/55">
+          {/* Enlace discreto al catálogo — no rota con el slide. */}
+          <p className="mt-6 text-sm text-ink-500">
             ¿Buscas piezas individuales?{" "}
             <Link
               href="/catalogo"
-              className="text-white/85 underline underline-offset-4 hover:text-white"
+              className="text-ink-800 underline underline-offset-4 hover:text-accent-600"
             >
               Ver catálogo general
             </Link>
           </p>
+
+          {/* ── Controles del carrusel: dots a la izquierda, flechas a la derecha ── */}
+          <div className="mt-10 flex items-center justify-between gap-6">
+            <nav aria-label="Ir a slide" className="flex items-center gap-2 tabular-nums">
+              {slides.map((s, i) => {
+                const active = i === index;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => goTo(i)}
+                    aria-current={active ? "true" : undefined}
+                    aria-label={`Slide ${i + 1}: ${s.eyebrow}`}
+                    className="group flex items-center gap-2 py-2"
+                  >
+                    <span
+                      className={`font-[family-name:var(--font-display)] text-xs transition-colors ${
+                        active ? "text-ink-900" : "text-ink-400 group-hover:text-ink-600"
+                      }`}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className={`h-[2px] origin-left transition-all duration-500 ease-[var(--ease-brand)] ${
+                        active
+                          ? "w-10 bg-accent-600 opacity-100"
+                          : "w-5 bg-ink-300 opacity-70 group-hover:opacity-100"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div className="hidden items-center gap-2 sm:flex">
+              <ArrowButton direction="prev" onClick={prev} label="Slide anterior" />
+              <ArrowButton direction="next" onClick={next} label="Slide siguiente" />
+            </div>
+          </div>
         </div>
 
-        {/* Columna lateral: tira de "incluye" — identidad del sitio, no
-            cambia por slide. Es el ancla editorial que amarra el carrusel. */}
-        <aside
-          className="hidden md:col-span-4 md:col-start-9 md:flex md:flex-col md:justify-end"
-          aria-label="Lo que incluye un proyecto Ofifitted"
-        >
-          <div className="border-l border-white/20 pl-6">
-            <p className="eyebrow mb-5 text-white/55">Incluye</p>
-            <dl className="space-y-4">
-              <StatRow value="Llave en mano" label="proyecto, fabricación e instalación" />
-              <StatRow value="Sobre plano" label="asesoría técnica y layout" />
-              <StatRow value="Planta propia" label="precio de fábrica por proyecto" />
-              <StatRow value="Nacional" label="entregas en toda la República" />
-            </dl>
+        {/* Columna media: el asset va contenido a su tamaño nativo (los
+            archivos son 540×960 verticales), así se ve nítido en vez de
+            estirado a pantalla completa. Crossfade entre slides. */}
+        <div className="md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-2xl bg-ink-100 shadow-lift lg:ml-auto">
+            <AnimatePresence initial={false} mode="sync">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.9, ease: EASE }}
+                className="absolute inset-0"
+              >
+                {current.media.kind === "video" ? (
+                  <AutoplayVideo
+                    src={current.media.src}
+                    poster={current.media.poster}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : (
+                  <Image
+                    src={current.media.src}
+                    alt=""
+                    fill
+                    priority={index === 0}
+                    sizes="(max-width: 768px) 440px, 33vw"
+                    placeholder="blur"
+                    blurDataURL={image.blurDataURL}
+                    className="object-cover"
+                  />
+                )}
+              </motion.div>
+            </AnimatePresence>
           </div>
-        </aside>
+        </div>
       </div>
 
-      {/* ── Controles del carrusel ──
-          Dots a la izquierda, flechas a la derecha. En mobile las flechas
-          se ocultan: el swipe es la forma natural de avanzar en táctil. */}
-      <div className="container-page absolute inset-x-0 bottom-6 z-20 flex items-center justify-between gap-6 md:bottom-10">
-        <nav
-          aria-label="Ir a slide"
-          className="flex items-center gap-2 tabular-nums"
+      {/* ── Tira "incluye" — fila limpia bajo el hero ── */}
+      <div className="border-t border-ink-100 bg-ink-50/60">
+        <div
+          className="container-page grid grid-cols-2 gap-x-8 gap-y-6 py-8 md:grid-cols-4"
+          aria-label="Lo que incluye un proyecto Ofifitted"
         >
-          {slides.map((s, i) => {
-            const active = i === index;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-current={active ? "true" : undefined}
-                aria-label={`Slide ${i + 1}: ${s.eyebrow}`}
-                className="group flex items-center gap-2 py-2"
-              >
-                <span
-                  className={`font-[family-name:var(--font-display)] text-xs transition-colors ${
-                    active ? "text-white" : "text-white/40 group-hover:text-white/70"
-                  }`}
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span
-                  className={`h-[2px] origin-left bg-white transition-all duration-500 ease-[var(--ease-brand)] ${
-                    active
-                      ? "w-10 opacity-90"
-                      : "w-5 opacity-30 group-hover:opacity-60"
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </nav>
-
-        <div className="hidden items-center gap-2 md:flex">
-          <ArrowButton
-            direction="prev"
-            onClick={prev}
-            label="Slide anterior"
-          />
-          <ArrowButton
-            direction="next"
-            onClick={next}
-            label="Slide siguiente"
-          />
+          <StatRow value="Llave en mano" label="proyecto, fabricación e instalación" />
+          <StatRow value="Sobre plano" label="asesoría técnica y layout" />
+          <StatRow value="Planta propia" label="precio de fábrica por proyecto" />
+          <StatRow value="Nacional" label="entregas en toda la República" />
         </div>
       </div>
 
@@ -434,15 +366,12 @@ export function Hero({ image }: Props) {
 function StatRow({ value, label }: { value: string; label: string }) {
   return (
     <div>
-      <dt className="sr-only">{label}</dt>
-      <dd>
-        <span className="block font-[family-name:var(--font-display)] text-lg leading-tight font-medium text-white">
-          {value}
-        </span>
-        <span className="mt-1 block text-xs leading-snug text-white/55">
-          {label}
-        </span>
-      </dd>
+      <span className="block font-[family-name:var(--font-display)] text-lg leading-tight font-medium text-ink-900">
+        {value}
+      </span>
+      <span className="mt-1 block text-xs leading-snug text-ink-500">
+        {label}
+      </span>
     </div>
   );
 }
@@ -483,7 +412,7 @@ function ArrowButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="group flex h-10 w-10 items-center justify-center border border-white/25 text-white transition-colors hover:border-white/70 hover:bg-white/10"
+      className="group flex h-10 w-10 items-center justify-center border border-ink-200 text-ink-700 transition-colors hover:border-ink-400 hover:bg-ink-50"
     >
       <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden>
         <path
