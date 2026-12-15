@@ -68,6 +68,13 @@ más **limpio tipo [Gebesa](https://www.gebesa.com/)**: menos azul, y que las
 - ℹ️ **VideoReel y Home:** ya estaban bien (las tarjetas muestran el media por debajo de
   su tamaño nativo, ~360px desde 540px). Catálogo/Catálogos usan portadas reales de alta
   resolución. Verificado en desktop y móvil (preview local).
+- ✅ **Heros de páginas de categoría (`/catalogo/[slug]`, ~32 páginas):** era la plantilla
+  que faltaba. Usaban una foto de ambiente (poster 540×960) **estirada a pantalla completa**
+  (`fill` + `object-cover`, `sizes="100vw"`) con degradado azul `plum`/`navy` → pixelada.
+  Ahora es un **encabezado limpio sobre paper** (sin foto de fondo → nada que pixelar),
+  acento rojo y titular editorial, igual que el índice del catálogo. El panel de cierre
+  `plum-900` → `ink-900`. Se eliminó `HERO_IMAGES`/`categoryHeroImage` (sin uso).
+  Verificado en desktop y móvil; `tsc`/`eslint` en verde.
 
 ---
 

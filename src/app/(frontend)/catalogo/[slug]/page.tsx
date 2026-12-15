@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -15,31 +14,6 @@ import { waMessages, whatsappUrl } from "@/lib/site";
 import { HIDDEN_CATEGORY_SLUGS } from "@/lib/taxonomy";
 
 type Props = { params: Promise<{ slug: string }> };
-
-/**
- * Imagen de ambiente para el hero de cada categoría (petición del cliente:
- * mismo lenguaje que el home, foto de fondo con oscurecido editorial).
- * Se resuelve por palabra clave del slug/nombre y reutiliza los posters
- * de ambiente que ya viven en /public/videos. Si nada hace match, cae a
- * open-space — nunca queda un hero sin fondo.
- */
-const HERO_IMAGES: { match: RegExp; src: string }[] = [
-  { match: /escritorio|mesa|benching|centro|estaci/, src: "/videos/benching.webp" },
-  { match: /metal|locker|caja-fuerte|fuerte/, src: "/videos/lockers-industriales.webp" },
-  { match: /archiv|cajon|libr|credenza|almacen|gabinete/, src: "/videos/cajoneras.webp" },
-  { match: /recep/, src: "/videos/open-space.webp" },
-  { match: /sillon|sala|espera/, src: "/videos/direccion.webp" },
-  {
-    match: /silla|operativ|directiv|ejecutiv|visita|interior|restaur|escolar|industrial/,
-    src: "/videos/direccion.webp",
-  },
-];
-
-function categoryHeroImage(slug: string, name: string): string {
-  const hay = `${slug} ${name}`.toLowerCase();
-  for (const { match, src } of HERO_IMAGES) if (match.test(hay)) return src;
-  return "/videos/open-space.webp";
-}
 
 export async function generateStaticParams() {
   return (await getCategories())
@@ -70,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  *   y titular grande con tracking negativo — el nombre de la categoría
  *   se lee como titular editorial, no como h1 de listado.
  * - Sublíneas como pills con el mismo estilo que los tags de la ficha.
- * - CTA de cierre pasa a panel plum-900 (mismo tratamiento que el
+ * - CTA de cierre pasa a panel ink-900 (mismo tratamiento que el
  *   panel de cotización de la ficha): es una zona de conversión y
  *   debe destacar contra el paper del listado.
  */
@@ -80,44 +54,19 @@ export default async function CategoryPage({ params }: Props) {
   if (!category) notFound();
 
   const products = await getProductsByCategory(category);
-  const heroImage = categoryHeroImage(category.slug, category.name);
 
   return (
     <>
       {/* ── Hero / encabezado ──
-          Foto de ambiente de fondo con oscurecido editorial (mismos
-          degradados plum + navy que el home), texto en blanco. */}
-      <section className="relative overflow-hidden bg-plum-900">
+          Encabezado limpio sobre paper (sin foto de fondo): los covers
+          son chicos (~540px) y estirarlos a pantalla completa los
+          pixelaba. Mismo lenguaje que el índice del catálogo — blanco,
+          acento rojo, titular editorial. */}
+      <section className="relative overflow-hidden border-b border-ink-200 bg-paper">
         {/* Línea de acento superior — firma del rediseño. */}
         <span
           aria-hidden
           className="absolute top-0 left-0 z-20 h-[2px] w-full bg-accent-600"
-        />
-
-        <Image
-          src={heroImage}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, var(--color-plum-900) 0%, color-mix(in oklab, var(--color-plum-900) 80%, transparent) 45%, color-mix(in oklab, var(--color-plum-900) 30%, transparent) 100%)",
-          }}
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to right, color-mix(in oklab, var(--color-navy-800) 75%, transparent) 0%, color-mix(in oklab, var(--color-navy-800) 20%, transparent) 60%, transparent 100%)",
-          }}
         />
 
         <div className="container-page relative z-10 py-16 md:py-24 lg:py-28">
@@ -128,26 +77,26 @@ export default async function CategoryPage({ params }: Props) {
             >
               <Link
                 href="/catalogo"
-                className="text-white/60 hover:text-accent-400"
+                className="text-ink-500 hover:text-accent-600"
               >
                 Catálogo
               </Link>
-              <span className="text-white/30" aria-hidden>
+              <span className="text-ink-300" aria-hidden>
                 /
               </span>
-              <span className="text-white">{category.name}</span>
+              <span className="text-ink-800">{category.name}</span>
             </nav>
 
-            <p className="eyebrow flex items-center gap-3 text-accent-400">
-              <span className="inline-block h-px w-10 bg-accent-400" />
+            <p className="eyebrow flex items-center gap-3 text-accent-600">
+              <span className="inline-block h-px w-10 bg-accent-600" />
               Línea de catálogo
             </p>
 
-            <h1 className="mt-4 max-w-3xl font-[family-name:var(--font-display)] text-4xl leading-[1.05] font-medium tracking-[-0.01em] text-white md:text-5xl lg:text-6xl">
+            <h1 className="mt-4 max-w-3xl font-[family-name:var(--font-display)] text-4xl leading-[1.05] font-medium tracking-[-0.01em] text-ink-900 md:text-5xl lg:text-6xl">
               {category.name}
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-600">
               {category.description ||
                 `${products.length} modelos fabricados en nuestra planta. Todos se pueden ajustar en medidas, acabado y tapiz según tu proyecto.`}
             </p>
@@ -202,7 +151,7 @@ export default async function CategoryPage({ params }: Props) {
       {/* ── Cierre: panel oscuro de conversión ── */}
       <section className="bg-paper">
         <div className="container-page py-14 md:py-20">
-          <div className="relative bg-plum-900 p-8 text-white md:p-12">
+          <div className="relative bg-ink-900 p-8 text-white md:p-12">
             <span
               aria-hidden
               className="absolute top-0 left-0 h-[2px] w-20 bg-accent-600"
